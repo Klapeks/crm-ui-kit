@@ -1,0 +1,29 @@
+@import '../../Variables.scss';
+
+input[type="checkbox"] {
+    $size: var(--checkbox-size, 20px);
+
+    appearance: none;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+
+    min-width: $size;
+    height: $size;
+    background-color: transparent;
+    border: 2px solid var(--checkbox-border, #c0c0c0);
+    border-radius: 5px;
+
+    cursor: pointer;
+    @include unselectable();
+
+    &:checked {
+        border: 0;
+        background-color: var(--current-color);
+    }
+    &:indeterminate {
+        background-color: yellow;
+    }
+}
