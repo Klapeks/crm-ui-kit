@@ -11,7 +11,8 @@ function _merge(obj1: any, obj2: any): void {
 }
 
 function loadVariables(options: ThemeOptions) {
-    const root = document.documentElement;
+    // const root = document.documentElement;
+    const root = document.querySelector(':root') as HTMLElement;
     Object.keys(options.colors).forEach(color => {
         const hex = (options.colors as any)[color];
         root.style.setProperty(`--${color}-color`, hex);
