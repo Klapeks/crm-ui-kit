@@ -9,5 +9,5 @@ body {
     background-color: var(--background-color);
 }
 *[opacity] {
-    opacity: attr(opacity);
+    opacity: attr(opacity number);
 }

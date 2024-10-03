@@ -23,7 +23,7 @@ function loadVariables(options: ThemeOptions) {
     }
     function registerColor(color: string) {
         _rawCSS += '\n.' + color + "-color { --current-color: var(--" + color + "-color); }";
-        _rawCSS += '\np.' + color + "-color { --text-color: var(--" + color + "-color); }";
+        _rawCSS += '\n.' + color + "-text-color { color: var(--" + color + "-color); }";
     }
     // const root = document.querySelector(':root') as HTMLElement;
     Object.keys(options.colors).forEach(color => {
