@@ -22,7 +22,7 @@ input.switcher {
     // padding: 0 2px;
     
     border-radius: var(--l-switcher-radius);
-    background-color: var(--switcher-background, #c0c0c0);
+    background-color: var(--switcher-background, var(--none-color));
     transition: $switcher-duration;
 
     cursor: pointer;

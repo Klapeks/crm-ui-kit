@@ -16,12 +16,5 @@
     @include hoverable(150ms, 0.1, var(--current-color));
     @include colored-element();
     @include unselectable();
-    
-    &.opacity {
-        --hover-background: #000;
-    }
-    &.solid {
-        --hover-background: #000;
-        --hover-opacity: 0.25;
-    }
+    @include hovered-colored-element();
 }

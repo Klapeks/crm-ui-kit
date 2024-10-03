@@ -2,3 +2,8 @@
 @import './inputs/Radio.scss';
 @import './inputs/Switcher.scss';
 @import './inputs/SegmentPicker.scss';
+@import './Chips.scss';
+
+label {
+    @include unselectable();
+}

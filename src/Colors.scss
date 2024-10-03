@@ -7,6 +7,7 @@ $red-color: #EA5455;
 $purple-color: #7367F0;
 $blue-color: #5555ff;
 $cyan-color: #00CFE8;
+$secondary-color: #818390;
 
 // old-colors (by Klapeks)
 // $green-color: #299242;
@@ -20,6 +21,8 @@ $cyan-color: #00CFE8;
     // 100 85 70 55 40 25 10
     $main-color: $cyan-color;
     --main-color: #{$main-color};
+    --secondary-color: #{$secondary-color};
+
     --current-color: #{$main-color};
 
     --purple-color: #{$purple-color};
@@ -31,6 +34,7 @@ $cyan-color: #00CFE8;
 }
 
 .main-color { --current-color: var(--main-color); }
+.secondary-color { --current-color: var(--secondary-color); }
 .purple-color { --current-color: var(--purple-color); }
 .green-color { --current-color: var(--green-color); }
 .yellow-color { --current-color: var(--yellow-color); }
@@ -58,5 +62,14 @@ $cyan-color: #00CFE8;
         color: white;
         background-color: var(--current-color);
         text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+}
+@mixin hovered-colored-element() {
+    &.opacity {
+        --hover-background: #000;
+    }
+    &.solid {
+        --hover-background: #000;
+        --hover-opacity: 0.25;
     }
 }

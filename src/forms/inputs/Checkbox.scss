@@ -15,7 +15,7 @@ input[role="checkbox"] {
     min-width: $size;
     height: $size;
     background-color: transparent;
-    border: 2px solid var(--checkbox-border, #c0c0c0);
+    border: 2px solid var(--checkbox-border, var(--none-color));
     border-radius: 5px;
     transition: all $duration ease-in-out;
 
@@ -58,8 +58,4 @@ input[role="checkbox"] {
             transform: scale(1);
         }
     }
-}
-
-label {
-    @include unselectable();
 }

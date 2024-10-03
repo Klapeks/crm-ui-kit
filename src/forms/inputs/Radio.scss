@@ -14,7 +14,7 @@ input[role="radio"] {
     min-width: $size;
     height: $size;
     background-color: transparent;
-    border: 2px solid var(--radio-border, #c0c0c0);
+    border: 2px solid var(--radio-border, var(--none-color));
     border-radius: 100%;
     transition: all $duration ease-in-out;
 
