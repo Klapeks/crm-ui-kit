@@ -6,7 +6,7 @@
     "scripts": {
         "dev": "npm run compile-styles-watch | npm run dev-server",
         "dev-server": "node --trace-warnings --require ts-node/register example/dev-server.ts",
-        "compile-styles-watch": "sass --no-source-map --watch src/index.scss:example/assets/_compiled-styles.css --style compressed"
+        "compile-styles-watch": "sass --no-source-map --watch src/scss/index.scss:example/assets/_compiled-styles.css --style compressed"
     },
     "author": "",
     "license": "ISC",
