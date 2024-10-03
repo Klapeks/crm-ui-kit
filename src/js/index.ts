@@ -14,6 +14,7 @@ let styleElement: HTMLStyleElement | undefined = undefined;
 function loadVariables(options: ThemeOptions) {
     if (!styleElement) {
         styleElement = document.createElement("style");
+        styleElement.type = "text/css";
         document.getElementsByTagName("head")[0].appendChild(styleElement);
     }
     let _rawCSS = '';
@@ -47,8 +48,8 @@ function loadVariables(options: ThemeOptions) {
     
     _rawCSS = ':root {' + _rawCSS + "\n}";
     Object.keys(options.colors).forEach(color => {
-        _rawCSS += '\n.' + color + " { --current-color: var(--" + color + "); }";
-        _rawCSS += '\np.' + color + " { --text-color: var(--" + color + "); }";
+        _rawCSS += '\n.' + color + "-color { --current-color: var(--" + color + "); }";
+        _rawCSS += '\np.' + color + "-color { --text-color: var(--" + color + "); }";
     });
 
     styleElement.innerHTML = _rawCSS;
