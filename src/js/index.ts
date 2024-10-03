@@ -50,7 +50,7 @@ function loadVariables(options: ThemeOptions) {
 
 const colorSchemes = new Map<string, ThemeOptions>();
 export const colors = {
-    loadColorScheme(options?: DeepPartial<ThemeOptions> & Pick<ThemeOptions, "name">) {
+    createColorScheme(options?: DeepPartial<ThemeOptions> & Pick<ThemeOptions, "name">) {
         let defOpt: ThemeOptions = {
             name: options?.name || "light",
             colors: defaultColors,
@@ -94,11 +94,11 @@ export const themes = {
     }
 }
 
-colors.loadColorScheme({
+colors.createColorScheme({
     name: "light",
     themeColors: lightTheme
 })
-colors.loadColorScheme({
+colors.createColorScheme({
     name: "dark",
     namedColors: {
         main: "green"
