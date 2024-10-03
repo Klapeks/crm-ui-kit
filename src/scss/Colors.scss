@@ -5,18 +5,10 @@
     --current-color: var(--main-color);
 }
 
-.main-color { --current-color: var(--main-color); }
-.secondary-color { --current-color: var(--secondary-color); }
-.purple-color { --current-color: var(--purple-color); }
-.green-color { --current-color: var(--green-color); }
-.yellow-color { --current-color: var(--yellow-color); }
-.red-color { --current-color: var(--red-color); }
-.blue-color { --current-color: var(--blue-color); }
-.cyan-color { --current-color: var(--cyan-color); }
-
 @function hexa($hex, $alpha) {
     @return rgba(red($hex), green($hex), blue($hex), $alpha);
 }
+
 @mixin colored-element($border: 6px, $opacity: 0.25) {
     --text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
     &.opacity {
@@ -38,6 +30,7 @@
         text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
     }
 }
+
 @mixin hovered-colored-element() {
     &.opacity {
         --hover-background: #000;
