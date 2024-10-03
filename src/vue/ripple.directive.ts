@@ -1,0 +1,23 @@
+
+function ripple(this: HTMLElement, event: MouseEvent) {
+    if (!(this instanceof HTMLButtonElement)) return;
+    let ripple = document.createElement("span");
+    ripple.classList.add("v-button-ripple");
+    this.appendChild(ripple);
+    let x = event.clientX - this.getBoundingClientRect().left;
+    let y = event.clientY - this.getBoundingClientRect().top;
+    ripple.style.left = `${x}px`;
+    ripple.style.top = `${y}px`;
+    setTimeout(() => {
+        ripple.remove();
+    }, 1000);
+}
+
+export default {
+    enable(app: any) {
+        app.directive('ripple', {
+            mounted: (el: HTMLElement) => el.addEventListener('click', ripple),
+            unmounted: (el: HTMLElement) => el.removeEventListener('click', ripple),
+        })
+    }
+}

@@ -18,3 +18,25 @@
     @include unselectable();
     @include hovered-colored-element();
 }
+span.v-button-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #FFF;
+    width: 100px;
+    height: 100px;
+    margin-top: -50px;
+    margin-left: -50px;
+    z-index: 1;
+    animation: button-ripple 1s;
+    opacity: 0;
+}
+@keyframes button-ripple {
+from {
+    opacity: 0.1;
+    transform: scale(0);
+}
+to {
+    opacity: 0;
+    transform: scale(10);
+}
+}
