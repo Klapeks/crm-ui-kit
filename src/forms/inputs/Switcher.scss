@@ -1,0 +1,61 @@
+@import '../../Variables.scss';
+
+input.switcher {
+    $switcher-size: var(--switcher-size, 20px);
+    $switcher-width: var(--switcher-width, calc(1.85 * $switcher-size));
+    $switcher-radius: var(--switcher-radius, calc($switcher-size / 2));
+    $switcher-duration: var(--switcher-duration, 150ms);
+    $dot-size: var(--dot-size, 14px);
+    $dot-margin: var(--dot-margin, 5px);
+
+    appearance: none;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    min-width: $switcher-width;
+    height: $switcher-size;
+    // padding: 0 2px;
+    
+    border-radius: $switcher-radius;
+    background-color: #c8c8c8;
+    transition: $switcher-duration;
+
+    cursor: pointer;
+    @include unselectable();
+
+    // dot
+    &::after {
+        content: '';
+        position: absolute;
+        left: $dot-margin;
+        width: $dot-size;
+        height: $dot-size;
+
+        border-radius: $switcher-radius;
+        box-shadow: 0 0 5px 0 rgba(0,0,0,0.25);
+        background-color: white;
+
+        animation-duration: $switcher-duration;
+        animation-name: switcherJump1;
+        transition: left $switcher-duration ease-in-out;
+    }
+
+    &:checked {
+        background-color: var(--current-color);
+    }
+    // dot to right
+    &:checked::after {
+        animation-duration: $switcher-duration;
+        animation-name: switcherJump2;
+        left: calc(100% - $dot-size - $dot-margin);
+    }
+
+    @keyframes switcherJump1 {
+        50% { height: calc($dot-size / 1.5); }
+    }
+    @keyframes switcherJump2 {
+        50% { height: calc($dot-size / 1.5); }
+    }
+}

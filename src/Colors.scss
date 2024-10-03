@@ -1,0 +1,36 @@
+// new-colors (by Yehor)
+$green-color: #28C76F;
+$yellow-color: #FF9F43;
+$red-color: #EA5455;
+$purple-color: #7367F0;
+$blue-color: #5555ff;
+$cyan-color: #00CFE8;
+
+// old-colors (by Klapeks)
+// $green-color: #299242;
+// $red-color: #C53232;
+// $yellow-color: #ff9100;
+// $purple-color: #5555ff;
+// $blue-color: #5555ff;
+// $cyan-color: #32ADE6;
+
+:root {
+    // 100 85 70 55 40 25 10
+    $main-color: $cyan-color;
+    --main-color: #{$main-color};
+    --current-color: #{$main-color};
+
+    --purple-color: #{$purple-color};
+    --green-color: #{$green-color};
+    --yellow-color: #{$yellow-color};
+    --red-color: #{$red-color};
+    --blue-color: #{$blue-color};
+    --cyan-color: #{$cyan-color};
+}
+
+.main-color { --current-color: var(--main-color); }
+.purple-color { --current-color: var(--purple-color); }
+.green-color { --current-color: var(--green-color); }
+.yellow-color { --current-color: var(--yellow-color); }
+.blue-color { --current-color: var(--blue-color); }
+.cyan-color { --current-color: var(--cyan-color); }

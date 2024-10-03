@@ -1,0 +1,28 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+body {
+    min-height: 100dvh;
+    background: var(--background-color);
+    overflow-x: hidden;
+    .inline {
+        display: flex;
+        flex-direction: row;
+        gap: var(--gap, 10px);
+    }
+    .component {
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap, 10px);
+        background-color: var(--component-color);
+        box-shadow: var(--component-shadow);
+        border-radius: var(--component-border-radius);
+    }
+}

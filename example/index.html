@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="assets/socket.io.js"></script>
+    <link rel="stylesheet" href="assets/_compiled-styles.css">
+</head>
+<body class="theme-dark">
+    <div id="#app">
+        <div class="page" style="
+            display: flex; 
+            align-items: center;
+            flex-direction: column; 
+            justify-content: center; 
+            gap: 10px;
+            padding: 10px;
+        ">
+            <div class="component">
+                <div class="inline">
+                    <input type="radio" class="switcher" name="sus" id="sus1"/>
+                    <label for="sus1">Sussyska 1</label>
+                </div>
+                <div class="inline">
+                    <input type="radio" class="switcher" name="sus" id="sus2"/>
+                    <label for="sus2">Sussyska 2</label>
+                </div>
+                <div class="inline">
+                    <input type="radio" class="switcher" name="sus" id="sus3"/>
+                    <label for="sus3">Sussyska 3</label>
+                </div>
+            </div>
+            <div class="component">
+                <p>Checkboxes</p>
+                <div>
+                    <input type="radio" id="huey" name="drone" value="huey" checked />
+                    <label for="huey">Huey</label>
+                </div>
+                <div>
+                    <input type="radio" id="dewey" name="drone" value="dewey" />
+                    <label for="dewey">Dewey</label>
+                </div>
+                <div>
+                    <input type="radio" id="louie" name="drone" value="louie" />
+                    <label for="louie">Louie</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="assets/index.js"></script>
+</body>
+</html>
