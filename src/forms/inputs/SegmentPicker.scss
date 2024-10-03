@@ -1,0 +1,32 @@
+
+
+// .segment-picker {
+//     position: relative;
+//     display: flex;
+//     flex-direction: row;
+//     align-items: center;
+//     justify-content: center;
+
+//     .segment {
+//         position: relative;
+//         padding: 5px;
+//         input[role="segment"] {
+//             position: absolute;
+//             top: 0;
+//             left: 0;
+//             width: 100%;
+//             height: 100%;
+    
+//             appearance: none;
+    
+//             background-color: transparent;
+//             border: 2px solid var(--radio-border, #c0c0c0);
+//             border-radius: 5%;
+
+//             &:checked {
+//                 background-color: red;
+//             }
+//         }
+//     }
+
+// }
