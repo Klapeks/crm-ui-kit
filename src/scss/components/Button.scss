@@ -31,12 +31,12 @@ span.v-button-ripple {
     opacity: 0;
 }
 @keyframes button-ripple {
-from {
-    opacity: 0.1;
-    transform: scale(0);
-}
-to {
-    opacity: 0;
-    transform: scale(10);
-}
+    from {
+        opacity: 0.1;
+        transform: scale(0);
+    }
+    to {
+        opacity: 0;
+        transform: scale(10);
+    }
 }
