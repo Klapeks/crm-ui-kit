@@ -1,19 +1,34 @@
-import { DeepPartial, ThemeOptions, defaultColors } from './types';
+import { DeepPartial, DefaultColor, HexColor, ThemeOptions, defaultColors } from './types';
 
-
-
-function merge(obj1: any, obj2: any) {
+function _merge(obj1: any, obj2: any): void {
     Object.keys(obj2).forEach(key => {
-        if (!obj1[key]) obj1[key] = obj2[key];
-    })
-    return obj1;
+        if (typeof obj2[key] == 'object' && obj1[key]) {
+            return _merge(obj1[key], obj2[key]);
+        } 
+        obj1[key] = obj2[key];
+    });
 }
 
+function loadVariables(options: ThemeOptions) {
+    const root = document.documentElement;
+    Object.keys(options.colors).forEach(color => {
+        const hex = (options.colors as any)[color];
+        root.style.setProperty(`--${color}-color`, hex);
+    });
+    Object.keys(options.namedColors).forEach(named => {
+        const color = (options.namedColors as any)[named];
+        const hex = (options.colors as any)[color];
+        root.style.setProperty(`--${named}-color`, hex);
+    });
+}
+
+const colorSchemes = new Map<string, ThemeOptions>();
 export const colors = {
-    loadTheme(options: DeepPartial<ThemeOptions>) {
+    loadColorScheme(options?: DeepPartial<ThemeOptions> & Pick<ThemeOptions, "name">) {
         const defOpt: ThemeOptions = {
+            name: options?.name || "light",
             colors: defaultColors,
-            named: {
+            namedColors: {
                 main: "blue",
                 secondary: "gray",
                 success: "green",
@@ -23,5 +38,31 @@ export const colors = {
                 dev: "purple"
             }
         }
+        _merge(defOpt, options);
+        colorSchemes.set(defOpt.name, defOpt);
     }
 }
+
+let currentTheme = 'light';
+export const themes = {
+    setTheme(theme: string) {
+        currentTheme = theme;
+        loadVariables(themes.getCurrentThemeOptions());
+    },
+    getCurrentTheme(): string {
+        return currentTheme;
+    },
+    getCurrentThemeOptions(): ThemeOptions {
+        return colorSchemes.get(currentTheme)!;
+    }
+}
+
+colors.loadColorScheme({
+    name: "light"
+})
+colors.loadColorScheme({
+    name: "dark",
+    namedColors: {
+        main: "green"
+    }
+})

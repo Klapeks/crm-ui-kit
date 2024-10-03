@@ -14,10 +14,11 @@ export const defaultColors = {
 export type DefaultColor = keyof typeof defaultColors;
 
 export type ThemeOptions = {
+    name: string,
     colors: {
         [color in DefaultColor]: HexColor;  
     },
-    named: {
+    namedColors: {
         main: DefaultColor | HexColor,
         secondary: DefaultColor | HexColor,
         success: DefaultColor | HexColor,
