@@ -4,6 +4,7 @@ export type HexColor = `#${string}`;
 
 export type ThemeOptions = {
     name: string,
+    inherit?: string,
     colors: {
         [color in DefaultColor]: HexColor;  
     },
@@ -15,6 +16,21 @@ export type ThemeOptions = {
         warning: DefaultColor | HexColor,
         info: DefaultColor | HexColor,
         dev: DefaultColor | HexColor
+    },
+    themeColors: {
+        textColor: HexColor,
+        backgroundColor: HexColor,
+        componentColor: HexColor,
+        componentShadow: string,
+        noneColor: HexColor,
+
+        darkInversion: boolean,
+        lightInversion: boolean,
+    },
+    other: {
+        componentBorderRadion: number,
+        borderRadius: number,
+        smallBorderRadius: number
     }
 }
 

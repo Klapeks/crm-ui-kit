@@ -6,8 +6,8 @@ function ripple(this: HTMLElement, event: MouseEvent) {
     this.appendChild(ripple);
     let x = event.clientX - this.getBoundingClientRect().left;
     let y = event.clientY - this.getBoundingClientRect().top;
-    ripple.style.left = `${x}px`;
-    ripple.style.top = `${y}px`;
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
     setTimeout(() => {
         ripple.remove();
     }, 1000);

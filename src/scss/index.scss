@@ -1,6 +1,10 @@
-@import './Theme.scss';
 @import './Colors.scss';
 @import './Variables.scss';
 @import './Main.scss';
 @import './forms';
 @import './components';
+
+body {
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
