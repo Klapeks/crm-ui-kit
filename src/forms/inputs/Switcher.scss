@@ -3,10 +3,13 @@
 input.switcher {
     $switcher-size: var(--switcher-size, 20px);
     $switcher-width: var(--switcher-width, calc(1.85 * $switcher-size));
-    $switcher-radius: var(--switcher-radius, calc($switcher-size / 2));
+    --l-switcher-radius: var(--switcher-radius, calc(#{$switcher-size} / 2));
     $switcher-duration: var(--switcher-duration, 150ms);
     $dot-size: var(--dot-size, 14px);
     $dot-margin: var(--dot-margin, 5px);
+    &.square {
+        --l-switcher-radius: var(--switcher-radius, 5px);
+    }
 
     appearance: none;
 
@@ -18,12 +21,16 @@ input.switcher {
     height: $switcher-size;
     // padding: 0 2px;
     
-    border-radius: $switcher-radius;
+    border-radius: var(--l-switcher-radius);
     background-color: #c8c8c8;
     transition: $switcher-duration;
 
     cursor: pointer;
     @include unselectable();
+
+    &:checked {
+        background-color: var(--current-color);
+    }
 
     // dot
     &::after {
@@ -33,23 +40,27 @@ input.switcher {
         width: $dot-size;
         height: $dot-size;
 
-        border-radius: $switcher-radius;
+        border-radius: var(--l-switcher-radius);
         box-shadow: 0 0 5px 0 rgba(0,0,0,0.25);
         background-color: white;
 
         animation-duration: $switcher-duration;
         animation-name: switcherJump1;
-        transition: left $switcher-duration ease-in-out;
-    }
-
-    &:checked {
-        background-color: var(--current-color);
+        transition: all $switcher-duration ease-in-out;
     }
     // dot to right
     &:checked::after {
         animation-duration: $switcher-duration;
         animation-name: switcherJump2;
         left: calc(100% - $dot-size - $dot-margin);
+    }
+    // arrowed dot
+    &.arrow::after {
+        border-radius: var(--switcher-radius, 0);
+        clip-path: polygon(0 50%, 100% 0, 100% 100%, 0 50%);
+    }
+    &.arrow:checked:after {
+        clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%);
     }
 
     @keyframes switcherJump1 {
