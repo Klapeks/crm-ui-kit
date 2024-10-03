@@ -21,6 +21,10 @@ function loadVariables(options: ThemeOptions) {
     function addVariable(key: string, value: string) {
         _rawCSS += '\n' + key + ": " + value + ";";
     }
+    function registerColor(color: string) {
+        _rawCSS += '\n.' + color + "-color { --current-color: var(--" + color + "-color); }";
+        _rawCSS += '\np.' + color + "-color { --text-color: var(--" + color + "-color); }";
+    }
     // const root = document.querySelector(':root') as HTMLElement;
     Object.keys(options.colors).forEach(color => {
         const hex = (options.colors as any)[color];
@@ -47,10 +51,8 @@ function loadVariables(options: ThemeOptions) {
     addVariable('--small-border-radius', other.smallBorderRadius + 'px');
     
     _rawCSS = ':root {' + _rawCSS + "\n}";
-    Object.keys(options.colors).forEach(color => {
-        _rawCSS += '\n.' + color + "-color { --current-color: var(--" + color + "-color); }";
-        _rawCSS += '\np.' + color + "-color { --text-color: var(--" + color + "-color); }";
-    });
+    Object.keys(options.colors).forEach(registerColor);
+    Object.keys(options.namedColors).forEach(registerColor);
 
     styleElement.innerHTML = _rawCSS;
 }
