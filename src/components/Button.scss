@@ -1,0 +1,27 @@
+@import '../Colors.scss';
+@import '../Variables.scss';
+
+.button {
+    position: relative;
+    padding: 10px;
+    border-radius: 6px;
+    color: var(--current-color);
+
+    background: transparent;
+    outline: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+
+    @include hoverable(150ms, 0.1, var(--current-color));
+    @include colored-element();
+    @include unselectable();
+    
+    &.opacity {
+        --hover-background: #000;
+    }
+    &.solid {
+        --hover-background: #000;
+        --hover-opacity: 0.25;
+    }
+}

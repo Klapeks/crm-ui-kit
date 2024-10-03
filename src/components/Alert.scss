@@ -1,0 +1,9 @@
+@import '../Colors.scss';
+
+.alert {
+    position: relative;
+    padding: 10px;
+    border-radius: 6px;
+    color: var(--current-color);
+    @include colored-element();
+}

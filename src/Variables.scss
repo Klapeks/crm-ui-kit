@@ -42,25 +42,29 @@
     opacity: $opacity;
     pointer-events: none;
 }
-@mixin before-background($color: #777, $opacity: 0.25) {
+@mixin before-background($color: #777, $opacity: 0.25, $border: unset) {
     &::before {
         content: '';
+        border-radius: $border;
         @include opacity-background($color, $opacity);
     }
 }
-@mixin after-background($color: #777, $opacity: 0.25) {
+@mixin after-background($color: #777, $opacity: 0.25, $border: unset) {
     &::after {
         content: '';
+        border-radius: $border;
         @include opacity-background($color, $opacity);
     }
 }
 
 @mixin hoverable($time: 100ms, $opacity: 0.25, $background: #000) {
+    --hover-opacity: #{$opacity};
+    --hover-background: #{$background};
     position: relative;
     overflow: hidden;
-    &::before {
+    &::after {
         content: '';
-        background-color: $background;
+        background-color: var(--hover-background);
         position: absolute;
         top: 0;
         left: 0;
@@ -73,14 +77,15 @@
         pointer-events: none;
     }
     @media(hover: hover) and (pointer: fine) {
-        &:hover::before {
-            opacity: $opacity;
+        &:hover::after {
+            opacity: var(--hover-opacity);
         }
     }
 }
 
 @mixin unhoverable($opacity: 0) {
-    &::before {
+    --hover-opacity: $opacity;
+    &::after {
         transform: opacity 0 !important;
         opacity: $opacity !important;
     }

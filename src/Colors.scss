@@ -1,3 +1,5 @@
+@import './Variables.scss';
+
 // new-colors (by Yehor)
 $green-color: #28C76F;
 $yellow-color: #FF9F43;
@@ -35,3 +37,26 @@ $cyan-color: #00CFE8;
 .red-color { --current-color: var(--red-color); }
 .blue-color { --current-color: var(--blue-color); }
 .cyan-color { --current-color: var(--cyan-color); }
+
+
+@mixin colored-element($border: 6px, $opacity: 0.25) {
+    --text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    &.opacity {
+        background-color: transparent;
+        color: var(--current-color);
+        text-shadow: var(--text-shadow);
+        @include before-background(var(--current-color), $opacity, $border);
+        > * { z-index: 1; }
+        &::before { z-index: 0; }
+    }
+    &.outline {
+        background-color: transparent;
+        color: var(--current-color);
+        border: 1px solid var(--current-color);
+    }
+    &.solid {
+        color: white;
+        background-color: var(--current-color);
+        text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+    }
+}
