@@ -48,8 +48,8 @@ function loadVariables(options: ThemeOptions) {
     
     _rawCSS = ':root {' + _rawCSS + "\n}";
     Object.keys(options.colors).forEach(color => {
-        _rawCSS += '\n.' + color + "-color { --current-color: var(--" + color + "); }";
-        _rawCSS += '\np.' + color + "-color { --text-color: var(--" + color + "); }";
+        _rawCSS += '\n.' + color + "-color { --current-color: var(--" + color + "-color); }";
+        _rawCSS += '\np.' + color + "-color { --text-color: var(--" + color + "-color); }";
     });
 
     styleElement.innerHTML = _rawCSS;
