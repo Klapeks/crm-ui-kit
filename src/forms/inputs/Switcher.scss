@@ -6,7 +6,7 @@ input.switcher {
     --l-switcher-radius: var(--switcher-radius, calc(#{$switcher-size} / 2));
     $switcher-duration: var(--switcher-duration, 150ms);
     $dot-size: var(--dot-size, 14px);
-    $dot-margin: var(--dot-margin, 2px);
+    $dot-margin: var(--dot-margin, 3px);
     &.square {
         --l-switcher-radius: var(--switcher-radius, 5px);
     }
