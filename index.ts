@@ -1,2 +1,4 @@
-export * from './src/index';
-export * from './src/types';
+export * from './src/js/index';
+export * from './src/js/types';
+export * from './src/js/defaults';
+// export * from './src/js/events';

@@ -1,4 +1,5 @@
-import { DeepPartial, DefaultColor, HexColor, ThemeOptions, defaultColors } from './types';
+import { defaultColors } from './defaults';
+import { DeepPartial, HexColor, ThemeOptions } from './types';
 
 function _merge(obj1: any, obj2: any): void {
     Object.keys(obj2).forEach(key => {

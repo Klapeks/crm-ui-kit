@@ -1,17 +1,6 @@
+import { DefaultColor } from "./defaults";
+
 export type HexColor = `#${string}`;
-
-export const defaultColors = {
-    // new-colors (by Yehor)
-    gray: "#818390",
-    red: "#EA5455",
-    yellow: "#FF9F43",
-    green: "#28C76F",
-    blue: "#5555ff",
-    cyan: "#00CFE8",
-    purple: "#7367F0"
-} as const;
-
-export type DefaultColor = keyof typeof defaultColors;
 
 export type ThemeOptions = {
     name: string,
