@@ -10,32 +10,42 @@ function _merge(obj1: any, obj2: any): void {
     });
 }
 
+let styleElement: HTMLStyleElement | undefined = undefined;
 function loadVariables(options: ThemeOptions) {
-    // const root = document.documentElement;
-    const root = document.querySelector(':root') as HTMLElement;
+    if (!styleElement) {
+        styleElement = document.createElement("style");
+        document.getElementsByTagName("head")[0].appendChild(styleElement);
+    }
+    let _rawCSS = '';
+    function addVariable(key: string, value: string) {
+        _rawCSS += '\n' + key + ": " + value + ";";
+    }
+    // const root = document.querySelector(':root') as HTMLElement;
     Object.keys(options.colors).forEach(color => {
         const hex = (options.colors as any)[color];
-        root.style.setProperty(`--${color}-color`, hex);
+        addVariable(`--${color}-color`, hex);
     });
     Object.keys(options.namedColors).forEach(named => {
         const color = (options.namedColors as any)[named];
         const hex = (options.colors as any)[color];
-        root.style.setProperty(`--${named}-color`, hex);
+        addVariable(`--${named}-color`, hex);
     });
 
     const theme = options.themeColors;
-    root.style.setProperty('--text-color', theme.textColor);
-    root.style.setProperty('--background-color', theme.backgroundColor);
-    root.style.setProperty('--component-color', theme.componentColor);
-    root.style.setProperty('--component-shadow', theme.componentShadow);
-    root.style.setProperty('--none-color', theme.noneColor);
-    root.style.setProperty('--invert-if-dark', theme.darkInversion ? 'invert(0)' : 'invert(1)');
-    root.style.setProperty('--invert-if-light', theme.lightInversion ? 'invert(0)' : 'invert(1)');
+    addVariable('--text-color', theme.textColor);
+    addVariable('--background-color', theme.backgroundColor);
+    addVariable('--component-color', theme.componentColor);
+    addVariable('--component-shadow', theme.componentShadow);
+    addVariable('--none-color', theme.noneColor);
+    addVariable('--invert-if-dark', theme.darkInversion ? 'invert(0)' : 'invert(1)');
+    addVariable('--invert-if-light', theme.lightInversion ? 'invert(0)' : 'invert(1)');
 
     const other = options.other;
-    root.style.setProperty('--component-border-radius', other.componentBorderRadion + 'px');
-    root.style.setProperty('--border-radius', other.borderRadius + 'px');
-    root.style.setProperty('--small-border-radius', other.smallBorderRadius + 'px');
+    addVariable('--component-border-radius', other.componentBorderRadion + 'px');
+    addVariable('--border-radius', other.borderRadius + 'px');
+    addVariable('--small-border-radius', other.smallBorderRadius + 'px');
+
+    styleElement.innerHTML = ':root {' + _rawCSS + "\n}";
 }
 
 const colorSchemes = new Map<string, ThemeOptions>();
