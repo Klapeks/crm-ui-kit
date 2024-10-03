@@ -44,8 +44,14 @@ function loadVariables(options: ThemeOptions) {
     addVariable('--component-border-radius', other.componentBorderRadion + 'px');
     addVariable('--border-radius', other.borderRadius + 'px');
     addVariable('--small-border-radius', other.smallBorderRadius + 'px');
+    
+    _rawCSS = ':root {' + _rawCSS + "\n}";
+    Object.keys(options.colors).forEach(color => {
+        _rawCSS += '\n.' + color + " { --current-color: var(--" + color + "); }";
+        _rawCSS += '\np.' + color + " { --text-color: var(--" + color + "); }";
+    });
 
-    styleElement.innerHTML = ':root {' + _rawCSS + "\n}";
+    styleElement.innerHTML = _rawCSS;
 }
 
 const colorSchemes = new Map<string, ThemeOptions>();
