@@ -44,7 +44,7 @@ export const darkTheme: ThemeOptions['themeColors'] = {
         '0 9px 8px rgba(12, 16, 27, 0.005)',
         '0 1px 6px 4px rgba(12, 16, 27, 0.04)'
     ].join(','),
-    noneColor: "#c0c0c0",
+    noneColor: "#5f6571",
 
     darkInversion: true,
     lightInversion: false,
