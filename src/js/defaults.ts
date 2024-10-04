@@ -22,6 +22,7 @@ export const defaultColors = {
 
 export type DefaultColor = keyof typeof defaultColors;
 
+
 export const lightTheme: ThemeOptions['themeColors'] = {
     textColor: "#000",
     backgroundColor: "#F2F2F2",
@@ -48,4 +49,24 @@ export const darkTheme: ThemeOptions['themeColors'] = {
 
     darkInversion: true,
     lightInversion: false,
+}
+
+export const defaultColorScheme: ThemeOptions = {
+    name: "__default__",
+    colors: defaultColors,
+    namedColors: {
+        main: "blue",
+        secondary: "gray",
+        success: "green",
+        danger: "red",
+        warning: "yellow",
+        info: "cyan",
+        dev: "purple"
+    },
+    themeColors: lightTheme,
+    other: {
+        componentBorderRadion: 10,
+        borderRadius: 6,
+        smallBorderRadius: 3
+    },
 }

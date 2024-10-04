@@ -1,10 +1,10 @@
 @import '../Colors.scss';
 @import '../Variables.scss';
 
-.button {
+.button, .btn {
     position: relative;
-    padding: 10px;
-    border-radius: 6px;
+    padding: 5px 10px;
+    border-radius: var(--border-radius);
     color: var(--current-color);
 
     background: transparent;
@@ -32,7 +32,7 @@ span.v-button-ripple {
 }
 @keyframes button-ripple {
     from {
-        opacity: 0.1;
+        opacity: var(--ripple-opacity, 0.1);
         transform: scale(0);
     }
     to {

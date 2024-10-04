@@ -1,8 +1,8 @@
 @import './Colors.scss';
 @import './Variables.scss';
-@import './Main.scss';
 @import './forms';
 @import './components';
+@import './Main.scss';
 
 body {
     color: var(--text-color);

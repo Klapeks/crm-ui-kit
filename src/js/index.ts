@@ -1,4 +1,4 @@
-import { darkTheme, defaultColors, lightTheme } from './defaults';
+import { darkTheme, defaultColors, defaultColorScheme, lightTheme } from './defaults';
 import { DeepPartial, HexColor, ThemeOptions } from './types';
 
 function _merge(obj1: any, obj2: any): void {
@@ -60,32 +60,13 @@ function loadVariables(options: ThemeOptions) {
 const colorSchemes = new Map<string, ThemeOptions>();
 export const colors = {
     createColorScheme(options?: DeepPartial<ThemeOptions> & Pick<ThemeOptions, "name">) {
-        let defOpt: ThemeOptions = {
-            name: options?.name || "light",
-            colors: defaultColors,
-            namedColors: {
-                main: "blue",
-                secondary: "gray",
-                success: "green",
-                danger: "red",
-                warning: "yellow",
-                info: "cyan",
-                dev: "purple"
-            },
-            themeColors: lightTheme,
-            other: {
-                componentBorderRadion: 10,
-                borderRadius: 6,
-                smallBorderRadius: 3
-            },
-        }
+        let defaults = defaultColorScheme;
         if (options?.inherit) {
-            defOpt = colorSchemes.get(options.inherit) || defOpt;
+            defaults = colorSchemes.get(options.inherit) || defaults;
         }
-
-        defOpt = JSON.parse(JSON.stringify(defOpt));
-        _merge(defOpt, options);
-        colorSchemes.set(defOpt.name, defOpt);
+        defaults = JSON.parse(JSON.stringify(defaults)); // deep clone
+        _merge(defaults, options); // defaults is now new options
+        colorSchemes.set(defaults.name, defaults);
     }
 }
 

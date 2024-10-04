@@ -1,0 +1,10 @@
+
+.component {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap, 10px);
+    background-color: var(--component-color);
+    box-shadow: var(--component-shadow);
+    border-radius: var(--component-border-radius);
+}
