@@ -62,12 +62,12 @@ export const defaultColorScheme: ThemeOptions = {
         danger: "red",
         warning: "yellow",
         info: "cyan",
-        dev: "purple"
+        dev: "blue"
     },
     themeColors: lightTheme,
     other: {
         componentBorderRadion: 10,
         borderRadius: 8,
-        smallBorderRadius: 4
+        smallBorderRadius: 5
     },
 }

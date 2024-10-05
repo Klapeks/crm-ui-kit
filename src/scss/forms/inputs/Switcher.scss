@@ -1,6 +1,6 @@
 @import '../../Variables.scss';
 
-input.switcher {
+input.switcher, input[role="switch"] {
     $switcher-size: var(--switcher-size, 20px);
     $switcher-width: var(--switcher-width, calc(1.85 * $switcher-size));
     --l-switcher-radius: var(--switcher-radius, calc(#{$switcher-size} / 2));
@@ -27,7 +27,9 @@ input.switcher {
 
     cursor: pointer;
     @include unselectable();
-
+    &:disabled {
+        opacity: 0.5;
+    }
     &:checked {
         background-color: var(--current-color);
     }

@@ -14,6 +14,9 @@
     display: grid;
     gap: var(--gap, 10px);
 }
+.full-width {
+    flex: 1;
+}
 
 .inline, .inline-center {
     display: flex;

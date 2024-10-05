@@ -54,6 +54,7 @@ function loadVariables(options: ThemeOptions) {
     _rawCSS = ':root {' + _rawCSS + "\n}";
     Object.keys(options.colors).forEach(registerColor);
     Object.keys(options.namedColors).forEach(registerColor);
+    _rawCSS += '\n.text-color { color: var(--text-color); }';
 
     styleElement.innerHTML = _rawCSS;
 }
@@ -91,8 +92,5 @@ colors.createColorScheme({
 })
 colors.createColorScheme({
     name: "dark",
-    namedColors: {
-        main: "green"
-    },
     themeColors: darkTheme,
 })

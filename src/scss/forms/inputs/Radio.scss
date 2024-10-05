@@ -38,6 +38,10 @@ input[role="radio"] {
         transition: all $duration ease-in-out;
     }
 
+    &:disabled {
+        background-color: var(--checkbox-border, var(--none-color));
+        opacity: 0.5;
+    }
     &:checked {
         border: 0;
         background-color: var(--current-color);
