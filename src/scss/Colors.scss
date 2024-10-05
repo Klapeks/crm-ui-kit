@@ -16,8 +16,6 @@
         color: var(--current-color);
         text-shadow: var(--text-shadow);
         @include before-background(var(--current-color), $opacity, $border);
-        > * { z-index: 1; }
-        &::before { z-index: 0; }
     }
     &.outline {
         background-color: transparent;
@@ -25,11 +23,17 @@
         border: 1px solid var(--current-color);
     }
     &.solid {
-        color: white;
         --text-color: white;
+        color: var(--text-color);
         --ripple-opacity: 0.2;
         background-color: var(--current-color);
         text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+
+        &.white-color {
+            --text-color: black;
+            --ripple-opacity: 0.1;
+            text-shadow: unset;
+        }
     }
 }
 

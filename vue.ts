@@ -1,5 +1,9 @@
-import rippleDirective from './src/vue/ripple.directive';
+import directives from './src/vue/directives';
 
-export {
-    rippleDirective
+const vueBigWashKit = {
+    init(vueApp: any) {
+        directives.enableAll(vueApp);
+    }
 }
+
+export default vueBigWashKit;

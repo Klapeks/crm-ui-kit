@@ -4,13 +4,19 @@
 .button, .btn {
     position: relative;
     padding: 5px 10px;
-    border-radius: var(--border-radius);
-    color: var(--current-color);
 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap, 5px);
+
+    color: var(--current-color);
     background: transparent;
+    font-size: 16px;
+    border-radius: var(--border-radius);
     outline: none;
     border: none;
-    font-size: 16px;
     cursor: pointer;
 
     @include hoverable(150ms, 0.1, var(--current-color));

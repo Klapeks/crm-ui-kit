@@ -9,6 +9,7 @@ export const defaultColors = {
     blue: "#5555ff",
     cyan: "#00CFE8",
     purple: "#7367F0",
+    white: "#FFFFFF"
 
     // old-colors (by Klapeks)
     // gray: "#818390",

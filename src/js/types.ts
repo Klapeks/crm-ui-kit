@@ -1,6 +1,5 @@
+import { HexColor } from "./color.utilts";
 import { DefaultColor } from "./defaults";
-
-export type HexColor = `#${string}`;
 
 export type ThemeOptions = {
     name: string,

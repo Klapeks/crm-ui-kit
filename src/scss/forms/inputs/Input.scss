@@ -19,3 +19,12 @@ input[type="text"], input[type="password"] {
         padding-left: 3px;
     }
 }
+
+.label-input {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    label {
+        margin-left: 10px;
+    }
+}

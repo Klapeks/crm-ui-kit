@@ -5,6 +5,15 @@
     flex-direction: column;
     gap: var(--gap, 10px);
 }
+.short-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.grid {
+    display: grid;
+    gap: var(--gap, 10px);
+}
 
 .inline, .inline-center {
     display: flex;
@@ -16,10 +25,23 @@
         justify-content: center;
     }
 }
+.triple-inline {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--gap, 10px);
 
-.center-align {
-    align-items: center;
+    :nth-child(2) {
+        flex: 1;
+    }
+    :nth-child(3) {
+        margin-left: var(--gap, 10px);
+    }
 }
+
+.center-align { align-items: center; }
+.center-self { align-self: center; }
 .space-between {
     justify-content: space-between;
 }

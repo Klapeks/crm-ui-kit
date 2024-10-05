@@ -43,9 +43,11 @@
     pointer-events: none;
 }
 @mixin before-background($color: #777, $opacity: 0.25, $border: unset) {
+    z-index: 1;
     &::before {
         content: '';
         border-radius: $border;
+        z-index: -1;
         @include opacity-background($color, $opacity);
     }
 }
