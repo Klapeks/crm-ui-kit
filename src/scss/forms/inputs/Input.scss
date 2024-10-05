@@ -6,7 +6,8 @@ input[type="text"], input[type="password"] {
 
     border: 1.5px solid var(--input-border, var(--none-color));
     outline: none;
-    border-radius: 10px;
+    border-radius: var(--border-radius);
+    // border-radius: 10px;
     background-color: transparent;
     color: var(--text-color);
 

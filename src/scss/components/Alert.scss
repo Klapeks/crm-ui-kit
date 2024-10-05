@@ -3,7 +3,7 @@
 .alert {
     position: relative;
     padding: 10px;
-    border-radius: 6px;
+    border-radius: var(--border-radius);
     color: var(--current-color);
     @include colored-element();
 }

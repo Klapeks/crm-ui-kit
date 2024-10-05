@@ -67,7 +67,7 @@ export const defaultColorScheme: ThemeOptions = {
     themeColors: lightTheme,
     other: {
         componentBorderRadion: 10,
-        borderRadius: 6,
-        smallBorderRadius: 3
+        borderRadius: 8,
+        smallBorderRadius: 4
     },
 }
