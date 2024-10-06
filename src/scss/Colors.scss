@@ -1,10 +1,5 @@
 @import './Variables.scss';
 
-:root {
-    // 100 85 70 55 40 25 10
-    --current-color: var(--main-color);
-}
-
 @function hexa($hex, $alpha) {
     @return rgba(red($hex), green($hex), blue($hex), $alpha);
 }

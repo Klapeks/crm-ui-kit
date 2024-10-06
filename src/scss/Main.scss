@@ -6,6 +6,10 @@
     font-family: 'Poppins', sans-serif;
 }
 
+:root {
+    // 100 85 70 55 40 25 10
+    --current-color: var(--main-color);
+}
 
 body {
     min-height: 100dvh;
