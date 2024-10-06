@@ -1,0 +1,33 @@
+
+
+input[type="color"], .color-picker {
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    outline: none;
+    --cn-br: 10px;
+    &:hover {
+        --cn-br: 5px;
+    }
+    &::-webkit-color-swatch-wrapper {
+        padding: 0;
+    }
+    &::-webkit-color-swatch {
+        border: none;  
+        border-radius: var(--cn-br);
+        transition: border-radius 100ms;
+    }
+    &::-moz-focus-inner {
+        border: none;
+        padding: 0;
+        border-radius: var(--cn-br);
+        transition: border-radius 100ms;
+    }
+    &::-moz-color-swatch {
+        border: none;
+        border-radius: var(--cn-br);
+        transition: border-radius 100ms;
+    }
+    border-radius: var(--cn-br);
+    transition: border-radius 100ms;
+}

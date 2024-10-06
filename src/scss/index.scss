@@ -3,11 +3,3 @@
 @import './forms';
 @import './components';
 @import './Main.scss';
-
-body {
-    color: var(--text-color);
-    background-color: var(--background-color);
-}
-*[opacity] {
-    opacity: attr(opacity number);
-}

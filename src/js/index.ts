@@ -43,8 +43,8 @@ function loadVariables(options: ThemeOptions) {
     addVariable('--component-color', theme.componentColor);
     addVariable('--component-shadow', theme.componentShadow);
     addVariable('--none-color', theme.noneColor);
-    addVariable('--invert-if-dark', theme.darkInversion ? 'invert(0)' : 'invert(1)');
-    addVariable('--invert-if-light', theme.lightInversion ? 'invert(0)' : 'invert(1)');
+    addVariable('--invert-if-dark', theme.darkInversion ? 'invert(1)' : 'invert(0)');
+    addVariable('--invert-if-light', theme.lightInversion ? 'invert(1)' : 'invert(0)');
 
     const other = options.other;
     addVariable('--component-border-radius', other.componentBorderRadion + 'px');

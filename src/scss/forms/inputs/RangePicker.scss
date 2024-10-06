@@ -1,0 +1,35 @@
+
+@mixin __slider-thumb() {
+    appearance: none;
+    border: none;
+    border-radius: 100%;
+    background-color: var(--current-color);
+    height: 16px;
+    width: 16px;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.5);
+}
+
+input[type="range"] {
+    appearance: none;
+    // overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+    height: 8px;
+    border-radius: 4px;
+    // background-color: var(--none-color);
+    background-color: var(--current-color);
+
+    // // line
+    // &::-webkit-slider-runnable-track, &::-moz-range-track {
+    //     background: var(--current-color);
+    //     height: 5px;
+    // }
+
+    // Dot
+    &::-webkit-slider-thumb {
+        @include __slider-thumb();
+    }
+    &::-moz-range-thumb {
+        @include __slider-thumb();
+    }
+}

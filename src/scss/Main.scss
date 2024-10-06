@@ -9,7 +9,18 @@
 
 body {
     min-height: 100dvh;
+    color: var(--text-color);
     background: var(--background-color);
     overflow-x: hidden;
     .op-50 { opacity: 0.5; }
+
+    i, i::before {
+        vertical-align: middle;
+    }
+    &.theme-dark {
+        color-scheme: dark;
+    }
+}
+*[opacity] {
+    opacity: attr(opacity number);
 }

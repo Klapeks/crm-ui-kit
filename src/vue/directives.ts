@@ -30,6 +30,15 @@ const directives = {
                 })
             }
         });
+        app.directive('auto-input', {
+            mounted: (el: HTMLElement, binding: any) => {
+                if (!(el instanceof HTMLLabelElement)) return;
+                el.addEventListener('click', () => {
+                    let i = el.parentElement?.querySelectorAll('input')?.[0];
+                    if (i instanceof HTMLInputElement) i.focus()
+                })
+            }
+        });
     }
 }
 export default directives;
