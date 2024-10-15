@@ -1,0 +1,18 @@
+
+
+.divider {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    &::before, &::after {
+        content: '';
+        flex: 1;
+        position: relative;
+        display: inline-block;
+        background-color: var(--text-color);
+        opacity: 0.1;
+        margin-top: 2px;
+        height: 1px;
+    }
+}
