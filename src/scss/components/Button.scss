@@ -1,7 +1,7 @@
 @import '../Colors.scss';
 @import '../Variables.scss';
 
-.button, .btn {
+.button, .btn, .component-button {
     position: relative;
     padding: 5px 10px;
 
@@ -19,11 +19,16 @@
     outline: none;
     border: none;
     cursor: pointer;
-
     @include hoverable(150ms, 0.1, var(--current-color));
-    @include colored-element();
     @include unselectable();
+}
+
+.button, .btn {
+    @include colored-element();
     @include hovered-colored-element();
+}
+.component-button {
+    @extend .component;
 }
 
 span.v-button-ripple {
