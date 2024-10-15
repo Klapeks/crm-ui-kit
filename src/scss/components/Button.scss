@@ -19,16 +19,17 @@
     outline: none;
     border: none;
     cursor: pointer;
-    @include hoverable(150ms, 0.1, var(--current-color));
     @include unselectable();
 }
 
 .button, .btn {
+    @include hoverable(150ms, 0.1, var(--current-color));
     @include colored-element();
     @include hovered-colored-element();
 }
 .component-button {
     @extend .component;
+    @include hoverable(150ms, 0.1, var(--text-color));
 }
 
 span.v-button-ripple {
