@@ -11,11 +11,8 @@
     justify-content: center;
     gap: var(--gap, 5px);
 
-    color: var(--current-color);
     text-decoration: none;
-    background: transparent;
     font-size: 16px;
-    border-radius: var(--border-radius);
     outline: none;
     border: none;
     cursor: pointer;
@@ -23,6 +20,9 @@
 }
 
 .button, .btn {
+    color: var(--current-color);
+    background: transparent;
+    border-radius: var(--border-radius);
     @include hoverable(150ms, 0.1, var(--current-color));
     @include colored-element();
     @include hovered-colored-element();
