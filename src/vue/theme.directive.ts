@@ -3,8 +3,7 @@ import { themes } from "../js";
 const _elements = new Set<HTMLElement>();
 
 document.addEventListener('bigwash:theme-changed', (event) => {
-    const theme = (event as any).bigwash?.event;
-    console.log("BigWash:Theme-Changed event:", (event as any).bigwash)
+    const theme = (event as any).bigwash?.theme;
     if (!theme) return;
     _elements.forEach(el => {
         el.classList.remove("theme-light", "theme-dark");
@@ -18,7 +17,6 @@ export default {
             mounted: (el: HTMLElement) => {
                 el.classList.add("theme-" + themes.getCurrentTheme());
                 _elements.add(el);
-                console.log("Element marked as themed:", el);
             },
             unmounted: (el: HTMLElement) => _elements.delete(el),
         })
