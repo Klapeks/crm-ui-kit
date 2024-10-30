@@ -21,9 +21,8 @@ body {
     i, i::before {
         vertical-align: middle;
     }
-    &.theme-dark {
-        color-scheme: dark;
-    }
+    &.theme-dark { color-scheme: dark; }
+    &.theme-light { color-scheme: light; }
 }
 *[opacity] {
     opacity: attr(opacity number);

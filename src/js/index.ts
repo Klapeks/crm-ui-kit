@@ -76,13 +76,31 @@ let currentTheme = 'light';
 export const themes = {
     setTheme(theme: string) {
         currentTheme = theme;
+
+        const classList = document.body.classList;
+        classList.remove("theme-light", "theme-dark");
+        classList.add("theme-" + themes.getVisualTheme(theme));
+
         loadVariables(themes.getCurrentThemeOptions());
+
+        const event = new Event("bigwash:theme-changed", {
+            bubbles: true, cancelable: false
+        });
+        (event as any).bigwash = { 
+            theme: themes.getVisualTheme(theme)
+        };
+        document.dispatchEvent(event);
     },
     getCurrentTheme(): string {
         return currentTheme;
     },
     getCurrentThemeOptions(): ThemeOptions {
         return colorSchemes.get(currentTheme)!;
+    },
+    getVisualTheme(theme: string | "system") {
+        if (theme !== "system") return theme;
+        const isDark = window.matchMedia("(prefers-color-scheme: dark)");
+        return isDark.matches ? "dark" : "light";
     }
 }
 

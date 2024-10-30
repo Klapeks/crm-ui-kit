@@ -1,8 +1,10 @@
 import rippleDirective from "./ripple.directive";
+import themeDirective from "./theme.directive";
 
 const directives = {
     enableAll(app: any) {
         rippleDirective.enable(app);
+        themeDirective.enable(app);
         
         app.directive('grid', {
             mounted: (el: HTMLElement, binding: any) => {
