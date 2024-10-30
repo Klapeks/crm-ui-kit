@@ -5,11 +5,10 @@
 }
 
 @mixin colored-element($border: 6px, $opacity: 0.25) {
-    --text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
     &.opacity {
         background-color: transparent;
         color: var(--current-color);
-        text-shadow: var(--text-shadow);
+        text-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
         @include before-background(var(--current-color), $opacity, $border);
     }
     &.outline {

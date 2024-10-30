@@ -1,9 +1,13 @@
 
 
-.flex {
+.flex, .flex-center {
     display: flex;
     flex-direction: column;
     gap: var(--gap, 10px);
+    &-center {
+        align-items: center;
+        justify-content: center;
+    }
 }
 .short-flex {
     display: flex;
@@ -47,4 +51,7 @@
 .center-self { align-self: center; }
 .space-between {
     justify-content: space-between;
+}
+.no-wrap {
+    flex-wrap: nowrap;
 }
