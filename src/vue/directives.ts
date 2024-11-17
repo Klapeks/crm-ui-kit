@@ -12,6 +12,12 @@ const directives = {
                 el.style.gridTemplateColumns = `repeat(${amount}, 1fr)`;
             }
         });
+        app.directive('grid-autofill', {
+            mounted: (el: HTMLElement, binding: any) => {
+                let width = binding.value || 250;
+                el.style.gridTemplateColumns = `repeat(auto-fill, minmax(${width}px, 1fr))`;
+            }
+        });
         app.directive('gap', {
             mounted: (el: HTMLElement, binding: any) => {
                 el.style.gap = binding.value + 'px';

@@ -28,7 +28,7 @@
     gap: var(--gap, 10px);
     flex-wrap: wrap;
 
-    &-center {
+    &.inline-center {
         justify-content: center;
     }
 }
