@@ -59,3 +59,18 @@
 .no-wrap {
     flex-wrap: nowrap;
 }
+
+
+.fixed {
+    position: fixed;
+    &.full-width {
+        min-width: 100vw;
+        max-width: 100vw;
+    }
+    
+    &-top-left {
+        top: 0;
+        left: 0;
+        @extend .fixed;
+    }
+}
