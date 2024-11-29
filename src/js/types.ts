@@ -1,5 +1,5 @@
 import { HexColor } from "./color.utilts";
-import { DefaultColor } from "./defaults";
+import { DefaultColor } from "./themes/default.colors";
 
 export type ThemeOptions = {
     name: string,
@@ -22,7 +22,6 @@ export type ThemeOptions = {
         componentColor: HexColor,
         componentShadow: string,
         noneColor: HexColor,
-
         darkInversion: boolean,
         lightInversion: boolean,
     },
