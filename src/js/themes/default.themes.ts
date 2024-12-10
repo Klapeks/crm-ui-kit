@@ -37,10 +37,7 @@ colorSchemes.createColorScheme({
 })
 colorSchemes.createColorScheme({
     name: "dark",
-    themeColors: darkTheme,
-    colors: {
-        cyan: "#000000"
-    }
+    themeColors: darkTheme
 })
 
 const defaultThemes = {
