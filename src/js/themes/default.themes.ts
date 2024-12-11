@@ -3,6 +3,7 @@ import colorSchemes, { defaultColorScheme } from './color.schemes';
 
 export const lightTheme: ThemeOptions['themeColors'] = {
     textColor: "#000",
+    invertedTextColor: "#FFF",
     backgroundColor: "#F2F2F2",
     componentColor: "#FFF",
     componentShadow: [
@@ -16,6 +17,7 @@ export const lightTheme: ThemeOptions['themeColors'] = {
 }
 export const darkTheme: ThemeOptions['themeColors'] = {
     textColor: "#FFF",
+    invertedTextColor: "#000",
     backgroundColor: "#25293C",
     componentColor: "#2F3349",
     componentShadow: [

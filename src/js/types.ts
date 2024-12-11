@@ -18,6 +18,7 @@ export type ThemeOptions = {
     },
     themeColors: {
         textColor: HexColor,
+        invertedTextColor: HexColor,
         backgroundColor: HexColor,
         componentColor: HexColor,
         componentShadow: string,

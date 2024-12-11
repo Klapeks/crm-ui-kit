@@ -8,7 +8,8 @@ const defaultColors = {
     blue: "#5555ff",
     cyan: "#00CFE8",
     purple: "#7367F0",
-    white: "#FFFFFF"
+    white: "#FFFFFF",
+    black: "#000000"
 
     // old-colors (by Klapeks)
     // gray: "#818390",

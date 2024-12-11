@@ -1,6 +1,9 @@
 @import '../Colors.scss';
 
 .alert {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap, 5px);
     position: relative;
     padding: 10px;
     border-radius: var(--border-radius);

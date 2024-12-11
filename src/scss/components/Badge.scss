@@ -13,8 +13,15 @@
     border-radius: var(--border-radius);
     color: var(--current-color);
     @include colored-element();
+}
+.small-badge, .small-badge-pill {
+    @extend .badge;
+    border-radius: var(--small-border-radius);
+    --border-width: 0.5px;
+    font-size: 12px;
+    padding: 2px 5px;
+}
 
-    &.badge-pill {
-        --border-radius: 100px;
-    }
+.badge-pill, .small-badge-pill {
+    border-radius: 100px;
 }
