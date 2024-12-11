@@ -1,0 +1,48 @@
+@import '../Variables.scss';
+@import '../components/Component.scss';
+@import '../components/Button.scss';
+
+.settings-block {
+    @extend .component;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+
+    .settings-item {
+        @extend .simple-button;
+        justify-content: flex-start;
+        gap: var(--gap, 12px);
+        text-align: left;
+
+        border-radius: 0;
+        padding: 10px;
+        color: var(--text-color);
+        background: transparent;
+        @include hoverable(150ms, 0.1, #777, visible);
+
+        .settings-icon {
+            position: relative;
+            min-width: var(--icon-size, 40px);
+            height: var(--icon-size, 40px);;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            overflow: hidden;
+            color: var(--current-color);
+            @include before-background(var(--current-color), 0.1);
+        }
+        small { opacity: 0.7; }
+    }
+    // divider
+    .settings-item:not(:first-child)::before {
+        content: '';
+        position: absolute;
+        top: -1px;
+        right: 10px;
+        // 10 padding, 40 icon, 12 gap
+        width: calc(100% - 72px);
+        height: 2px;
+        background: rgba(151, 151, 151, 0.25);
+    }
+}

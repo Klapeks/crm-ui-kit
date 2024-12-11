@@ -59,11 +59,11 @@
     }
 }
 
-@mixin hoverable($time: 100ms, $opacity: 0.25, $background: #000) {
+@mixin hoverable($time: 100ms, $opacity: 0.25, $background: #000, $overflow: hidden) {
     --hover-opacity: #{$opacity};
     --hover-background: #{$background};
     position: relative;
-    overflow: hidden;
+    overflow: $overflow;
     &::after {
         content: '';
         background-color: var(--hover-background);
