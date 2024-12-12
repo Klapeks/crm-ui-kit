@@ -10,7 +10,7 @@ export const defaultColorScheme: ThemeOptions = {
         secondary: "gray",
         success: "green",
         danger: "red",
-        warning: "yellow",
+        warning: "orange",
         info: "cyan",
         dev: "blue"
     },

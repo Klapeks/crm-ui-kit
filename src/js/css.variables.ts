@@ -1,3 +1,4 @@
+import { backgroundOrientedTextColor } from "./themes/default.colors";
 import { ThemeOptions } from "./types";
 
 let styleElement: HTMLStyleElement | undefined = undefined;
@@ -12,9 +13,19 @@ function loadVariables(options: ThemeOptions) {
     function addVariable(key: string, value: string) {
         _rawCSS += '\n' + key + ": " + value + ";";
     }
+    function isDarkTextColor(color: string) {
+        if (color in options.namedColors) {
+            color = (options.namedColors as any)[color];
+        }
+        return (backgroundOrientedTextColor as any)[color] == 'dark';
+    }
     function registerColor(color: string, className?: string) {
+        const isDark = isDarkTextColor(color);
         _rawCSS += '\n.' + (className||color) + "-color { "
-            + "--current-color: var(--" + color + "-color); }";
+            + "--current-color: var(--" + color + "-color); "
+            + `--background-oriented-text-color: ${isDark ? 'black' : 'white'}; `
+            + `--background-oriented-text-shadow: ${isDark ? 'unset' : '0 0 3px rgba(0, 0, 0, 0.1)'}; `
+            + "}";
         _rawCSS += '\n.' + (className||color) + "-text-color { "
             + "--current-text-color: var(--" + color + "-color); "
             + "color: var(--" + color + "-color); }";

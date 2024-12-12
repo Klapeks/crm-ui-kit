@@ -49,3 +49,7 @@ input[type="week"] {
         margin-left: 10px;
     }
 }
+
+input[unclickable] {
+    pointer-events: none;
+}

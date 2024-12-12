@@ -34,7 +34,10 @@ const directives = {
                 if (!(el instanceof HTMLLabelElement)) return;
                 el.addEventListener('click', () => {
                     let i = el.parentElement?.querySelectorAll('input')?.[0];
-                    if (i instanceof HTMLInputElement) i.click()
+                    if (i instanceof HTMLInputElement) {
+                        if (i.getAttribute('unclickable')) return;
+                        i.click();
+                    }
                 })
             }
         });
