@@ -29,7 +29,8 @@ export type ThemeOptions = {
     other: {
         componentBorderRadion: number,
         borderRadius: number,
-        smallBorderRadius: number
+        smallBorderRadius: number,
+        mainOrientedTextColor: DefaultColor | HexColor
     }
 }
 

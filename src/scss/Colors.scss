@@ -19,7 +19,7 @@
     }
     &.solid {
         // --text-color: white;
-        color: var(--background-oriented-text-color, white);
+        color: var(--background-oriented-text-color, var(--main-oriented-text-color, white));
         background-color: var(--current-color);
         text-shadow: var(--background-oriented-text-shadow);
         --ripple-opacity: 0.2;

@@ -55,6 +55,8 @@ function loadVariables(options: ThemeOptions) {
     addVariable('--component-border-radius', other.componentBorderRadion + 'px');
     addVariable('--border-radius', other.borderRadius + 'px');
     addVariable('--small-border-radius', other.smallBorderRadius + 'px');
+    const _t = other.mainOrientedTextColor || 'white';
+    addVariable('--main-oriented-text-color', (options.colors as any)[_t] || _t);
     
     _rawCSS = ':root {' + _rawCSS + "\n}";
     Object.keys(options.colors).forEach((color) => registerColor(color));

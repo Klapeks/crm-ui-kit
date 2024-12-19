@@ -19,7 +19,8 @@ export const defaultColorScheme: ThemeOptions = {
     other: {
         componentBorderRadion: 10,
         borderRadius: 8,
-        smallBorderRadius: 5
+        smallBorderRadius: 5,
+        mainOrientedTextColor: "white"
     },
 }
 
@@ -34,10 +35,12 @@ function _merge(obj1: any, obj2: any): void {
 
 const theme$scheme = new Map<string, ThemeOptions>();
 const colorSchemes = {
-    setMainColor(mainColor: DefaultColor | HexColor) {
+    setMainColor(mainColor: DefaultColor | HexColor, textColor?: DefaultColor | HexColor) {
         defaultColorScheme.namedColors.main = mainColor;
+        if (textColor) defaultColorScheme.other.mainOrientedTextColor = textColor;
         theme$scheme.forEach(theme => {
             theme.namedColors.main = mainColor;
+            if (textColor) theme.other.mainOrientedTextColor = textColor;
         });
     },
     getColorScheme(theme: string) {
