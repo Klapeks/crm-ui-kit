@@ -1,5 +1,6 @@
+import { HexColor } from "../color.utilts";
 import { DeepPartial, ThemeOptions } from "../types";
-import defaultColors from "./default.colors";
+import defaultColors, { DefaultColor } from "./default.colors";
 
 
 export const defaultColorScheme: ThemeOptions = {
@@ -33,6 +34,12 @@ function _merge(obj1: any, obj2: any): void {
 
 const theme$scheme = new Map<string, ThemeOptions>();
 const colorSchemes = {
+    setMainColor(mainColor: DefaultColor | HexColor) {
+        defaultColorScheme.namedColors.main = mainColor;
+        theme$scheme.forEach(theme => {
+            theme.namedColors.main = mainColor;
+        });
+    },
     getColorScheme(theme: string) {
         return theme$scheme.get(theme);
     },
