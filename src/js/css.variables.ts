@@ -37,7 +37,7 @@ function loadVariables(options: ThemeOptions) {
     });
     Object.keys(options.namedColors).forEach(named => {
         const color = (options.namedColors as any)[named];
-        const hex = (options.colors as any)[color];
+        const hex = (options.colors as any)[color] || color;
         addVariable(`--${named}-color`, hex);
     });
 
