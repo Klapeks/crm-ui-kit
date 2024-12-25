@@ -1,6 +1,8 @@
+@import '../Variables.scss';
 @import '../Colors.scss';
 
-.badge, .badge-pill {
+.badge, .badge-pill, .box-icon {
+    --badge-border-radius: var(--border-radius);
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -10,13 +12,13 @@
 
     position: relative;
     padding: 5px 10px;
-    border-radius: var(--border-radius);
+    border-radius: var(--badge-border-radius);
     color: var(--current-color);
-    @include colored-element();
+    @include colored-element(0.25, var(--badge-border-radius));
 }
 .small-badge, .small-badge-pill {
     @extend .badge;
-    border-radius: var(--small-border-radius);
+    --badge-border-radius: var(--small-border-radius);
     --border-width: 0.5px;
     font-size: 12px;
     padding: 2px 5px;
@@ -24,4 +26,8 @@
 
 .badge-pill, .small-badge-pill {
     border-radius: 100px;
+}
+.box-icon { 
+    --badge-border-radius: 7px; 
+    @include unselectable();
 }

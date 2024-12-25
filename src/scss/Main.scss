@@ -20,6 +20,7 @@ body {
 
     i, i::before {
         vertical-align: middle;
+        // line-height: 0;
     }
     &.theme-dark { color-scheme: dark; }
     &.theme-light { color-scheme: light; }

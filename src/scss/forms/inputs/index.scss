@@ -1,0 +1,16 @@
+@import './Input.scss';
+@import './Checkbox.scss';
+@import './Radio.scss';
+@import './Switcher.scss';
+@import './Dropdown.scss';
+@import './SegmentPicker.scss';
+@import './ColorPicker.scss';
+@import './RangePicker.scss';
+@import './Chips.scss';
+
+label {
+    @include unselectable();
+}
+*:has(> input:disabled) {
+    > label { opacity: 0.5; }
+}
