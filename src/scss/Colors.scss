@@ -4,7 +4,7 @@
     @return rgba(red($hex), green($hex), blue($hex), $alpha);
 }
 
-@mixin colored-element($opacity: 0.25, $border: var(--border-radius)) {
+@mixin colored-element($opacity: var(--colored-element-opcaity, 0.25), $border: var(--border-radius)) {
     &.opacity {
         background-color: transparent;
         color: var(--current-text-color, var(--current-color));
