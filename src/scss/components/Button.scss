@@ -17,6 +17,10 @@
     border: none;
     cursor: pointer;
     @include unselectable();
+
+    &:disabled, &.disabled {
+        opacity: 0.5;
+    }
 }
 
 .button, .btn {
