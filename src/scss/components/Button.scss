@@ -19,6 +19,7 @@
     @include unselectable();
 
     &:disabled, &.disabled {
+        cursor: not-allowed;
         opacity: 0.5;
     }
 }
@@ -30,6 +31,10 @@
     @include hoverable(150ms, 0.1, var(--current-color));
     @include colored-element();
     @include hovered-colored-element();
+
+    &:disabled, &.disabled {
+        @include unhoverable();
+    }
 }
 .component-button {
     @extend .component;
