@@ -55,7 +55,7 @@ const directives = {
                 if (!(el instanceof HTMLInputElement)) return;
                 el.addEventListener('click', (event) => {
                     event.preventDefault();
-                    event.stopPropagation();
+                    // event.stopPropagation();
                     return false;
                 })
             }
