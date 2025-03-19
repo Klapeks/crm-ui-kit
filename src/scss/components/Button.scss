@@ -41,6 +41,19 @@
     @include hoverable(150ms, 0.1, var(--text-color));
 }
 
+
+
+.dashed-button {
+    border: var(--border-size, 3px) dashed var(--gray-color);
+    color: var(--text-color);
+    flex-direction: column;
+    border-radius: var(--component-border-radius);
+    background-color: transparent;
+}
+
+
+
+
 span.v-button-ripple {
     position: absolute;
     border-radius: 50%;
