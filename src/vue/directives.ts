@@ -50,6 +50,16 @@ const directives = {
                 })
             }
         });
+        app.directive('uncheckable', {
+            mounted: (el: HTMLElement, binding: any) => {
+                if (!(el instanceof HTMLInputElement)) return;
+                el.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return false;
+                })
+            }
+        });
     }
 }
 export default directives;
