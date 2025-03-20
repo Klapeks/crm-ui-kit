@@ -48,8 +48,6 @@ function toHSL(color: HexColor | RGBColor) {
     ];
 }
 
-const colorUtils = {
+export const colorUtils = {
     toRGBColor, toRGBInt, toHex, toHSL
 };
-
-export default colorUtils;
