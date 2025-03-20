@@ -11,15 +11,11 @@ function toRGBColor(hex: HexColor | string): RGBColor {
     ];
 }
 
-function toRGBInt(hex: HexColor): number;
-function toRGBInt(color: RGBColor): number;
-function toRGBInt(color: string | RGBColor): number {
+function toRGBInt(color: HexColor | RGBColor): number {
     if (typeof color === "string") color = toRGBColor(color);
     return (color[0] << 16) + (color[1] << 8) + color[2]
 }
 
-function toHex(int: number): string;
-function toHex(color: RGBColor): string;
 function toHex(color: number | RGBColor): HexColor {
     if (typeof color != "number") {
         color = toRGBInt(color);
