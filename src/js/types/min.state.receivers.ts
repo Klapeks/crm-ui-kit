@@ -1,16 +1,11 @@
-import { DeepReadonly } from "./deep.types";
-import { Flatten } from "./flat.types";
-
 export const stateTransporterEvent = (event: string, stateName?: string) => {
     return 'state-transporter:' + event + (stateName ? (':' + stateName) : '');
 }
 
 const event = stateTransporterEvent;
 
-function setObjectFieldByFlattenKey<
-    S, B extends Flatten<S>, K extends keyof B
->(state: S, flatKey: K, newValue: B[K]): B[K] {
-    if (!flatKey) return undefined as any;
+function setObjectFieldByFlattenKey(state: any, flatKey: string, newValue: any) {
+    if (!flatKey || !state) return undefined as any;
     const keysArr = (flatKey as string).split('.');
     let obj: any = state;
             
@@ -24,39 +19,44 @@ function setObjectFieldByFlattenKey<
     }
     const oldValue = obj[keysArr[keysArr.length - 1]];
     obj[keysArr[keysArr.length - 1]] = newValue;
-    return oldValue as B[K];
+    return oldValue;
 }
 
-export interface CreateStateReceiverOptions<
-    S extends object, B = Flatten<S>
-> {
+export interface CreateStateReceiverOptions<SH extends object> {
     websocket: { emit: (...args: any[]) => any, on: (...args: any[]) => any },
     stateName: string,
-    logger: { log: (...args: any) => any },
-    defaultState?: S,
-    onChange?: <K extends keyof B>(
-        keyArr: K, value: B[K], oldValue: B[K]
-    ) => any,
+    stateHolder: {
+        object: SH,
+        field: keyof SH
+    },
+    logger?: { log: (...args: any) => any },
+    // onChange?: <K extends keyof B>(
+    //     keyArr: K, value: B[K], oldValue: B[K]
+    // ) => any,
     onDestroy?: () => any
 }
 
-export function createStateReceiver<S extends object>(options: CreateStateReceiverOptions<S>) {
+export function createStateReceiver(options: CreateStateReceiverOptions<any>) {
+    const logger = options.logger || console;
     const ws = options.websocket;
-    const _state = JSON.parse(JSON.stringify(options.defaultState || {}));
 
     ws.on(event('state-update', options.stateName), (keysArr: any, value: any) => {
         try {
-            const oldValue = setObjectFieldByFlattenKey(_state, keysArr, value);
-            if (options.onChange && oldValue != value) {
-                options.onChange(keysArr.join('.') as any, value, oldValue);
-            }
+            if (!options.stateHolder.object[options.stateHolder.field]) return;
+            const oldValue = setObjectFieldByFlattenKey(
+                options.stateHolder.object[options.stateHolder.field], 
+                keysArr, value);
+            // if (options.onChange && oldValue != value) {
+            //     options.onChange(keysArr.join('.') as any, value, oldValue);
+            // }
         } catch (err) {
-            console.log("Error while flow-meters:state-update", err);
-            console.log("keys:", keysArr, '| value:', value);
+            logger.log("Error while flow-meters:state-update", err);
+            logger.log("keys:", keysArr, '| value:', value);
         }
     });
     ws.on(event('full-state-update', options.stateName), (newState: any) => {
-        Object.keys(newState).forEach(key => _state[key] = newState[key]);
+        options.stateHolder.object[options.stateHolder.field] = newState;
+        // Object.keys(newState).forEach(key => _state[key] = newState[key]);
     });
     ws.on(event('destroy', options.stateName), () => {
         if (options.onDestroy) options.onDestroy();
@@ -69,7 +69,6 @@ export function createStateReceiver<S extends object>(options: CreateStateReceiv
     });
     
     return {
-        state: _state as DeepReadonly<S>,
         refreshState: () => {
             ws.emit(event('client:get-full-state'), options.stateName);
         }
