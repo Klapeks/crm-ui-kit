@@ -10,8 +10,7 @@ function setObjectFieldByFlattenKey(state: any, flatKey: string, newValue: any) 
     let obj: any = state;
             
     // console.log("value (will) changed in", key);
-    let i = 0;
-    while (i < keysArr.length - 1) {
+    for (let i = 0; i < keysArr.length - 1; i++) {
         if (!obj[keysArr[i]]) {
             obj[keysArr[i]] = {};
         }
@@ -36,7 +35,7 @@ export interface CreateStateReceiverOptions<SH extends object> {
     onDestroy?: () => any
 }
 
-export function createStateReceiver(options: CreateStateReceiverOptions<any>) {
+export function createStateReceiver<SH extends object>(options: CreateStateReceiverOptions<SH>) {
     const logger = options.logger || console;
     const ws = options.websocket;
 
