@@ -1,4 +1,4 @@
-@import './Variables.scss';
+@import './Functions.scss';
 
 @function hexa($hex, $alpha) {
     @return rgba(red($hex), green($hex), blue($hex), $alpha);

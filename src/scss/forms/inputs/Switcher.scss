@@ -1,4 +1,4 @@
-@import '../../Variables.scss';
+@import '../../Functions.scss';
 
 input.switcher, input[role="switch"] {
     $switcher-size: var(--switcher-size, 20px);
