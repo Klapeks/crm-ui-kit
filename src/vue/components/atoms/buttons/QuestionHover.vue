@@ -25,7 +25,7 @@ const sizeIt = (size: number | string) => {
 </script>
 
 <style scoped lang="scss">
-@import '../../../../functions.scss';
+@import '../../../../../functions.scss';
 
 .question-hover {
     position: relative;
