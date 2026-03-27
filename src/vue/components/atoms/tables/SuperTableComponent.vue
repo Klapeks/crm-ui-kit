@@ -61,8 +61,9 @@ import IconImage from '../icons/IconImage.vue';
 import { vueRequired } from '../../../utils';
 import Pagination from '../buttons/Pagination.vue';
 import LoadingAnimation from '../other/LoadingAnimation.vue';
-import useBitStorage from '../../../hooks/stores/bit.storage';
-import { SuperTable } from './super.table';
+import type { SuperTable } from './super.table';
+import { maxPagesOf } from '../../../../js';
+import { useBitStorage } from '../../../hooks';
 
 
 export default defineComponent({
@@ -108,7 +109,7 @@ export default defineComponent({
         }
     },
     methods: {
-        maxPagesOf: SuperTable.maxPagesOf,
+        maxPagesOf,
         name(name: string | { name: string } | undefined) {
             if (name === undefined) return 'undefined';
             return typeof name == 'string' ? name : name.name;

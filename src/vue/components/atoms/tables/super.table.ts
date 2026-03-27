@@ -42,7 +42,4 @@ export namespace SuperTable {
         return { name, show, html };
     }
 
-    export function maxPagesOf(elementsPerPage: number, totalElements: number) {
-        return (((totalElements - 1) / elementsPerPage) | 0) + 1
-    }
 }

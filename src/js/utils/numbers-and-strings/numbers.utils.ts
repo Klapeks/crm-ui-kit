@@ -3,6 +3,10 @@
 //     return +(num || 0) || 0;
 // }
 
+export function maxPagesOf(elementsPerPage: number, totalElements: number) {
+    return (((totalElements - 1) / elementsPerPage) | 0) + 1
+}
+
 export const numbersUtils = {
     pad0(num: number, maxlen: number): string {
         return num.toString().padStart(maxlen, '0');
