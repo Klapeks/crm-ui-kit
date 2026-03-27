@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
 import { vueRequired, vueRequiredObject } from '../../../utils';
-import useSonner, { Toast } from './sonner.store';
+import { Toast, useSonner } from './sonner.store';
 import { onMounted, ref, useTemplateRef } from 'vue';
 
 const sonner = useSonner();
