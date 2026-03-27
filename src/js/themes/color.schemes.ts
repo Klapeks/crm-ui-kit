@@ -1,6 +1,7 @@
-import { HexColor } from "../color.utilts";
-import { DeepPartial, ThemeOptions } from "../types";
+import { DeepPartial } from "../types/deep.types";
+import { HexColor } from "../utils/colors/color.utilts";
 import defaultColors, { DefaultColor } from "./default.colors";
+import { ThemeOptions } from "./theme.types";
 
 
 export const defaultColorScheme: ThemeOptions = {

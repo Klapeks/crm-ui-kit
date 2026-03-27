@@ -1,7 +1,7 @@
-import rippleDirective from "./ripple.directive";
-import themeDirective from "./theme.directive";
+import { rippleDirective } from "./ripple.directive";
+import { themeDirective } from "./theme.directive";
 
-const directives = {
+export const directives = {
     enableAll(app: any) {
         rippleDirective.enable(app);
         themeDirective.enable(app);
@@ -60,4 +60,3 @@ const directives = {
         });
     }
 }
-export default directives;

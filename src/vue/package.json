@@ -1,0 +1,22 @@
+{
+    "name": "bigwash-ui-kit-vue",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+    },
+    "dependencies": {
+        "dotenv": "^17.2.0",
+        "pinia": "^2.2.6",
+        "sweetalert2": "^11.6.15",
+        "vue": "3.5.13"
+    },
+    "devDependencies": {
+        "@tsconfig/node22": "22.0.0",
+        "@types/node": "^22.9.3",
+        "@vue/tsconfig": "^0.7.0",
+        "sass": "~1.45.2",
+        "typescript": "~5.6.3",
+        "vue-tsc": "^2.1.10"
+    }
+}

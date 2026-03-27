@@ -1,4 +1,4 @@
-import { themes } from "../js";
+import { themes } from "../../../js";
 
 const _elements = new Set<HTMLElement>();
 
@@ -11,7 +11,7 @@ document.addEventListener('bigwash:theme-changed', (event) => {
     })
 })
 
-export default {
+export const themeDirective = {
     enable(app: any) {
         app.directive('theme', {
             mounted: (el: HTMLElement) => {

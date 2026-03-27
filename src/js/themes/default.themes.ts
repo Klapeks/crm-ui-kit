@@ -1,5 +1,5 @@
-import { ThemeOptions } from '../types';
 import colorSchemes, { defaultColorScheme } from './color.schemes';
+import { ThemeOptions } from './theme.types';
 
 export const lightTheme: ThemeOptions['themeColors'] = {
     textColor: "#000",

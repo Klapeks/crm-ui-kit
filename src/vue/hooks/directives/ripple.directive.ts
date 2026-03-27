@@ -14,7 +14,7 @@ function ripple(this: HTMLElement, event: MouseEvent) {
     }, 1000);
 }
 
-export default {
+export const rippleDirective = {
     enable(app: any) {
         app.directive('ripple', {
             mounted: (el: HTMLElement) => el.addEventListener('click', ripple),

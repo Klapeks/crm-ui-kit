@@ -1,5 +1,5 @@
-import { HexColor } from "./color.utilts";
-import { DefaultColor } from "./themes/default.colors";
+import { HexColor } from "../utils/colors/color.utilts"
+import { DefaultColor } from "./default.colors"
 
 export type ThemeOptions = {
     name: string,
@@ -33,7 +33,3 @@ export type ThemeOptions = {
         mainOrientedTextColor: DefaultColor | HexColor
     }
 }
-
-export type DeepPartial<T> = T extends object ? {
-    [P in keyof T]?: DeepPartial<T[P]>;
-} : T;

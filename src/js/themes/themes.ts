@@ -1,6 +1,6 @@
-import cssVariables from "../css.variables";
-import { ThemeOptions } from "../types";
+import cssVariables from "./css.variables";
 import colorSchemes from "./color.schemes";
+import { ThemeOptions } from "./theme.types";
 
 let currentTheme = 'light';
 const themes = {

@@ -1,5 +1,5 @@
-import { backgroundOrientedTextColor } from "./themes/default.colors";
-import { ThemeOptions } from "./types";
+import { backgroundOrientedTextColor } from "./default.colors";
+import { ThemeOptions } from "./theme.types";
 
 let styleElement: HTMLStyleElement | undefined = undefined;
 
