@@ -1,7 +1,7 @@
 import { domFileUtils } from "./dom/file.utils";
-import { bits } from "./numbers/bits";
-import { numbersUtils } from "./numbers/numbers.utils";
-import { stringUtils } from "./numbers/string.utils";
+import { bits } from "./numbers-and-strings/bits";
+import { numbersUtils } from "./numbers-and-strings/numbers.utils";
+import { stringUtils } from "./numbers-and-strings/string.utils";
 
 export function inlineSwitch<T extends string | number, K = string>(
     object: T, cases: { [key in T]: K } & { _default: K }
