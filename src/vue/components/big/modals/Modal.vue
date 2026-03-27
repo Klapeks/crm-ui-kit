@@ -11,18 +11,8 @@
 
 <script lang="ts">
 import { defineComponent, PropType, StyleValue } from 'vue';
+import { ModalProps } from './modal.types';
 
-export const modalProps = {
-    id: String,
-    style: [String, Object] as PropType<StyleValue>,
-    modalClass: [String, Object] as PropType<any>
-} as const;
-
-export interface ModalProps {
-    id?: string,
-    style?: StyleValue,
-    modalClass?: any
-}
 export default defineComponent({
     name: "Modal",
     props: {

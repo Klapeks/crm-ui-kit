@@ -1,4 +1,5 @@
 export * from './modals.mixin';
+export * from './modal.types';
 
 import ContextMenu from "./ContextMenu.vue";
 import Modal from "./Modal.vue";
