@@ -39,5 +39,7 @@ export const swalUtils = {
     },
     toast(title: string, type: "success" | "error" | "warning" | "info", args?: {
         timeMs?: number, description?: string
-    }) {}
+    }) {
+        // redefined in vue
+    }
 }
