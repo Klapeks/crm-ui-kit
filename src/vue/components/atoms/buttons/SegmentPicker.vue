@@ -1,0 +1,109 @@
+<template>
+    <div class="segment-picker" :style="styles()" 
+    :class="{comp: type == 'component'}">
+        <div v-for="(value, index) of values" class="segment-value"
+        @click="$emit('select', index)">
+            <i v-if="value.startsWith('fa')" :class="value"/>
+            <p v-else>{{ value }}</p>
+        </div>
+        <div class="active"><div/></div>
+    </div>
+</template>
+
+<script lang="ts">
+import { defineComponent, PropType } from 'vue';
+
+export default defineComponent({
+    name: "SegmentPicker",
+    setup: () => ({}),
+    props: {
+        selected: { type: Number, required: true },
+        values: {
+            type: Array as PropType<string[]>,
+            required: true
+        },
+        xPadding: {
+            type: [Number, String],
+            default: 15
+        },
+        type: String as PropType<"default" | "component">
+    },
+    data: () => ({}),
+    mounted() {
+    },
+    computed: {},
+    methods: {
+        styles() {
+            return `
+            --amount: ${this.values.length};
+            --x-padding: ${this.xPadding}px;
+            --selected: ${this.selected}
+            `;
+        }
+    },
+    emits: {
+        select: (index: number) => true
+    }
+});
+</script>
+
+<style scoped lang="scss">
+@import '../../../../../functions.scss';
+
+.segment-picker {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--amount), 1fr);
+    grid-template-rows: 1fr;
+    background-color: rgba(125,125,125,0.3);
+    // background-color: var(--background-color);
+    border-radius: var(--border-radius);
+    box-shadow: inset 0 2px 3px 0 rgba(0, 0, 0, 0.1);
+    @include unselectable();
+    @include noblink();
+    overflow: hidden;
+    
+    .active {
+        position: absolute;
+        width: calc(100% / var(--amount));
+        height: 100%;
+        // background-color: var(--component-color);
+        margin-left: calc(var(--selected) * 100% / var(--amount));
+        transition: margin-left 150ms ease-in-out;
+        pointer-events: none;
+        > div {
+            margin: 2px;
+            border-radius: calc(var(--border-radius) - 1px);
+            background-color: var(--none-color);
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+        }
+    }
+    .segment-value {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5px var(--x-padding);
+        text-align: center;
+        > * { z-index: 1; }
+        cursor: pointer;
+        &:not(:first-child)::before {
+            content: '';
+            position: absolute;
+            height: 15px;
+            width: 2px;
+            background-color: rgba(100, 100, 100, 0.1);
+            left: -1px;
+        }
+    }
+
+    &.comp {
+        background-color: var(--component-color);
+        .active > div {
+            background-color: rgba(150,150,150,0.2);
+        }
+        // background-color: var(--dark-background-color);
+    }
+}
+</style>

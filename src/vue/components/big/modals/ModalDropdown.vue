@@ -60,7 +60,8 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-@import '@/assets/ui-kit.scss';
+@import '../../../../../functions.scss';
+
 .modal-dropdown {
     position: relative;
     .dropdown-toggle {
