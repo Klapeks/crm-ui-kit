@@ -41,7 +41,7 @@ function defineBitStorage(id: string, defaultBits: number = 0) {
 }
 
 const _cache = {} as Record<string, ReturnType<ReturnType<typeof defineBitStorage>>>;
-function useBitStorage(id: string, defaultBits?: number) {
+export function useBitStorage(id: string, defaultBits?: number) {
     if (_cache[id]) {
         if (defaultBits !== undefined) {
             _cache[id].defaultValue = defaultBits;
@@ -51,5 +51,3 @@ function useBitStorage(id: string, defaultBits?: number) {
     _cache[id] = defineBitStorage(id, defaultBits)();
     return _cache[id];
 }
-
-export default useBitStorage;
