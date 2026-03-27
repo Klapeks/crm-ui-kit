@@ -1,0 +1,128 @@
+import Swal from "sweetalert2"
+import { swalUtils } from "../../../../js"
+
+
+
+export interface DeleteModalOptions {
+    titleAsk: string,
+    titleAction: string,
+    buttonText?: string,
+    buttonColor?: string,
+    warnMessage?: string
+    confirmText: `i-understand-that-i-deleting-${string}` | 'no',
+    confirmTextIgnoreCase?: boolean,
+    confirmInputPlaceholder?: string
+    delete(): Promise<any>,
+    cancel?: () => any
+}
+
+export function fireAskModal(options: {
+    titleAsk: string,
+    warnMessage?: string
+    buttonText?: string,
+    run: () => any
+}) {
+    fireDeleteModal({
+        titleAsk: options.titleAsk,
+        titleAction: "----",
+        buttonText: options.buttonText || "Так",
+        buttonColor: "var(--main-color)",
+        warnMessage: options.warnMessage,
+        confirmText: 'no',
+        async delete() {
+            await options.run();
+        },
+    })
+}
+
+export function fireDeleteModal(options: DeleteModalOptions) {
+    let inDeletion = false;
+    let error = '';
+    
+    function renderHtmlContainer() {
+        const container = Swal.getHtmlContainer() as HTMLDivElement;
+        if (!inDeletion) {
+            container.innerHTML = `
+                <div>
+                    <h2>${options.titleAsk}</h2>
+                </div>
+            `;
+            return;
+        }
+        container.innerHTML = `
+            <div class="flex-center">
+                <h2 class="red-text-color">${options.titleAction}</h2>
+                <div class="inline center-align" style="flex-wrap: nowrap;" v-gap="5">
+                    <p>Введіть:</p>
+                    <span class="badge-pill opacity red-color">${options.confirmText}</span>
+                </div>
+                <input id="delete-input-confirm" autocomplete="off" type="text" 
+                placeholder="${options.confirmInputPlaceholder || 'i-understa...'}"
+                style="
+                    width: 80%;
+                    padding: 5px 10px; 
+                    font-size: 16px;
+                    outline: none;
+                    border: none;
+                    border-radius: var(--border-radius);
+                    background-color: rgba(0,0,0,0.2);
+                ">
+                ${error ? `<p class="error red-text-color"
+                style="margin-top: -5px; font-size: 14px">${error}</p>` : ''}
+            </div>
+        `; 
+    }
+    Swal.fire({
+        icon: "question",
+        html: ``,
+        width: 'auto',
+        customClass: {
+            popup: "show-overflow"
+        },
+        allowOutsideClick: false,
+        
+        showCancelButton: true,
+        showConfirmButton: false,
+        showDenyButton: true,
+        denyButtonColor: options.buttonColor,
+        denyButtonText: options.buttonText || "Видалити",
+        cancelButtonText: "Повернутися",
+        focusCancel: true,
+
+        didOpen() {
+            if (options.warnMessage) {
+                Swal.showValidationMessage(options.warnMessage);
+            }
+            renderHtmlContainer();
+        },
+        preDeny: () => {
+            error = '';
+            if (options.confirmText == 'no') return;
+            if (!inDeletion) {
+                inDeletion = true;
+                Swal.resetValidationMessage();
+                renderHtmlContainer();
+                return false;
+            }
+            const container = Swal.getHtmlContainer() as HTMLDivElement;
+            const input = container.querySelector("#delete-input-confirm") as HTMLInputElement;
+            let isCorrect = input.value.trim() == options.confirmText;
+            if (!isCorrect && options.confirmTextIgnoreCase) {
+                isCorrect = input.value.trim().toLowerCase() == options.confirmText.toLowerCase();
+            }
+            if (!isCorrect) {
+                error = 'Неправельно введено';
+                renderHtmlContainer();
+                return false;
+            }
+        },
+    }).then(async (result) => {
+        if (result.isDenied) {
+            await options.delete();
+            return;
+        }
+        if (options.cancel) options.cancel();
+    }).catch(err => {
+        swalUtils.swalError(err);
+    })
+}

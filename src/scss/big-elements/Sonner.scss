@@ -1,0 +1,78 @@
+@import '../Functions.scss';
+
+.sonner-toast {
+    // --start-y: 10px;
+    --minus-width: 10px;
+
+    position: fixed;
+    width: 350px;
+    right: 50px;
+
+    padding: 8px 15px;
+    // margin-top: 50px;
+    min-height: 50px;
+    
+    font-size: 16px;
+    border: unset;
+    border-radius: var(--component-border-radius);
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.5);
+    gap: 8px;
+
+    background: var(--component-color);
+    color: var(--current-color);
+
+
+    transition: all 0.3s ease-in-out;
+    top: calc(var(--shown-toast-y) + var(--start-y));
+    transform: translateY(0%) scale(1);
+    z-index: 5;
+
+    &.collapsed {
+        --scale: max(0, calc(1 - var(--toast-index) * 0.05));
+        top: calc(var(--hidden-toast-y) + var(--start-y));
+        transform: translateY(0%) scaleX(var(--scale)) scaleY(1);
+        &.overflowed {
+            transform: translateY(0%) scaleX(var(--scale)) scaleY(0);
+        }
+    }
+    &.animation {
+        top: -10px;
+        transform: translateY(-100%) scale(1);
+    }
+
+
+    &::after {
+        content: '';
+        border-radius: var(--component-border-radius);
+        @include opacity-background(var(--current-color), 0.1);
+    }
+
+    .sonner-title {
+        line-height: normal;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    .sonner-description {
+        line-height: normal;
+        font-size: 16px;
+        font-weight: 400;
+    }
+    .sonner-content { gap: 2px; }
+    .sonner-close {
+        min-width: 20px;
+        min-height: 20px;
+        max-width: 20px;
+        max-height: 20px;
+        position: absolute;
+        left: 0;
+        top: 0;
+        transform: translate(-35%, -35%);
+        padding: 0;
+
+        border-radius: 100%;
+        font-size: 12px;
+
+        background-color: white;
+        color: var(--gray-color);
+    }
+}

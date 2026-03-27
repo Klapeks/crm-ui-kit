@@ -1,0 +1,59 @@
+
+.error-label {
+    text-align: left;
+    width: 100%;
+    padding-left: calc(var(--label-width, 125px) + 15px);
+    font-size: 14px;
+    margin-top: -10px;
+    color: var(--red-color);
+}
+
+.modal-input-block {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    // gap: 10px;
+    width: 100%;
+    label, .label {
+        // white-space: nowrap;
+        min-width: var(--label-width, 125px);
+        text-align: right;
+        font-size: 16px;
+        margin-right: 10px;
+    }
+    &.flex-start {
+        align-items: flex-start;
+        label, .label {
+            padding-top: 4px;
+        }
+    }
+    ::v-deep(input, .input, textarea) {
+        padding: 5px 10px;
+        width: 100%;
+        font-size: 16px;
+        outline: none;
+        border: none;
+        border-radius: var(--border-radius);
+        background-color: rgba(0,0,0,0.2);
+    }
+    button {
+        padding: 0;
+        height: 28px;
+        white-space: nowrap;
+        min-width: 105px;
+        font-size: 15px;
+        margin-left: 10px;
+    }
+}
+@media screen and (max-width: 475px) {
+    .modal-input-block {
+        padding-top: 18px;
+        label, .label {
+            position: absolute;
+            margin-top: -52px;
+            text-align: left;
+        }
+    }
+}
