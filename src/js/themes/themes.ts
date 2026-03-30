@@ -27,10 +27,18 @@ const themes = {
     getCurrentThemeOptions(): ThemeOptions {
         return colorSchemes.getColorScheme(currentTheme)!;
     },
-    getVisualTheme(theme: string | "system") {
+    getVisualTheme(theme: string | "system" | "current") {
         if (theme !== "system") return theme;
         const isDark = window.matchMedia("(prefers-color-scheme: dark)");
         return isDark.matches ? "dark" : "light";
+    },
+    currentTheme: {
+        isLight() {
+            return themes.getVisualTheme(currentTheme) === 'light';
+        },
+        isDark() {
+            return themes.getVisualTheme(currentTheme) === 'dark';
+        },
     }
 }
 

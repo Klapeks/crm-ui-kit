@@ -5,11 +5,6 @@
             <div class="years">{{calendar.years}}</div> 
             <button @click.stop="_weekId += 5">❱</button>
         </div>
-        <div class="inline">
-            <p>{{ typeof getBigWashUiKitOptions() }} | </p>
-            <p>{{ getBigWashUiKitOptions()?.theme.isLight() ? 'light' : 'dark' }} | </p>
-            <p>{{ getBigWashUiKitOptions()?.theme.isDark() ? 'dark' : 'light' }} | </p>
-        </div>
         <div class="months">
             <div class="month"
             v-for="(month, index) in calendar.months"
@@ -37,7 +32,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { CalendarData, calendarUtils, Day, DayType } from './calendar.utils';
-import { getBigWashUiKitOptions } from '../../../../options';
+import { themes } from '../../../../../js';
 
 function moiTextColor(moi: number, isLight: boolean): string {
     if (isLight) {
@@ -82,7 +77,6 @@ function moiTextColor(moi: number, isLight: boolean): string {
 export default defineComponent({
     name: "DoubleCalendar",
     setup: () => ({
-        getBigWashUiKitOptions,
         // adaptation: useAdaptation(),
         // theme: useTheme()
     }),
@@ -129,7 +123,7 @@ export default defineComponent({
             // else if (dy > 0) this._weekId += 1;
         },
         moiStyle(moi: number) {
-            return `--colored-text: ${moiTextColor(moi, getBigWashUiKitOptions()?.theme.isLight() || false)};`;
+            return `--colored-text: ${moiTextColor(moi, themes.currentTheme.isLight())};`;
         },
         dayStyle(day: Day) {
             return this.moiStyle(day.moi);
