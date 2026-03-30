@@ -3,6 +3,7 @@
     :class="{comp: type == 'component'}">
         <div v-for="(value, index) of values" class="segment-value"
         @click="$emit('select', index)">
+            <IconImage v-if="icons?.[index]" :icon="icons[index]"/>
             <i v-if="value.startsWith('fa')" :class="value"/>
             <p v-else>{{ value }}</p>
         </div>
@@ -12,9 +13,11 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
+import IconImage from '../icons/IconImage.vue';
 
 export default defineComponent({
     name: "SegmentPicker",
+    components: { IconImage },
     setup: () => ({}),
     props: {
         selected: { type: Number, required: true },
@@ -22,6 +25,7 @@ export default defineComponent({
             type: Array as PropType<string[]>,
             required: true
         },
+        icons: Array as PropType<string[]>,
         xPadding: {
             type: [Number, String],
             default: 15
@@ -82,8 +86,10 @@ export default defineComponent({
     .segment-value {
         position: relative;
         display: flex;
+        flex-direction: row;
         justify-content: center;
         align-items: center;
+        gap: 5px;
         padding: 5px var(--x-padding);
         text-align: center;
         > * { z-index: 1; }
