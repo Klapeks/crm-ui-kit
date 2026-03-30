@@ -123,7 +123,7 @@ export default defineComponent({
             // else if (dy > 0) this._weekId += 1;
         },
         moiStyle(moi: number) {
-            return `--colored-text: ${moiTextColor(moi, getBigWashUiKitOptions()?.theme.isLight() || true)};`;
+            return `--colored-text: ${moiTextColor(moi, getBigWashUiKitOptions()?.theme.isLight() || false)};`;
         },
         dayStyle(day: Day) {
             return this.moiStyle(day.moi);
@@ -177,7 +177,7 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-@import '@/assets/ui-kit.scss';
+@import '../../../../scss/Functions.scss';
 
 .double-calendar {
     overflow: hidden;

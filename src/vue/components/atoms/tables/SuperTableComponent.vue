@@ -148,7 +148,7 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-@import '@/assets/ui-kit.scss';
+@import '../../../../scss/Functions.scss';
 
 .load-background {
     position: absolute;
