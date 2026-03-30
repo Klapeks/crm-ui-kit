@@ -35,6 +35,7 @@ export function defineSidebar<
     TRole extends object,
     TUISettingsObject extends object,
     TSidebarButton extends SidebarButton<TPermission, TRole, TUISettingsObject>
+        = SidebarButton<TPermission, TRole, TUISettingsObject>
 >(
     id: string, 
     options: SidebarOptions<TPermission, TRole, TUISettingsObject, TSidebarButton>
