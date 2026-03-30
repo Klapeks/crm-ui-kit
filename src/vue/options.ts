@@ -24,11 +24,14 @@ export interface BigWashUiKitOptions {
     },
 }
 
+const RANDOM_KAKOYTO = (Math.random() * 100) | 0;
+
 let _options: BigWashUiKitOptions | undefined = undefined;
 export const setBigWashUiKitOptions = (options: BigWashUiKitOptions) => {
     _options = options;
+    console.log("Options setted:", _options, '|', RANDOM_KAKOYTO)
 }
 export const getBigWashUiKitOptions = () => {
-    if (!_options) throw "BigWash UI Kit not initialized :(";
+    console.log("GETTER UI KIT RANDOM:", RANDOM_KAKOYTO);
     return _options;
 }
