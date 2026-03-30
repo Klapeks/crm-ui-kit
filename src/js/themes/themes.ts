@@ -32,16 +32,16 @@ const themes = {
         const isDark = window.matchMedia("(prefers-color-scheme: dark)");
         return isDark.matches ? "dark" : "light";
     },
-    currentTheme: {
-        isLight() {
-            return document.body.classList.contains('theme-light');
-            // return themes.getVisualTheme(currentTheme) === 'light';
-        },
-        isDark() {
-            return document.body.classList.contains('theme-dark');
-            // return themes.getVisualTheme(currentTheme) === 'dark';
-        },
-    }
+    // currentTheme: {
+    //     isLight() {
+    //         return document.body.classList.contains('theme-light');
+    //         // return themes.getVisualTheme(currentTheme) === 'light';
+    //     },
+    //     isDark() {
+    //         return document.body.classList.contains('theme-dark');
+    //         // return themes.getVisualTheme(currentTheme) === 'dark';
+    //     },
+    // }
 }
 
 export default themes;

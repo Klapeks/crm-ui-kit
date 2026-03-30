@@ -78,7 +78,7 @@ export default defineComponent({
     name: "DoubleCalendar",
     setup: () => ({
         // adaptation: useAdaptation(),
-        // theme: useTheme()
+        theme: useBigWashUiKitOptions().uiKit?.stores.useTheme()
     }),
     props: {
         start: Object as PropType<Date>,
@@ -123,7 +123,7 @@ export default defineComponent({
             // else if (dy > 0) this._weekId += 1;
         },
         moiStyle(moi: number) {
-            return `--colored-text: ${moiTextColor(moi, useBigWashUiKitOptions().theme.isLight)};`;
+            return `--colored-text: ${moiTextColor(moi, this.theme?.isLight || false)};`;
         },
         dayStyle(day: Day) {
             return this.moiStyle(day.moi);
