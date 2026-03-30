@@ -1,7 +1,7 @@
 <template>
-    <div class="sidebar" :class="{ 
+    <div class="sidebar" :class="[{ 
         opened: store.forceSidebar
-    }" :style="{
+    }, sidebarStyle]" :style="{
         '--sidebar-logo-width': Number(logoWidth)
             ? (logoWidth + 'px') : logoWidth
     }">
@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineComponent } from 'vue';
+import { computed, defineComponent, PropType } from 'vue';
 import { vueRequired, vueRequiredObject } from '../../../utils';
 import { SidebarButton, SidebarStore } from './sidebar.types';
 import { useBigWashUiKitOptions } from '../../../options';
@@ -54,6 +54,7 @@ import { IconImage } from '../../atoms';
 const props = defineProps({
     store: vueRequiredObject<SidebarStore>(),
     selectedButtonId: vueRequired(String),
+    sidebarStyle: vueRequired(String as PropType<"glassed">),
     logoLight: String,
     logoDark: String,
     logoWidth: [Number, String]
