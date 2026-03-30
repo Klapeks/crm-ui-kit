@@ -98,4 +98,4 @@ export function defineSidebar<
     return store;
 }
 
-export type SidebarStore = ReturnType<ReturnType<typeof defineSidebar>>;
+export type SidebarStore = ReturnType<ReturnType<typeof defineSidebar<any, any, any>>>;
