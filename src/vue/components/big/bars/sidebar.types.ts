@@ -22,7 +22,7 @@ export interface SidebarOptions<
     TSidebarButton extends SidebarButton<TPermission, TRole, TUISettingsObject>
 > {
     pathPrefix: string,
-    buttons: TSidebarButton[],
+    buttons: (TSidebarButton | string)[],
     hasPermission: (role: TRole, visible: TSidebarButton['visible']) => boolean,
     getUserInfo: () => {
         role?: TRole | null | undefined,
