@@ -32,7 +32,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { CalendarData, calendarUtils, Day, DayType } from './calendar.utils';
-import { themes } from '../../../../../js';
+import { useBigWashUiKitOptions } from '../../../../options';
 
 function moiTextColor(moi: number, isLight: boolean): string {
     if (isLight) {
@@ -123,7 +123,7 @@ export default defineComponent({
             // else if (dy > 0) this._weekId += 1;
         },
         moiStyle(moi: number) {
-            return `--colored-text: ${moiTextColor(moi, themes.currentTheme.isLight())};`;
+            return `--colored-text: ${moiTextColor(moi, useBigWashUiKitOptions().theme.isLight)};`;
         },
         dayStyle(day: Day) {
             return this.moiStyle(day.moi);
