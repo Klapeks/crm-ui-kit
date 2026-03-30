@@ -177,7 +177,7 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-@import '../../../../scss/Functions.scss';
+@import '../../../../../scss/Functions.scss';
 
 .double-calendar {
     overflow: hidden;
