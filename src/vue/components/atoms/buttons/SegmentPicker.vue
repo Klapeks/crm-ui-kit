@@ -108,6 +108,7 @@ export default defineComponent({
     &.comp {
         background-color: var(--component-color);
         box-shadow: var(--component-shadow);
+        border-radius: var(--component-border-radius);
         .active > div {
             background-color: rgba(150,150,150,0.2);
         }

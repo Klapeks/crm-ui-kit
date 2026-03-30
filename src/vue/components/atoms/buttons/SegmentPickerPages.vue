@@ -1,6 +1,8 @@
 <template>
     <div class="segment-picker-pages flex" style="gap: 15px">
-        <SegmentPicker type="component"
+        <SegmentPicker 
+        v-if="pages.length > 1"
+        type="component"
         :style="{
             'height': '50px',
             '--pimpa-width': '2px',
