@@ -23,7 +23,7 @@ export interface SidebarOptions<
 > {
     pathPrefix: string,
     buttons: (TSidebarButton | string)[],
-    hasPermission: (role: TRole, visible: TSidebarButton['visible']) => boolean,
+    hasPermission: (role: TRole, permission: TPermission) => boolean,
     getUserInfo: () => {
         role?: TRole | null | undefined,
         decor: TUISettingsObject
