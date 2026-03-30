@@ -5,9 +5,12 @@
             <div class="years">{{calendar.years}}</div> 
             <button @click.stop="_weekId += 5">❱</button>
         </div>
+        <div class="inline">
+            <p>{{ typeof getBigWashUiKitOptions() }} | </p>
+            <p>{{ getBigWashUiKitOptions()?.theme.isLight() ? 'light' : 'dark' }} | </p>
+            <p>{{ getBigWashUiKitOptions()?.theme.isDark() ? 'dark' : 'light' }} | </p>
+        </div>
         <div class="months">
-            <p>{{ getBigWashUiKitOptions()?.theme.isLight() ? 'light' : 'dark' }}</p>
-            <p>{{ getBigWashUiKitOptions()?.theme.isDark() ? 'dark' : 'light' }}</p>
             <div class="month"
             v-for="(month, index) in calendar.months"
             :style="moiStyle(month.moi)">
