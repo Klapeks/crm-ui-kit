@@ -11,6 +11,7 @@ import BoxIconWrapper from "./icons/BoxIconWrapper.vue";
 import IconImage from "./icons/IconImage.vue";
 import OutlineIcon from "./icons/OutlineIcon.vue";
 import SvgIcon from "./icons/SvgIcon.vue";
+import Thermometer from "./icons/Thermometer.vue";
 
 // inputs
 export { calendarUtils } from './inputs/calendar/calendar.utils';
@@ -41,6 +42,7 @@ export {
     IconImage,
     OutlineIcon,
     SvgIcon,
+    Thermometer,
 
     // inputs
     DoubleCalendar,
