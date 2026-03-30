@@ -1,7 +1,9 @@
 // buttons
+export * from './buttons/types';
 import Pagination from "./buttons/Pagination.vue";
 import QuestionHover from "./buttons/QuestionHover.vue";
 import SegmentPicker from "./buttons/SegmentPicker.vue";
+import SegmentPickerPages from "./buttons/SegmentPickerPages.vue";
 
 // cards
 import StatisticCard from "./cards/StatisticCard.vue";
@@ -33,6 +35,7 @@ export {
     Pagination,
     QuestionHover,
     SegmentPicker,
+    SegmentPickerPages,
 
     // cards
     StatisticCard,

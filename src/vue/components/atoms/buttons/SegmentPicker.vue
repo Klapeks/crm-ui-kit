@@ -76,11 +76,11 @@ export default defineComponent({
         transition: margin-left 150ms ease-in-out;
         pointer-events: none;
         > div {
-            margin: 2px;
+            margin: var(--active-margin, 2px);
             border-radius: calc(var(--border-radius) - 1px);
             background-color: var(--none-color);
-            width: calc(100% - 4px);
-            height: calc(100% - 4px);
+            width: calc(100% - (var(--active-margin, 2px) * 2));
+            height: calc(100% - (var(--active-margin, 2px) * 2));
         }
     }
     .segment-value {
@@ -97,15 +97,17 @@ export default defineComponent({
         &:not(:first-child)::before {
             content: '';
             position: absolute;
-            height: 15px;
-            width: 2px;
-            background-color: rgba(100, 100, 100, 0.1);
-            left: -1px;
+            height: var(--pimpa-height, 15px);
+            width: var(--pimpa-width, 2px);
+            background-color: var(--pimpa-color, rgba(100, 100, 100, 0.1));
+            left: calc(var(--pimpa-width, 2px) / -2);
+            border-radius: var(--pimpa-width, 2px);
         }
     }
 
     &.comp {
         background-color: var(--component-color);
+        box-shadow: var(--component-shadow);
         .active > div {
             background-color: rgba(150,150,150,0.2);
         }

@@ -1,0 +1,55 @@
+<template>
+    <div class="segment-picker-pages flex" style="gap: 15px">
+        <SegmentPicker type="component"
+        :style="{
+            'height': '50px',
+            '--pimpa-width': '2px',
+            '--pimpa-height': '35px',
+            '--pimpa-color': 'rgba(100, 100, 100, 0.2)',
+            '--active-margin': '4px'
+        }"
+        :values="pages.map(p => p.name)"
+        :icons="pages.map(p => p.icon)"
+        :selected="pages.findIndex(p => p.page === viewPage?.page)" 
+        @select="setViewPage(pages[$event])"/> 
+
+        <component v-if="viewPage"
+        :is="viewPage.component" 
+        v-bind="viewPage.props" />
+    </div>
+</template>
+
+<script setup lang="ts">
+import { Component as TComponent, PropType, ref, onMounted } from 'vue';
+import { vueRequired } from '../../../utils';
+import { SegmentPickerPage } from './types';
+import { useRoute } from 'vue-router';
+import { useBigWashUiKitOptions } from '../../../options';
+import SegmentPicker from './SegmentPicker.vue';
+
+const props = defineProps({
+    pages: vueRequired(Array as PropType<SegmentPickerPage<any>[]>),
+    pathPrefix: vueRequired(String)
+});
+
+const uiKit = useBigWashUiKitOptions();
+
+const route = useRoute();
+const viewPage = ref<SegmentPickerPage<any>>();
+function setViewPage(page: SegmentPickerPage<any>) {
+    viewPage.value = page;
+    uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
+}
+
+onMounted(() => {
+    const pageId = route.path.substring(props.pathPrefix.length + 1);
+    viewPage.value = pageId && props.pages.find(p => p.page === pageId) || props.pages[0];
+});
+
+</script>
+
+<style scoped lang="scss">
+.segment-picker-pages {
+    gap: 10px;
+}
+</style>
