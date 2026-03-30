@@ -6,6 +6,8 @@
             <button @click.stop="_weekId += 5">❱</button>
         </div>
         <div class="months">
+            <p>{{ getBigWashUiKitOptions()?.theme.isLight() ? 'light' : 'dark' }}</p>
+            <p>{{ getBigWashUiKitOptions()?.theme.isDark() ? 'dark' : 'light' }}</p>
             <div class="month"
             v-for="(month, index) in calendar.months"
             :style="moiStyle(month.moi)">
@@ -77,6 +79,7 @@ function moiTextColor(moi: number, isLight: boolean): string {
 export default defineComponent({
     name: "DoubleCalendar",
     setup: () => ({
+        getBigWashUiKitOptions,
         // adaptation: useAdaptation(),
         // theme: useTheme()
     }),
