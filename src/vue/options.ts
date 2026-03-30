@@ -5,6 +5,10 @@ import { computed, Ref, ref } from "vue";
 export interface BigWashUiKitOptions {
     // axios: { get: any, post: any },
 
+    routes: {
+        openRoute: (route: string) => any,
+    }
+
     stores: {
         useTheme: () => {
             isLight: boolean,

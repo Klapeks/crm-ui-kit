@@ -1,0 +1,100 @@
+@import '../../Functions.scss';
+
+.sidebar.glassed {
+    --button-height: var(--sidebar-button-height, 40px);
+    --button-gap: var(--sidebar-button-gap, 2px); // 5px
+    display: flex;
+    flex-direction: column;
+    .top {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 10px;
+        img { margin: 10px; }
+    }
+    // .glassed {
+        
+    // }
+    .buttons {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: var(--button-gap);
+        padding: 0 10px;
+        > button, > .label {
+            height: var(--button-height);
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            // text-align: left;
+            gap: 10px;
+            padding: 0 12px;
+            background-color: transparent;
+            color: var(--text-color);
+            i {
+                font-size: 20px;
+                min-width: 25px;
+            }
+            p { text-align: left; }
+        }
+        .label {
+            align-items: flex-end;
+            padding-bottom: 5px;
+            opacity: 0.7;
+        }
+        .icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+        }
+        button {
+            border: none;
+            outline: none;
+            border-radius: var(--small-border-radius);
+            cursor: pointer;
+            @include hoverable(100ms, 0.1);
+            border-top: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            &.active {
+                background-color: rgba(120, 120, 150, 0.25);
+                border-top: 1px solid rgba(0, 0, 0, 0.1);
+                border-bottom: 2px solid rgba(120, 120, 150, 0.1);
+            }
+        }
+        .pimpa {
+            width: 5px;
+            height: 20px;
+            background-color: var(--main-color);
+            position: absolute;
+            border-radius: 5px;
+            top: 0;
+            transition: margin-top 150ms ease-in-out;
+            margin-top: calc((var(--button-height) + var(--button-gap)) * var(--selected) + var(--button-height) / 4)
+        }
+    }
+    .bottom {
+        margin-top: auto;
+    }
+}
+
+// and (min-width: #{$hide-sidebar + 1})
+// @media all and (display-mode: standalone) {
+//     .sidebar.glassed.mac {
+//         &::before, &::after {
+//             position: absolute;
+//             right: -20px;
+//             content: '';
+//             width: 20px;
+//             height: 20px;
+//             background-color: var(--component-color);
+//             z-index: -1;
+//         }
+//         &::after {
+//             border-top-left-radius: 100%;
+//             background-color: var(--background-color);
+//         }
+//     }
+// }
