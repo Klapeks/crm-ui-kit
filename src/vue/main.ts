@@ -1,11 +1,9 @@
 import { swalUtils } from "../js";
 import { useSonner } from "./components/big/sonner";
 import { directives } from "./hooks/directives/directives";
-import { BigWashUiKitOptions, setBigWashUiKitOptions } from "./options";
 
 export const vueBigWashKit = {
-    init(vueApp: any, options: BigWashUiKitOptions) {
-        setBigWashUiKitOptions(options);
+    init(vueApp: any) {
         directives.enableAll(vueApp);
 
         swalUtils.toast = (title, type, args) => {

@@ -29,6 +29,6 @@ export const setBigWashUiKitOptions = (options: BigWashUiKitOptions) => {
     _options = options;
 }
 export const getBigWashUiKitOptions = () => {
-    if (!_options) throw "BigWash UI Kit not initialized :(";
+    // if (!_options) throw "BigWash UI Kit not initialized :(";
     return _options;
 }
