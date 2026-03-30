@@ -89,7 +89,7 @@ export default defineComponent({
         flex-direction: row;
         justify-content: center;
         align-items: center;
-        gap: 5px;
+        gap: var(--segment-picker-text-gap, 10px);
         padding: 5px var(--x-padding);
         text-align: center;
         > * { z-index: 1; }
