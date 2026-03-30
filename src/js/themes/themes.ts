@@ -34,10 +34,12 @@ const themes = {
     },
     currentTheme: {
         isLight() {
-            return themes.getVisualTheme(currentTheme) === 'light';
+            return document.body.classList.contains('theme-light');
+            // return themes.getVisualTheme(currentTheme) === 'light';
         },
         isDark() {
-            return themes.getVisualTheme(currentTheme) === 'dark';
+            return document.body.classList.contains('theme-dark');
+            // return themes.getVisualTheme(currentTheme) === 'dark';
         },
     }
 }
