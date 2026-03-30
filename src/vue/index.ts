@@ -1,3 +1,5 @@
+export { BigWashUiKitOptions } from './options';
+
 export * from './main';
 export * from './utils';
 export * from './hooks';

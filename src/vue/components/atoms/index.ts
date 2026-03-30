@@ -1,40 +1,58 @@
+// buttons
 import Pagination from "./buttons/Pagination.vue";
 import QuestionHover from "./buttons/QuestionHover.vue";
 import SegmentPicker from "./buttons/SegmentPicker.vue";
 
+// cards
 import StatisticCard from "./cards/StatisticCard.vue";
 
+// icons
 import BoxIconWrapper from "./icons/BoxIconWrapper.vue";
 import IconImage from "./icons/IconImage.vue";
 import OutlineIcon from "./icons/OutlineIcon.vue";
 import SvgIcon from "./icons/SvgIcon.vue";
 
+// inputs
+export { calendarUtils } from './inputs/calendar/calendar.utils';
+import DoubleCalendar from "./inputs/calendar/DoubleCalendar.vue";
 import ColorPicker from "./inputs/ColorPicker.vue";
 import FileUploader from "./inputs/FileUploader.vue";
 
+// other
 import LoadingAnimation from "./other/LoadingAnimation.vue";
+import MoneyWithKop from "./other/MoneyWithKop.vue";
 import SizeChanger from "./other/SizeChanger.vue";
 
+// tables
 import EasyTable from "./tables/EasyTable.vue";
 import { SuperTable } from "./tables/super.table";
 
 export {
+    // buttons
     Pagination,
     QuestionHover,
     SegmentPicker,
+
+    // cards
     StatisticCard,
     
+    // icons
     BoxIconWrapper,
     IconImage,
     OutlineIcon,
     SvgIcon,
 
+    // inputs
+    DoubleCalendar,
     ColorPicker,
     FileUploader,
 
+    // other
     LoadingAnimation,
+    MoneyWithKop,
     SizeChanger,
 
+    // tables
     EasyTable,
-    SuperTable
+    SuperTable,
 }
