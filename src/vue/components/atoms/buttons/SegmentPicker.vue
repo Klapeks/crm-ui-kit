@@ -3,7 +3,8 @@
     :class="{comp: type == 'component'}">
         <div v-for="(value, index) of values" class="segment-value"
         @click="$emit('select', index)">
-            <IconImage v-if="icons?.[index]" :icon="icons[index]"/>
+            <IconImage v-if="icons?.[index]" 
+            :icon="icons[index]" :size="iconSizes?.[index]"/>
             <i v-if="value.startsWith('fa')" :class="value"/>
             <p v-else>{{ value }}</p>
         </div>
@@ -26,6 +27,7 @@ export default defineComponent({
             required: true
         },
         icons: Array as PropType<string[]>,
+        iconSizes: Array as PropType<(number | undefined)[]>,
         xPadding: {
             type: [Number, String],
             default: 15

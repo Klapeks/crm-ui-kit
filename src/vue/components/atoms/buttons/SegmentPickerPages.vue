@@ -12,6 +12,7 @@
         }"
         :values="pages.map(p => p.name)"
         :icons="pages.map(p => p.icon)"
+        :icon-sizes="pages.map(p => p.iconSize)"
         :selected="pages.findIndex(p => p.page === viewPage?.page)" 
         @select="setViewPage(pages[$event])"/> 
 

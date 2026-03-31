@@ -4,6 +4,7 @@ import type { Component, DefineComponent, ExtractPropTypes } from 'vue';
 export type SegmentPickerPage<C extends Component> = {
     page: string;
     icon: string;
+    iconSize?: number;
     name: string;
     component: C;
     props?: C extends new (...args: any) => any
