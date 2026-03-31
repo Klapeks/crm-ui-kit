@@ -28,7 +28,8 @@ import SizeChanger from "./other/SizeChanger.vue";
 
 // tables
 import EasyTable from "./tables/EasyTable.vue";
-import { SuperTable } from "./tables/super.table";
+import { SuperTable, PaginableTableOptions } from "./tables/super.table";
+import PaginableTable from './tables/PaginableTable.vue';
 
 export {
     // buttons
@@ -60,4 +61,6 @@ export {
     // tables
     EasyTable,
     SuperTable,
+    PaginableTable,
+    PaginableTableOptions,
 }

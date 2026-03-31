@@ -1,0 +1,68 @@
+<template>
+    <SuperTable.Table :columns="options.columns" 
+    :data="pageData" :error="error" :pagination="pagination"
+    :is-in-load="Boolean(isLoading && pageData)"/>
+</template>
+
+<script setup lang="ts" generic="
+    T extends object
+">
+import { onMounted, PropType, reactive, ref, watch } from 'vue';
+import { PaginableTableOptions, SuperTable } from './super.table';
+import { vueRequiredObject } from '../../../utils';
+import { bigFrontUtils } from '../../../../js';
+
+
+const props = defineProps({
+    options: vueRequiredObject<PaginableTableOptions<T, any>>()
+});
+
+const pageData = ref<T[]>();
+const isLoading = ref(true);
+const error = ref<any>(undefined);
+
+const pagination = reactive<SuperTable.Paginable>({
+    page: 1,
+    total: NaN,
+    elements: props.options.elementsPerPage || 10,
+    setPage(page: number) {
+        this.page = page;
+        loadData();
+    },
+});
+
+const loadData = async () => {
+    try {
+        error.value = undefined;
+        isLoading.value = true;
+
+        const result = await props.options.fetchData({
+            limit: pagination.elements, 
+            offset: pagination.elements * (pagination.page - 1)
+        });
+        pageData.value = result.data;
+        pagination.total = result.totalRecords;
+        if (props.options.elementsPerPage) {
+            pagination.elements = props.options.elementsPerPage;
+        }
+        error.value = undefined;
+    } catch (err) {
+        error.value = bigFrontUtils.errorOf(err);
+    } finally {
+        isLoading.value = false;
+    }
+}
+
+onMounted(() => {
+    loadData();
+});
+
+defineExpose({
+    loadData
+});
+
+</script>
+
+<style scoped lang="scss">
+
+</style>

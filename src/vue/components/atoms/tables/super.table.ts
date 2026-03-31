@@ -43,3 +43,19 @@ export namespace SuperTable {
     }
 
 }
+
+
+export interface PaginableTableOptions<
+    T extends object,
+    TTableColumns extends SuperTable.TableColumns = SuperTable.TableColumns<T>
+> {
+    columns: TTableColumns,
+    elementsPerPage?: number,
+    fetchData: (options: { 
+        limit: number, 
+        offset: number 
+    }) => Promise<{ 
+        data: T[], 
+        totalRecords: number 
+    }>
+}
