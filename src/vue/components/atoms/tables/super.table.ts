@@ -47,9 +47,9 @@ export namespace SuperTable {
 
 export interface PaginableTableOptions<
     T extends object,
-    TTableColumns extends SuperTable.TableColumns = SuperTable.TableColumns<T>
+    TableAddons extends object = {}
 > {
-    columns: TTableColumns,
+    columns: SuperTable.TableColumns<T & TableAddons>,
     elementsPerPage?: number,
     fetchData: (options: { 
         limit: number, 
