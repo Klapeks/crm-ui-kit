@@ -19,6 +19,7 @@ import Thermometer from "./icons/Thermometer.vue";
 export { calendarUtils } from './inputs/calendar/calendar.utils';
 import DoubleCalendar from "./inputs/calendar/DoubleCalendar.vue";
 import ColorPicker from "./inputs/ColorPicker.vue";
+import ComponentSearchInput from "./inputs/ComponentSearchInput.vue";
 import FileUploader from "./inputs/FileUploader.vue";
 
 // other
@@ -51,6 +52,7 @@ export {
     // inputs
     DoubleCalendar,
     ColorPicker,
+    ComponentSearchInput,
     FileUploader,
 
     // other
