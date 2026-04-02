@@ -45,7 +45,9 @@ function setViewPage(page: SegmentPickerPage<any>) {
 }
 
 onMounted(() => {
-    const pageId = route.path.substring(props.pathPrefix.length + 1);
+    let pageId = route.path.substring(props.pathPrefix.length + 1);
+    if (pageId.startsWith('/')) pageId = pageId.substring(1);
+    if (pageId.endsWith('/')) pageId = pageId.substring(0, pageId.length - 1);
     viewPage.value = pageId && props.pages.find(p => p.page === pageId) || props.pages[0];
 });
 
