@@ -1,13 +1,12 @@
 <template>
     <SuperTable.Table :columns="options.columns" 
     :data="pageData" :error="error" :pagination="pagination"
-    :is-in-load="Boolean(isLoading && pageData)"/>
+    :is-in-load="Boolean(isLoading && pageData)"
+    @edit="emits('edit', $event)"/>
 </template>
 
-<script setup lang="ts" generic="
-    T extends object
-">
-import { onMounted, PropType, reactive, ref, watch } from 'vue';
+<script setup lang="ts" generic="T extends object">
+import { onMounted, reactive, ref } from 'vue';
 import { PaginableTableOptions, SuperTable } from './super.table';
 import { vueRequiredObject } from '../../../utils';
 import { bigFrontUtils } from '../../../../js';
@@ -59,6 +58,10 @@ onMounted(() => {
 
 defineExpose({
     loadData
+});
+
+const emits = defineEmits({
+    edit: (entity: T) => true
 });
 
 </script>
