@@ -1,0 +1,17 @@
+.table-preview-button {
+    padding: 0;
+    background: transparent;
+    font-size: 24px;
+    border-radius: 0;
+
+    color: var(--text-color);
+    transition: color 150ms;
+    @include unhoverable();
+
+    &:hover {
+        color: var(--main-color);
+    }
+    .fa-eye {
+        font-size: 22px;
+    }
+}

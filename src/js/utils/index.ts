@@ -12,6 +12,7 @@ export * from './dom/modals/swal';
 export * from './dom/modals/json-state.modal';
 export * from './dom/modals/delete.modal';
 export * from './dom/file.utils';
+export * from './dom/more.html';
 
 export * from './min.state.receivers';
 export * from './event.emitter';
