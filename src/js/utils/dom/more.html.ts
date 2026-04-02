@@ -15,7 +15,7 @@ export const moreHtmls = {
             options.style = `style="${options.style}"`;
         }
         return `
-            <a class="table-preview-button button solid" href="${link}" 
+            <a class="table-preview-button eye button solid" href="${link}" 
             ${options?.onclick || ''} ${options?.style || ''}>
                 <i class="fa-regular fa-eye"></i>
             </a>
