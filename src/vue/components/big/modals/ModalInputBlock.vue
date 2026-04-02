@@ -1,18 +1,19 @@
 <template>
-    <div class="modal-input-block" v-if="input" 
+    <div class="modal-input-block"
     :style="style" :class="$props.class"
     @click="$emit('click', $event)">
-        <label :for="input">{{ label }}:</label>
-        <input :type="inputType || 'text'" :id="input"
-        :name="input" :placeholder="placeholder"
-        @input="$emit('input', $event as any)">
-    </div>
-    <div class="modal-input-block" v-else 
-    :style="style" :class="$props.class"
-    @click="$emit('click', $event)">
-        <p class="label">{{ label }}:</p>
-        <p v-if="info">{{ info }}</p>
-        <slot/>
+        <label :for="input">{{ label }}<span v-if="markAsImportant" class="red-text-color">*</span>:
+            <span v-if="markAsNotImportant" class="not-important">(не обовʼязково)</span>
+        </label>
+        <template v-if="input">
+            <input :type="inputType || 'text'" :id="input"
+            :name="input" :placeholder="placeholder"
+            @input="$emit('input', $event as any)">
+        </template>
+        <template v-else>
+            <p v-if="info">{{ info }}</p>
+            <slot/>
+        </template>
     </div>
     <p class="error-label">{{ error }}</p>
 </template>
@@ -32,6 +33,8 @@ export default defineComponent({
         error: String,
         style: [String, Object],
         placeholder: String,
+        markAsImportant: Boolean,
+        markAsNotImportant: Boolean,
     },
     data: () => ({}),
     mounted() {},
