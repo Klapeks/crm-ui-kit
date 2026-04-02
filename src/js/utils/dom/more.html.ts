@@ -9,7 +9,7 @@ export const moreHtmls = {
             if (!options.onclick.includes('return false')) {
                 options.onclick += '; return false';
             }
-            options.onclick = `onclick="${onclick}"`
+            options.onclick = `onclick="${options.onclick}"`
         }
         if (options?.style) {
             options.style = `style="${options.style}"`;
