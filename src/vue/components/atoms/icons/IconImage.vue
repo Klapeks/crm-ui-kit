@@ -36,6 +36,13 @@ const props = defineProps({
 
 const customIcon = props.icon.startsWith("custom:")
     ? customIcons.getIcon(props.icon) : null;
+
+if (props.icon.includes("custom:")) {
+    (window as any).customIcons48 = {
+        iconId: props.icon,
+        customIcon: customIcons.getIcon(props.icon)
+    };
+}
     
 (window as any).customIcons2 = customIcons;
 </script>
