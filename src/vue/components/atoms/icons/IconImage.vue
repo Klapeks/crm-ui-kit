@@ -24,27 +24,26 @@
     :style="{ height: size && (size+'px') }">
 </template>
 
-<script setup lang="ts">
+<script lang="ts">
+import { defineComponent } from 'vue';
 import SvgIcon from './SvgIcon.vue';
-import { customIcons } from '../../../../js';
+import { CustomIconOptions, customIcons } from '../../../../js';
 
-const props = defineProps({
-    icon: { type: String, required: true },
-    size: [ Number, String ],
-    color: String
+export default defineComponent({
+    name: "IconImage",
+    props: {
+        icon: { type: String, required: true },
+        size: [ Number, String ],
+        color: String
+    },
+    components: { SvgIcon },
+    computed: {
+        customIcon(): CustomIconOptions | null {
+            if (!this.icon.startsWith('custom:')) return null;
+            return customIcons.getIcon(this.icon);
+        }
+    }
 });
-
-const customIcon = props.icon.startsWith("custom:")
-    ? customIcons.getIcon(props.icon) : null;
-
-if (props.icon.includes("custom:")) {
-    (window as any).customIcons48 = {
-        iconId: props.icon,
-        customIcon: customIcons.getIcon(props.icon)
-    };
-}
-    
-(window as any).customIcons2 = customIcons;
 </script>
 
 <style scoped lang="scss">
