@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, defineComponent, PropType } from 'vue';
+import { computed, defineComponent, onMounted, PropType } from 'vue';
 import { vueRequired, vueRequiredObject } from '../../../utils';
 import { SidebarButton, SidebarStore } from './sidebar.types';
 import { useBigWashUiKitOptions } from '../../../options';
@@ -81,6 +81,10 @@ function openPage(button: SidebarButton<any, any, any>, event: MouseEvent) {
     props.store.forceSidebar = false;
     uiKit.uiKit?.routes.openRoute(props.store.pathPrefix + '/' + button.id);
 }
+
+onMounted(() => {
+    props.store.onMounted();
+});
 
 const emits = defineEmits({
     onLogoClick: () => true
