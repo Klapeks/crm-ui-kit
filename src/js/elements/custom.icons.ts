@@ -11,6 +11,9 @@ export interface CustomIconOptions {
 export const customIcons = {
     allIcons: new Map<string, CustomIconOptions>(),
     createIcon(icon: CustomIconOptions) {
+        if (icon.id.startsWith('custom:')) {
+            icon.id = icon.id.substring(7);
+        }
         customIcons.allIcons.set(icon.id, icon);
     },
     getIcon(iconId: string): CustomIconOptions | null {
