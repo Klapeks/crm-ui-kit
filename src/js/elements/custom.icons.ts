@@ -8,22 +8,17 @@ export interface CustomIconOptions {
     borderRadiusPercentage?: number
 }
 
-const allIcons = new Map<string, CustomIconOptions>();
-
 export const customIcons = {
+    allIcons: new Map<string, CustomIconOptions>(),
     createIcon(icon: CustomIconOptions) {
-        allIcons.set(icon.id, icon);
+        customIcons.allIcons.set(icon.id, icon);
     },
     getIcon(iconId: string): CustomIconOptions | null {
         if (iconId.startsWith('custom:')) {
             iconId = iconId.substring(7);
         }
-        return allIcons.get(iconId) || null;
+        return customIcons.allIcons.get(iconId) || null;
     },
 }
 
-;(window as any).customIcons = {
-    createIcon: customIcons.createIcon,
-    getIcon: customIcons.getIcon,
-    allIcons
-};
+;(window as any).customIcons1 = customIcons;
