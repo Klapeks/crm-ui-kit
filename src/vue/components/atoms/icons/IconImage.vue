@@ -1,5 +1,18 @@
 <template>
-    <i v-if="icon.startsWith('fa')" class="icon-image"
+    <div v-if="customIcon" class="icon-image div-icon-image"
+    :style="{
+        '--size': (size || 28) + 'px',
+        backgroundImage: `url('${customIcon.imageUrl}')`,
+        backgroundPosition: customIcon.backgroundPosition,
+        backgroundSize: customIcon.backgroundSizeMultiplier 
+            ? `calc(var(--size) * ${customIcon.backgroundSizeMultiplier})`
+            : undefined,
+        borderRadius: customIcon.borderRadiusPercentage 
+            ? `calc(var(--size) * ${customIcon.borderRadiusPercentage})`
+            : undefined,
+    }"/>
+
+    <i v-else-if="icon.startsWith('fa')" class="icon-image"
     :class="icon.includes(' ') ? icon : ('fa-regular '+icon)" 
     :style="{ fontSize: size && (size+'px'), color }"/>
 
@@ -14,6 +27,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import SvgIcon from './SvgIcon.vue';
+import { CustomIconOptions, customIcons } from '../../../../js';
 
 export default defineComponent({
     name: "IconImage",
@@ -22,6 +36,21 @@ export default defineComponent({
         size: [ Number, String ],
         color: String
     },
-    components: { SvgIcon }
+    components: { SvgIcon },
+    computed: {
+        customIcon(): CustomIconOptions | null {
+            if (!this.icon.startsWith('custom:')) return null;
+            return customIcons.getIcon(this.icon);
+        }
+    }
 });
 </script>
+
+<style scoped lang="scss">
+.div-icon-image {
+    min-width: var(--size);
+    min-height: var(--size);
+    max-width: var(--size);
+    max-height: var(--size);
+}
+</style>
