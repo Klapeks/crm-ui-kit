@@ -22,6 +22,7 @@ export interface SidebarOptions<
     TSidebarButton extends SidebarButton<TPermission, TRole, TUISettingsObject>
 > {
     pathPrefix: string,
+    onMounted?: () => any,
     buttons: (TSidebarButton | string)[],
     hasPermission: (role: TRole, permission: TPermission) => boolean,
     getUserInfo: () => {
@@ -62,6 +63,9 @@ export function defineSidebar<
             },
         },
         actions: {
+            onMounted() {
+                options.onMounted?.();
+            },
             getButton(id: string): TSidebarButton | undefined {
                 if (id.startsWith(options.pathPrefix)) {
                     id = id.substring(options.pathPrefix.length);

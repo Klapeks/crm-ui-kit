@@ -9,11 +9,9 @@ export interface CustomIconOptions {
 }
 
 const allIcons = new Map<string, CustomIconOptions>();
-console.log("CUSTOM-ICONS");
 
 export const customIcons = {
     createIcon(icon: CustomIconOptions) {
-        console.log("Create custom icons:", icon);
         allIcons.set(icon.id, icon);
     },
     getIcon(iconId: string): CustomIconOptions | null {
