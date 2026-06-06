@@ -14,6 +14,7 @@
                 <td v-for="(d2, i2) of d1" :key="`${i1}-${i2}`">{{ d2 }}</td>
             </tr>
             <slot />
+            <slot name="body" />
         </tbody>
     </table>
 </template>
