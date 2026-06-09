@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { Component as TComponent, PropType, ref, onMounted } from 'vue';
+import { Component as TComponent, PropType, ref, onMounted, watch } from 'vue';
 import { vueRequired } from '../../../utils';
 import { SegmentPickerPage } from './types';
 import { useRoute } from 'vue-router';
@@ -33,7 +33,8 @@ const props = defineProps({
     pages: vueRequired(Array as PropType<SegmentPickerPage<any>[]>),
     pathPrefix: vueRequired(String),
     hideSegmentPicker: Boolean,
-    segmentStyle: [String, Object]
+    segmentStyle: [String, Object],
+    dontReplaceRouter: Boolean
 });
 
 const uiKit = useBigWashUiKitOptions();
@@ -42,14 +43,22 @@ const route = useRoute();
 const viewPage = ref<SegmentPickerPage<any>>();
 function setViewPage(page: SegmentPickerPage<any>) {
     viewPage.value = page;
-    uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
+    if (!props.dontReplaceRouter) {
+        uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
+    }
 }
-
-onMounted(() => {
+function updateViewPage() {
     let pageId = route.path.substring(props.pathPrefix.length + 1);
     if (pageId.startsWith('/')) pageId = pageId.substring(1);
     if (pageId.endsWith('/')) pageId = pageId.substring(0, pageId.length - 1);
     viewPage.value = pageId && props.pages.find(p => p.page === pageId) || props.pages[0];
+}
+
+onMounted(() => {
+    updateViewPage();
+});
+watch([route.path], () => {
+    updateViewPage();
 });
 
 </script>
