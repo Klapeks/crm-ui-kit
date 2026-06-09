@@ -14,6 +14,8 @@ export type SegmentPickerPage<C extends Component> = {
 export function defineSegmentPage<
     C extends TComponent
 >(page: SegmentPickerPage<C>) {
-    page.component = markRaw(page.component);
+    if (page.component) {
+        page.component = markRaw(page.component);
+    }
     return page;
 }
