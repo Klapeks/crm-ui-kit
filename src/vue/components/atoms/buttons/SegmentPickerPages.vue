@@ -1,15 +1,14 @@
 <template>
     <div class="segment-picker-pages flex" style="gap: 15px">
-        <SegmentPicker 
-        v-if="pages.length > 1"
-        type="component"
-        :style="{
+        <SegmentPicker type="component"
+        v-if="pages.length > 1 && !hideSegmentPicker"
+        :style="[{
             'height': '50px',
             '--pimpa-width': '2px',
             '--pimpa-height': '35px',
             '--pimpa-color': 'rgba(100, 100, 100, 0.2)',
             '--active-margin': '4px'
-        }"
+        }, segmentStyle]"
         :values="pages.map(p => p.name)"
         :icons="pages.map(p => p.icon)"
         :icon-sizes="pages.map(p => p.iconSize)"
@@ -32,7 +31,9 @@ import SegmentPicker from './SegmentPicker.vue';
 
 const props = defineProps({
     pages: vueRequired(Array as PropType<SegmentPickerPage<any>[]>),
-    pathPrefix: vueRequired(String)
+    pathPrefix: vueRequired(String),
+    hideSegmentPicker: Boolean,
+    segmentStyle: [String, Object]
 });
 
 const uiKit = useBigWashUiKitOptions();
