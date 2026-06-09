@@ -15,7 +15,7 @@
         :selected="pages.findIndex(p => p.page === viewPage?.page)" 
         @select="setViewPage(pages[$event])"/> 
 
-        <component v-if="viewPage"
+        <component v-if="viewPage?.component"
         :is="viewPage.component" 
         v-bind="viewPage.props" />
     </div>
