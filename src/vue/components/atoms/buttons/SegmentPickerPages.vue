@@ -44,7 +44,11 @@ const viewPage = ref<SegmentPickerPage<any>>();
 function setViewPage(page: SegmentPickerPage<any>) {
     viewPage.value = page;
     if (!props.dontReplaceRouter && props.pathPrefix) {
-        uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
+        if (page.page === 'index') {
+            uiKit.uiKit?.routes.openRoute(props.pathPrefix);
+        } else {
+            uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
+        }
     }
 }
 function updateViewPage() {
