@@ -31,7 +31,7 @@ import SegmentPicker from './SegmentPicker.vue';
 
 const props = defineProps({
     pages: vueRequired(Array as PropType<SegmentPickerPage<any>[]>),
-    pathPrefix: vueRequired(String),
+    pathPrefix: String,
     hideSegmentPicker: Boolean,
     segmentStyle: [String, Object],
     dontReplaceRouter: Boolean
@@ -43,12 +43,12 @@ const route = useRoute();
 const viewPage = ref<SegmentPickerPage<any>>();
 function setViewPage(page: SegmentPickerPage<any>) {
     viewPage.value = page;
-    if (!props.dontReplaceRouter) {
+    if (!props.dontReplaceRouter && props.pathPrefix) {
         uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
     }
 }
 function updateViewPage() {
-    let pageId = route.path.substring(props.pathPrefix.length + 1);
+    let pageId = props.pathPrefix ? route.path.substring(props.pathPrefix.length + 1) : '';
     if (pageId.startsWith('/')) pageId = pageId.substring(1);
     if (pageId.endsWith('/')) pageId = pageId.substring(0, pageId.length - 1);
     viewPage.value = pageId && props.pages.find(p => p.page === pageId) || props.pages[0];
@@ -57,7 +57,7 @@ function updateViewPage() {
 onMounted(() => {
     updateViewPage();
 });
-watch([route.path], () => {
+watch(() => route.path, () => {
     updateViewPage();
 });
 
