@@ -39,7 +39,7 @@
         <!-- Pagination -->
         <tfoot>
             <td colspan="100" v-if="pagination">
-                <div class="flex-center">
+                <div class="pagination-container flex-center">
                     <Pagination :page-now="pagination.page" 
                     :max-pages="maxPagesOf(pagination.elements, pagination.total)"
                     @select-page="pagination.setPage($event)"/>
