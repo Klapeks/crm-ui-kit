@@ -23,7 +23,7 @@ export default defineComponent({
     props: {
         selected: { type: Number, required: true },
         values: {
-            type: Array as PropType<string[]>,
+            type: Array as PropType<string[] | readonly string[]>,
             required: true
         },
         icons: Array as PropType<string[]>,
