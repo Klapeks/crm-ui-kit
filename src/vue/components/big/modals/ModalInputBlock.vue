@@ -4,6 +4,7 @@
     @click="$emit('click', $event)">
         <label :for="input">{{ label }}<span v-if="markAsImportant" class="red-text-color">*</span>:
             <span v-if="markAsNotImportant" class="not-important">(не обовʼязково)</span>
+            <slot name="label"/>
         </label>
         <template v-if="input">
             <input :type="inputType || 'text'" :id="input"
