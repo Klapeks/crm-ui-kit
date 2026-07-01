@@ -1,7 +1,11 @@
 <template>
     <div class="segment-picker" :style="styles()" 
-    :class="{comp: type == 'component'}">
-        <div v-for="(value, index) of values" class="segment-value"
+    :class="{ 
+        'comp': type == 'component', 
+        'column-icon': buttonFlexDirection == 'column' 
+    }">
+        <div v-for="(value, index) of values" 
+        :key="'segment-' + index" class="segment-value" 
         @click="$emit('select', index)">
             <IconImage v-if="icons?.[index]" 
             :icon="icons[index]" :size="iconSizes?.[index]"/>
@@ -32,7 +36,8 @@ export default defineComponent({
             type: [Number, String],
             default: 15
         },
-        type: String as PropType<"default" | "component">
+        type: String as PropType<"default" | "component">,
+        buttonFlexDirection: String as PropType<"column" | "row">
     },
     data: () => ({}),
     mounted() {
@@ -115,6 +120,10 @@ export default defineComponent({
             background-color: rgba(150,150,150,0.2);
         }
         // background-color: var(--dark-background-color);
+    }
+
+    &.column-icon {
+        
     }
 }
 </style>

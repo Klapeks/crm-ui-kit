@@ -13,6 +13,7 @@
         :icons="pages.map(p => p.icon)"
         :icon-sizes="pages.map(p => p.iconSize)"
         :selected="pages.findIndex(p => p.page === viewPage?.page)" 
+        :button-flex-direction="buttonFlexDirection"
         @select="setViewPage(pages[$event])"/> 
 
         <component v-if="viewPage?.component"
@@ -34,7 +35,8 @@ const props = defineProps({
     pathPrefix: String,
     hideSegmentPicker: Boolean,
     segmentStyle: [String, Object],
-    dontReplaceRouter: Boolean
+    dontReplaceRouter: Boolean,
+    buttonFlexDirection: String as PropType<"column" | "row">
 });
 
 const uiKit = useBigWashUiKitOptions();
