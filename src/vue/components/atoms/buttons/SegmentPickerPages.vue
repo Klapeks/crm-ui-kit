@@ -3,9 +3,9 @@
         <SegmentPicker type="component"
         v-if="pages.length > 1 && !hideSegmentPicker"
         :style="[{
-            'height': buttonFlexDirection ? '75px' : '50px',
+            'height': buttonColumnDirection ? '75px' : '50px',
             '--pimpa-width': '2px',
-            '--pimpa-height': buttonFlexDirection ? '60px' : '35px',
+            '--pimpa-height': buttonColumnDirection ? '60px' : '35px',
             '--pimpa-color': 'rgba(100, 100, 100, 0.2)',
             '--active-margin': '4px'
         }, segmentStyle]"
@@ -13,7 +13,7 @@
         :icons="pages.map(p => p.icon)"
         :icon-sizes="pages.map(p => p.iconSize)"
         :selected="pages.findIndex(p => p.page === viewPage?.page)" 
-        :button-flex-direction="buttonFlexDirection"
+        :button-column-direction="buttonColumnDirection"
         @select="setViewPage(pages[$event])"/> 
 
         <component v-if="viewPage?.component"
@@ -36,7 +36,7 @@ const props = defineProps({
     hideSegmentPicker: Boolean,
     segmentStyle: [String, Object],
     dontReplaceRouter: Boolean,
-    buttonFlexDirection: String as PropType<"column" | "row">
+    buttonColumnDirection: Boolean
 });
 
 const uiKit = useBigWashUiKitOptions();

@@ -2,7 +2,7 @@
     <div class="segment-picker" :style="styles()" 
     :class="{ 
         'comp': type == 'component', 
-        'column-icon': buttonFlexDirection == 'column' 
+        'column-icon': buttonColumnDirection
     }">
         <div v-for="(value, index) of values" 
         :key="'segment-' + index" class="segment-value" 
@@ -37,7 +37,7 @@ export default defineComponent({
             default: 15
         },
         type: String as PropType<"default" | "component">,
-        buttonFlexDirection: String as PropType<"column" | "row">
+        buttonColumnDirection: Boolean
     },
     data: () => ({}),
     mounted() {
