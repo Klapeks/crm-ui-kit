@@ -3,7 +3,7 @@
         <SegmentPicker type="component"
         v-if="pages.length > 1 && !hideSegmentPicker"
         :style="[{
-            'height': '50px',
+            'height': buttonFlexDirection ? '75px' : '50px',
             '--pimpa-width': '2px',
             '--pimpa-height': '35px',
             '--pimpa-color': 'rgba(100, 100, 100, 0.2)',
