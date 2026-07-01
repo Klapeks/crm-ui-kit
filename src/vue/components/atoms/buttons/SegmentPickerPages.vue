@@ -5,7 +5,7 @@
         :style="[{
             'height': buttonFlexDirection ? '75px' : '50px',
             '--pimpa-width': '2px',
-            '--pimpa-height': '35px',
+            '--pimpa-height': buttonFlexDirection ? '60px' : '35px',
             '--pimpa-color': 'rgba(100, 100, 100, 0.2)',
             '--active-margin': '4px'
         }, segmentStyle]"

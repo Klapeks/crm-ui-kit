@@ -125,7 +125,7 @@ export default defineComponent({
     &.column-icon {
         .segment-value {
             flex-direction: column;
-            gap: 0;
+            gap: 5px;
         }
     }
 }
