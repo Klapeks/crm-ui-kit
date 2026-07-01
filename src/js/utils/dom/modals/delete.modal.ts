@@ -9,7 +9,7 @@ export interface DeleteModalOptions {
     buttonText?: string,
     buttonColor?: string,
     warnMessage?: string
-    confirmText: `i-understand-that-i-deleting-${string}` | 'no',
+    confirmText: `i-understand-that-i-${string}` | 'no',
     confirmTextIgnoreCase?: boolean,
     confirmInputPlaceholder?: string
     delete(): Promise<any>,
