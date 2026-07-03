@@ -14,7 +14,7 @@ export const clickPulseDirective = {
             mounted: (el: HTMLElement, binding: any) => {
                 const time = Number(binding.value);
                 if (time) {
-                    (el.style as any)['--click-pulse-time'] = time + 'ms';
+                    el.style.setProperty('--click-pulse-time', time + 'ms');
                     el.setAttribute('click-pulse-time', time.toString());
                 }
                 el.addEventListener('click', pulse);
