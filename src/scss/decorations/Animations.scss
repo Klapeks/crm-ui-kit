@@ -1,0 +1,10 @@
+
+
+.click-pulse-effect {
+    animation: click-pulse var(--click-pulse-time, 150ms) ease;
+}
+@keyframes click-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
