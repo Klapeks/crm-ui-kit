@@ -1,8 +1,10 @@
+import { clickPulseDirective } from "./click-pulse.directive";
 import { rippleDirective } from "./ripple.directive";
 import { themeDirective } from "./theme.directive";
 
 export const directives = {
     enableAll(app: any) {
+        clickPulseDirective.enable(app);
         rippleDirective.enable(app);
         themeDirective.enable(app);
         
