@@ -30,7 +30,7 @@
             position: absolute;
             right: 0;
             font-size: 10px;
-            top: 17px;
+            top: calc(17px + var(--not-important-padding-top, 0));
             font-style: italic;
             color: var(--gray-color);
             opacity: 0.75;
