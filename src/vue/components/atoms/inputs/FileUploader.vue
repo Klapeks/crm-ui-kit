@@ -1,10 +1,19 @@
 <template>
-    <div class="file-uploader flex-center" :class="{'in-drag': inDrag}">
+    <div class="file-uploader flex-center" :class="{ 'in-drag': inDrag }">
     <!-- @dragenter="dragenter" @dragleave="dragleave" @dragend="dragend"> -->
         <i class="fa-light" :class="[{
             'fa-bounce': inDrag
-        }, icon || 'fa-file-arrow-up']"/>
-        <p class="text">{{ inputFile?.name || label }}</p>
+        }, icon || 'fa-file-arrow-up']"
+        :style="iconSize ? 'font-size: ' + iconSize + 'px' : undefined"/>
+
+        <div class="flex">
+            <p class="text" v-if="label">{{ label }}</p>
+            <template v-else>
+                <p class="text">{{ label }}</p>
+                <slot />
+            </template>
+        </div>
+
         <input type="file" class="file-input" ref="input"
         @dragenter="dragenter" @dragend="dragend"
         @dragleave="dragleave" @change="change">
@@ -19,7 +28,8 @@ const props = defineProps({
         type: String,
         default: 'Upload file'
     },
-    icon: String
+    icon: String,
+    iconSize: [Number, String]
 })
 
 const inDrag = ref(false);
@@ -65,8 +75,12 @@ defineExpose({
     cursor: pointer;
     background-color: transparent;
     transition: 100ms background-color;
-    // @include unselectable();
     i { font-size: 64px; }
+
+    &:hover, &.in-drag {
+        background-color: rgba(120, 120, 120, 0.15);
+    }
+
     input.file-input {
         outline: none;
         border: none;
@@ -81,9 +95,6 @@ defineExpose({
             display: none;
         }
         opacity: 0;
-    }
-    &:hover, &.in-drag {
-        background-color: rgba(120,120,120,0.15);
     }
 }
 </style>
