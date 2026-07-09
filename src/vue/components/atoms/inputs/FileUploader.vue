@@ -7,9 +7,9 @@
         :style="iconSize ? 'font-size: ' + iconSize + 'px' : undefined"/>
 
         <div class="flex">
-            <p class="text" v-if="label">{{ label }}</p>
+            <p class="text" v-if="inputFile?.name">{{ inputFile?.name }}</p>
             <template v-else>
-                <p class="text">{{ label }}</p>
+                <p class="text" v-if="label.trim()">{{ label }}</p>
                 <slot />
             </template>
         </div>
