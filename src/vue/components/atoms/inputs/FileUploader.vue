@@ -55,10 +55,15 @@ function change(event: any) {
     const file = input?.files?.[0];
     inputFile.value = file;
     console.log(file);
+    emits('change', file);
 }
 defineExpose({
     getFile: () => inputFile.value
-})
+});
+
+const emits = defineEmits({
+    change: (file: File | undefined | null) => true
+});
 </script>
 
 <style scoped lang="scss">
