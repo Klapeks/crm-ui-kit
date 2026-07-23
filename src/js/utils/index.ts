@@ -17,3 +17,4 @@ export * from './dom/more.html';
 export * from './min.state.receivers';
 export * from './event.emitter';
 export * from './utils';
+export * from './queue';
