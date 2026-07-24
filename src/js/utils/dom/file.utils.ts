@@ -1,3 +1,4 @@
+import { useBigWashUiKitOptions } from "../../../vue";
 
 function toFixed(number: number, afterComma: number) {
     if (!afterComma) return Math.round(number);
@@ -27,5 +28,46 @@ export const domFileUtils = {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+    },
+
+
+    async getRawFileWithProgress(
+        url: string, cb?: (percents: number) => void
+    ) {
+        const { uiKit } = useBigWashUiKitOptions();
+        if (!uiKit?.axios?.axiosLib) throw "No axiosLib setted in useBigWashUiKitOptions";
+
+        const headers = {} as any;
+        if (uiKit.axios.getAuthorizationToken) {
+            headers[uiKit.axios.authorizationHeader || 'authorization'
+                ] = await uiKit.axios.getAuthorizationToken();
+        }
+
+        return (await uiKit.axios.axiosLib.get(url, {
+            headers: headers,
+            responseType: 'blob',
+            onDownloadProgress(progressEvent: any) {
+                if (!cb) return;
+                cb(progressEvent.progress || 0);
+            },
+        })).data as Blob;
+    },
+    async downloadFileWithProgress(
+        url: string, fileName: string, 
+        downloadCallback?: (percents: number) => void
+    ) {
+        if (!fileName) fileName = url.substring(url.lastIndexOf('/')+1);
+        const data = await domFileUtils.getRawFileWithProgress(url, downloadCallback);
+
+        const href = URL.createObjectURL(data);
+        const link = document.createElement('a');
+        link.href = href;
+        link.setAttribute('download', fileName);
+
+        document.body.appendChild(link);
+        link.click(); // downloading
+        
+        document.body.removeChild(link);
+        URL.revokeObjectURL(href);
     },
 }

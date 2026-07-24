@@ -4,6 +4,12 @@ import { computed, Ref, ref } from "vue";
 
 export interface BigWashUiKitOptions {
     // axios: { get: any, post: any },
+    axios?: {
+        axiosLib: any,
+        /** default: 'authorization */
+        authorizationHeader?: string,
+        getAuthorizationToken?: () => Promise<string>
+    },
 
     routes: {
         openRoute: (route: string) => any,
