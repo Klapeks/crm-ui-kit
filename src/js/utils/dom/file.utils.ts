@@ -39,8 +39,8 @@ export const domFileUtils = {
 
         const headers = {} as any;
         if (uiKit.axios.getAuthorizationToken) {
-            headers[uiKit.axios.authorizationHeader || 'authorization'
-                ] = await uiKit.axios.getAuthorizationToken();
+            const token = await uiKit.axios.getAuthorizationToken();
+            if (token) headers[uiKit.axios.authorizationHeader || 'authorization'] = token;
         }
 
         return (await uiKit.axios.axiosLib.get(url, {
