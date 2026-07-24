@@ -8,12 +8,13 @@ export interface BigWashUiKitOptions {
         axiosLib: any,
         /** default: 'authorization */
         authorizationHeader?: string,
-        getAuthorizationToken?: () => Promise<string>
+        getAuthorizationToken?: () => (string | null | undefined
+            | Promise<string | null | undefined>),
     },
 
     routes: {
         openRoute: (route: string) => any,
-    }
+    },
 
     stores: {
         useTheme: () => {
