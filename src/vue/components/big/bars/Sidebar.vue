@@ -110,7 +110,7 @@ const emits = defineEmits({
     @include scrollable();
 
     .top .logo {
-        margin: 20px 0;
+        margin: var(--sidebar-logo-vertical-margin, 0px) 0;
         width: var(--sidebar-logo-width, 200px);
     }
 
