@@ -1,9 +1,6 @@
-import { defineStore } from "pinia";
-import { computed, Ref, ref } from "vue";
 
 
 export interface BigWashUiKitOptions {
-    // axios: { get: any, post: any },
     axios?: {
         axiosLib: any,
         /** default: 'authorization */
@@ -36,13 +33,10 @@ export interface BigWashUiKitOptions {
     },
 }
 
-export const useBigWashUiKitOptions = defineStore('bigwash-ui-kit', () => {
-    const uiKit = ref<BigWashUiKitOptions>();
 
-    return {
-        uiKit,
-        setOptions: (options: BigWashUiKitOptions) => {
-            uiKit.value = options;
-        },
-    };
-});
+export function getBigWashUiKitOptions(): BigWashUiKitOptions | null {
+    return (globalThis as any).bigWashUiKitOptions;
+}
+export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
+    (globalThis as any).bigWashUiKitOptions = options;
+}

@@ -48,8 +48,8 @@
 import { computed, defineComponent, onMounted, PropType } from 'vue';
 import { vueRequired, vueRequiredObject } from '../../../utils';
 import { SidebarButton, SidebarStore } from './sidebar.types';
-import { useBigWashUiKitOptions } from '../../../options';
 import { IconImage } from '../../atoms';
+import { getBigWashUiKitOptions } from '../../../../js';
 
 const props = defineProps({
     store: vueRequiredObject<SidebarStore>(),
@@ -60,8 +60,7 @@ const props = defineProps({
     logoWidth: [Number, String]
 });
 
-const uiKit = useBigWashUiKitOptions();
-const theme = uiKit.uiKit?.stores.useTheme();
+const theme = getBigWashUiKitOptions()?.stores.useTheme();
 
 const activeIndex = computed(() => {
     return props.store.buttons.findIndex((a) => {
@@ -79,7 +78,9 @@ function openPage(button: SidebarButton<any, any, any>, event: MouseEvent) {
         return button.onclick(event);
     }
     props.store.forceSidebar = false;
-    uiKit.uiKit?.routes.openRoute(props.store.pathPrefix + '/' + button.id);
+    getBigWashUiKitOptions()?.routes.openRoute(
+        props.store.pathPrefix + '/' + button.id
+    );
 }
 
 onMounted(() => {

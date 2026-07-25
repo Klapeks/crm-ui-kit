@@ -1,4 +1,4 @@
-import { useBigWashUiKitOptions } from "../../../vue";
+import { getBigWashUiKitOptions } from "../../options";
 
 function toFixed(number: number, afterComma: number) {
     if (!afterComma) return Math.round(number);
@@ -34,7 +34,7 @@ export const domFileUtils = {
     async getRawFileWithProgress(
         url: string, cb?: (percents: number) => void
     ) {
-        const { uiKit } = useBigWashUiKitOptions();
+        const uiKit = getBigWashUiKitOptions();
         if (!uiKit?.axios?.axiosLib) throw "No axiosLib setted in useBigWashUiKitOptions";
 
         const headers = {} as any;

@@ -27,8 +27,8 @@ import { Component as TComponent, PropType, ref, onMounted, watch } from 'vue';
 import { vueRequired } from '../../../utils';
 import { SegmentPickerPage } from './types';
 import { useRoute } from 'vue-router';
-import { useBigWashUiKitOptions } from '../../../options';
 import SegmentPicker from './SegmentPicker.vue';
+import { getBigWashUiKitOptions } from '../../../../js';
 
 const props = defineProps({
     pages: vueRequired(Array as PropType<SegmentPickerPage<any>[]>),
@@ -39,7 +39,6 @@ const props = defineProps({
     buttonColumnDirection: Boolean
 });
 
-const uiKit = useBigWashUiKitOptions();
 
 const route = useRoute();
 const viewPage = ref<SegmentPickerPage<any>>();
@@ -47,9 +46,9 @@ function setViewPage(page: SegmentPickerPage<any>) {
     viewPage.value = page;
     if (!props.dontReplaceRouter && props.pathPrefix) {
         if (page.page === 'index') {
-            uiKit.uiKit?.routes.openRoute(props.pathPrefix);
+            getBigWashUiKitOptions()?.routes?.openRoute(props.pathPrefix);
         } else {
-            uiKit.uiKit?.routes.openRoute(props.pathPrefix + '/' + page.page);
+            getBigWashUiKitOptions()?.routes?.openRoute(props.pathPrefix + '/' + page.page);
         }
     }
 }
