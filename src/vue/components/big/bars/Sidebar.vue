@@ -9,6 +9,7 @@
         <div v-if="theme && (logoLight || logoDark)" class="top" @click="emits('onLogoClick')">
             <img v-show="theme.isLight || !logoDark" class="logo" :src="logoLight">
             <img v-show="!theme.isLight || !logoLight" class="logo" :src="logoDark">
+            <p class="text-center" v-if="textUnderLogo">{{ textUnderLogo }}</p>
         </div>
 
         <!-- Sidebar buttons -->
@@ -57,7 +58,8 @@ const props = defineProps({
     sidebarStyle: vueRequired(String as PropType<"glassed">),
     logoLight: String,
     logoDark: String,
-    logoWidth: [Number, String]
+    logoWidth: [Number, String],
+    textUnderLogo: String
 });
 
 const theme = getBigWashUiKitOptions()?.stores.useTheme();
