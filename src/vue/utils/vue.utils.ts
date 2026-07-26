@@ -1,5 +1,11 @@
-import { PropType, Ref, ref } from "vue";
+import { PropType, reactive, Ref, ref, UnwrapRef } from "vue";
+import { bigFrontUtils } from "../../js";
 
+
+export function quietAssertNever<T>(never: never, defaultValue: T): T {
+    console.error(new Error("Never assered: " + JSON.stringify(never)));
+    return defaultValue;
+}
 
 export function vueRequired<T extends PropType<any>>(type: T) {
     return { type, required: true } as { type: T, required: true };
@@ -7,6 +13,7 @@ export function vueRequired<T extends PropType<any>>(type: T) {
 export function vueRequiredObject<T>() {
     return vueRequired(Object as PropType<T>);
 }
+
 export function vuePromised<T>(promise: Promise<T> | (() => Promise<T>)) {
     const _result: Ref<T | undefined> = ref();
     if (typeof promise == 'function') promise = promise();
@@ -14,9 +21,32 @@ export function vuePromised<T>(promise: Promise<T> | (() => Promise<T>)) {
     else promise.then((data) => _result.value = data);
     return _result;
 }
-export function quietAssertNever<T>(never: never, defaultValue: T): T {
-    console.error(new Error("Never assered: " + JSON.stringify(never)));
-    return defaultValue;
+export function vuePromisedWithStates<T>(callback: () => Promise<T>) {
+    const reactiveObject: {
+        loading: boolean,
+        error: string | null,
+        result: T | null,
+        load: () => Promise<T>
+    } = reactive({
+        loading: true,
+        error: null,
+        result: null,
+        load: async (): Promise<T> => {
+            reactiveObject.loading = true;
+            try {
+                const result: T = await callback();
+                reactiveObject.result = result;
+                reactiveObject.loading = false;
+                return result;
+            } catch (err) {
+                reactiveObject.loading = false;
+                reactiveObject.error = bigFrontUtils.errorOf(err);
+                throw err;
+            }
+        }
+    });
+    reactiveObject.load();
+    return reactiveObject;
 }
 
 // export const utils = {
