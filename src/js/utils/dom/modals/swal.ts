@@ -3,6 +3,27 @@ import { bigFrontUtils } from "../../utils";
 
 
 export const swalUtils = {
+    swalEditText(options: {
+        text: string,
+        defaultValue?: string | number,
+        confirm: (value: string) => Promise<void> | void
+    }) {
+        Swal.fire({
+            title: options.text,
+            input: "text",
+            inputValue: options.defaultValue?.toString() || "",
+
+            showConfirmButton: true,
+            showCancelButton: true,
+            cancelButtonText: "Повернутися",
+            confirmButtonText: "Зберегти",
+        }).then(async (result) => {
+            if (!result.isConfirmed) return;
+            await options.confirm(result.value || '');
+        }).catch(err => {
+            swalUtils.swalError(err);
+        });
+    },
     swalAsk(options: {
         title: string,
         text: string,
