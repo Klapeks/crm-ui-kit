@@ -8,14 +8,16 @@
             :without-text="adaptation?.isMobile" />
             
             <div class="top-bar-component component full-width">
-                <div class="buttons inline" v-if="adaptation?.isNoSidebar">
-                    <button class="sidebar-button"
-                    @click="sidebar?.setForceSidebar(true)">
-                        <i class="fa-regular fa-bars"></i>
-                    </button>
-                </div>
+                <template v-if="!props.goBack && !route.meta.goBack">
+                    <div class="buttons inline" v-if="adaptation?.isNoSidebar">
+                        <button class="sidebar-button"
+                        @click="sidebar?.setForceSidebar(true)">
+                            <i class="fa-regular fa-bars"></i>
+                        </button>
+                    </div>
+                    <div class="full-width" v-if="adaptation?.isNoSidebar"></div>
+                </template>
     
-                <div class="full-width" v-if="adaptation?.isNoSidebar"></div>
                 <div class="inline center-align">
                     <IconImage v-if="routeIcon" :icon="routeIcon" size="20" />
                     <h3>{{ routeTitle }}</h3>
@@ -114,7 +116,7 @@ const routeTitle = computed<string | undefined>(() => {
         
         padding: 5px;
         padding-left: 15px;
-        
+
         .inline { flex-wrap: nowrap; }
         .buttons {
             > button {
