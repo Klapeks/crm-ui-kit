@@ -9,6 +9,7 @@ export interface UIKitLang {
     'time.hours-ago': string,
     'time.today': string,
 
+    'calendar.weekdays.start-week-with-sunday': boolean,
     'calendar.weekdays.short.monday': string,
     'calendar.weekdays.short.tuesday': string,
     'calendar.weekdays.short.wednesday': string,
@@ -54,6 +55,7 @@ export const defaultsUIKitLocalizations = {
         'time.hours-ago': "год. тому",
         'time.today': "Сьогодні",
 
+        'calendar.weekdays.start-week-with-sunday': false,
         'calendar.weekdays.short.monday': "Пн",
         'calendar.weekdays.short.tuesday': "Вт",
         'calendar.weekdays.short.wednesday': "Ср",

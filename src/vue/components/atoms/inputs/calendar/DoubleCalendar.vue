@@ -32,7 +32,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { CalendarData, calendarUtils, Day, DayType } from './calendar.utils';
-import { getBigWashUiKitOptions, useUiKitLocalization } from '../../../../../js';
+import { getBigWashUiKitOptions, useUiKitLocalization, useUiKitLocalization_boolean } from '../../../../../js';
 
 
 function moiTextColor(moi: number, isLight: boolean): string {
@@ -111,9 +111,11 @@ export default defineComponent({
             return calendarUtils.generateCalendar(
                 this.viewWeek || this._weekId, 
                 this.start, this.end, 
-                this.showWeeks, 1
+                this.showWeeks, 
+                useUiKitLocalization_boolean(
+                    'calendar.weekdays.start-week-with-sunday'
+                ) ? 1 : 0
             );
-            // this.decoration.weekFromSunday ? 0 : 1); // TODO:
         }
     },
     methods: {

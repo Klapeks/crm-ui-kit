@@ -3,8 +3,6 @@
         <div class="center-page-container component" :style="style">
             <p class="title" v-if="title">{{ title }}</p>
             <slot/>
-            <!-- TODO -->
-            <!-- <ThemeLang style="margin-top: 20px;"/> -->
         </div>
         <slot name="out"/>
     </div>

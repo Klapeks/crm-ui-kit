@@ -70,5 +70,12 @@ export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
 
 export function useUiKitLocalization(key: keyof UIKitLang): string {
     const kitLang = getBigWashUiKitOptions()?.lang;
-    return kitLang?.[key] || defaultsUIKitLocalizations['ua'][key] || key;
+    return (kitLang?.[key] || defaultsUIKitLocalizations['ua'][key] || key).toString();
+}
+export function useUiKitLocalization_boolean(key: keyof UIKitLang): boolean {
+    let result = useUiKitLocalization(key) as any;
+    if (typeof result === 'string') result = result.toLowerCase();
+    if (!result) return false;
+    return result === true || result === 'true' 
+        || result === '1' || result === 1 || result === 'yes';
 }
