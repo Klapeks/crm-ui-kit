@@ -1,6 +1,8 @@
-import Sidebar from "./Sidebar.vue";
+import UIKitSidebar from "./Sidebar.vue";
+import UIKitTopBar from "./TopBar.vue";
 export * from './sidebar.types';
 
 export {
-    Sidebar
+    UIKitSidebar,
+    UIKitTopBar
 }
