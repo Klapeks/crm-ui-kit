@@ -11,13 +11,13 @@ export const domFileUtils = {
 
     fileSize(size: number, afterComma = 1) {
         if (Number.isNaN(size)) return size as any;
-        if (size <= 1000) return size + " байт";
+        if (size <= 1000) return size + " byte";
         size /= 1000;
-        if (size <= 1000) return toFixed(size, afterComma) + " КБ";
+        if (size <= 1000) return toFixed(size, afterComma) + " KB";
         size /= 1000;
-        if (size <= 1000) return toFixed(size, afterComma) + " МБ";
+        if (size <= 1000) return toFixed(size, afterComma) + " MB";
         size /= 1000;
-        return toFixed(size, afterComma) + " ГБ";
+        return toFixed(size, afterComma) + " GB";
     },
     downloadFile(url: string, name?: string) {
         if (!name) name = url.substring(url.lastIndexOf('/')+1);

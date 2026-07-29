@@ -1,4 +1,5 @@
 import Swal from "sweetalert2"
+import { useUiKitLocalization } from "../../../options"
 
 
 
@@ -23,6 +24,6 @@ export const showJSONStateModal = (jsonState: any) => {
         
         showCancelButton: true,
         showConfirmButton: false,
-        cancelButtonText: "Повернутися",
+        cancelButtonText: useUiKitLocalization('modal.cancel'),
     })
 }

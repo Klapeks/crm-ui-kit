@@ -2,7 +2,7 @@
     <div class="thermometer" :style="style()">
         <div class="thin"><div class="temperature"/></div>
         <div class="big">
-            <p class="temperature">{{ temperature }}<span>&deg;С</span></p>
+            <p class="temperature">{{ temperature }}<span>&deg;C</span></p>
         </div>
     </div>
 </template>

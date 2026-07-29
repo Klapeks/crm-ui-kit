@@ -1,3 +1,5 @@
+import { useUiKitLocalization } from "../../../../../js";
+
 export enum DayType {
     PRE_START = 1,
     START = 2,
@@ -119,7 +121,15 @@ export const calendarUtils = {
             weekArray.push(dayArray)
         }
 
-        const weekdays = ["Нд", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+        const weekdays = [
+            useUiKitLocalization('calendar.weekdays.short.sunday'),
+            useUiKitLocalization('calendar.weekdays.short.monday'),
+            useUiKitLocalization('calendar.weekdays.short.tuesday'),
+            useUiKitLocalization('calendar.weekdays.short.wednesday'),
+            useUiKitLocalization('calendar.weekdays.short.thursday'),
+            useUiKitLocalization('calendar.weekdays.short.friday'),
+            useUiKitLocalization('calendar.weekdays.short.saturday'),
+        ];
         for (let i = 0; i < weekShift; i++) weekdays.push(weekdays.shift()!);
 
         let years = `${fromDate.getFullYear()}`;

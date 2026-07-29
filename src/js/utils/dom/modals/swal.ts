@@ -1,5 +1,6 @@
 import Swal from "sweetalert2";
 import { bigFrontUtils } from "../../utils";
+import { useUiKitLocalization } from "../../../options";
 
 
 export const swalUtils = {
@@ -15,8 +16,8 @@ export const swalUtils = {
 
             showConfirmButton: true,
             showCancelButton: true,
-            cancelButtonText: "Повернутися",
-            confirmButtonText: "Зберегти",
+            cancelButtonText: useUiKitLocalization('modal.cancel'),
+            confirmButtonText: useUiKitLocalization('modal.save-edit'),
         }).then(async (result) => {
             if (!result.isConfirmed) return;
             await options.confirm(result.value || '');
@@ -38,7 +39,7 @@ export const swalUtils = {
             title: options.title,
             html: options.text,
             showCancelButton: true,
-            cancelButtonText: "Повернутися",
+            cancelButtonText: useUiKitLocalization('modal.cancel'),
             showDenyButton: options.buttonType === 'deny',
             showConfirmButton: options.buttonType === 'confirm',
             confirmButtonText: options.buttonType === 'confirm' ? options.buttonText : undefined,
@@ -56,7 +57,8 @@ export const swalUtils = {
         })
     },
     swalError(error: any) {
-        return Swal.fire('Помилка', bigFrontUtils.errorOf(error), 'error');
+        return Swal.fire(useUiKitLocalization('modal.error'),
+            bigFrontUtils.errorOf(error), 'error');
     },
     toast(title: string, type: "success" | "error" | "warning" | "info", args?: {
         timeMs?: number, description?: string

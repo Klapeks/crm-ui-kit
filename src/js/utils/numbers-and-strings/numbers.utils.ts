@@ -3,6 +3,8 @@
 //     return +(num || 0) || 0;
 // }
 
+import { useUiKitLocalization } from "../../options";
+
 export function maxPagesOf(elementsPerPage: number, totalElements: number) {
     return (((totalElements - 1) / elementsPerPage) | 0) + 1
 }
@@ -46,17 +48,17 @@ export const numbersUtils = {
         // minutes
         ms = (ms / 60) | 0;
         if (ms % 60) {
-            str = ' ' + (ms % 60) + ' хв.' + str;
+            str = ' ' + (ms % 60) + ' ' + useUiKitLocalization('time.minutes-short') + str;
         }
         // hours
         ms = (ms / 60) | 0;
         if (ms % 24) {
-            str = ' ' + (ms % 24) + ' год.' + str;
+            str = ' ' + (ms % 24) + ' ' + useUiKitLocalization('time.hours-short') + str;
         }
-        // дней
+        // days
         ms = (ms / 24) | 0;
-        if (ms) return ms + ' дн.' + str;
-        if (!str) return '0 хв.';
+        if (ms) return ms + ' ' + useUiKitLocalization('time.days-short') + str;
+        if (!str) return '0 ' + useUiKitLocalization('time.minutes-short');
         return str.substring(1);
     }
 }

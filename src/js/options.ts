@@ -1,3 +1,5 @@
+import type { INotification } from "./elements/notifications";
+import { defaultsUIKitLocalizations, UIKitLang } from "./localization";
 
 
 export interface BigWashUiKitOptions {
@@ -11,12 +13,16 @@ export interface BigWashUiKitOptions {
 
     routes: {
         openRoute: (route: string) => any,
+        openSettings?: () => any
     },
+
+    lang?: Partial<UIKitLang>,
 
     stores: {
         useTheme: () => {
             isLight: boolean,
             isDark: boolean,
+            toggleTheme(): void,
         },
         useAdaptation: () => {
             isMobileSmall: boolean,
@@ -26,7 +32,28 @@ export interface BigWashUiKitOptions {
             isTablet: boolean,
             isLaptop: boolean,
             isLaptopLarge: boolean,
+            
+            isMobile: boolean,
+            isPC: boolean,
         },
+        useSidebar?: () => {
+            setForceSidebar(b: boolean): void,
+            getButton(path: string): {
+                icon: string,
+                text: string,
+            } | null | undefined,
+        },
+        useNotifications?: () => {
+            isOpened: boolean,
+            toggleOpened(value?: boolean): void,
+            total: number,
+            partialNotifications: INotification[],
+            onPageNotifications: INotification[],
+            deleteNotification(
+                notificationId: INotification['id'],
+                reason: "deleted-by-user" | "deleted-by-backend"
+            ): any
+        }
         // useBitStorage: (id: string, defaultBits?: number) => {
         //     has(position: number): boolean;
         // },
@@ -39,4 +66,9 @@ export function getBigWashUiKitOptions(): BigWashUiKitOptions | null {
 }
 export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
     (globalThis as any).bigWashUiKitOptions = options;
+}
+
+export function useUiKitLocalization(key: keyof UIKitLang): string {
+    const kitLang = getBigWashUiKitOptions()?.lang;
+    return kitLang?.[key] || defaultsUIKitLocalizations['ua'][key] || key;
 }

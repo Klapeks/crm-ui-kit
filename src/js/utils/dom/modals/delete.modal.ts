@@ -1,5 +1,5 @@
 import Swal from "sweetalert2"
-import { swalUtils } from "../../../../js"
+import { swalUtils, useUiKitLocalization } from "../../../../js"
 
 
 
@@ -25,7 +25,8 @@ export function fireAskModal(options: {
     fireDeleteModal({
         titleAsk: options.titleAsk,
         titleAction: "----",
-        buttonText: options.buttonText || "Так",
+        buttonText: options.buttonText || 
+            useUiKitLocalization('modal.ask-confirm'),
         buttonColor: "var(--main-color)",
         warnMessage: options.warnMessage,
         confirmText: 'no',
@@ -38,7 +39,7 @@ export function fireAskModal(options: {
 export function fireDeleteModal(options: DeleteModalOptions) {
     let inDeletion = false;
     let error = '';
-    
+
     function renderHtmlContainer() {
         const container = Swal.getHtmlContainer() as HTMLDivElement;
         if (!inDeletion) {
@@ -53,7 +54,7 @@ export function fireDeleteModal(options: DeleteModalOptions) {
             <div class="flex-center">
                 <h2 class="red-text-color">${options.titleAction}</h2>
                 <div class="inline center-align" style="flex-wrap: nowrap;" v-gap="5">
-                    <p>Введіть:</p>
+                    <p>${useUiKitLocalization('modal.delete-enter')}:</p>
                     <span class="badge-pill opacity red-color">${options.confirmText}</span>
                 </div>
                 <input id="delete-input-confirm" autocomplete="off" type="text" 
@@ -85,8 +86,9 @@ export function fireDeleteModal(options: DeleteModalOptions) {
         showConfirmButton: false,
         showDenyButton: true,
         denyButtonColor: options.buttonColor,
-        denyButtonText: options.buttonText || "Видалити",
-        cancelButtonText: "Повернутися",
+        denyButtonText: options.buttonText 
+            || useUiKitLocalization('modal.delete'),
+        cancelButtonText: useUiKitLocalization('modal.cancel'),
         focusCancel: true,
 
         didOpen() {
@@ -111,7 +113,7 @@ export function fireDeleteModal(options: DeleteModalOptions) {
                 isCorrect = input.value.trim().toLowerCase() == options.confirmText.toLowerCase();
             }
             if (!isCorrect) {
-                error = 'Неправельно введено';
+                error = useUiKitLocalization('modal.delete-incorrect');
                 renderHtmlContainer();
                 return false;
             }

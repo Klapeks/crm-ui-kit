@@ -32,7 +32,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { CalendarData, calendarUtils, Day, DayType } from './calendar.utils';
-import { getBigWashUiKitOptions } from '../../../../../js';
+import { getBigWashUiKitOptions, useUiKitLocalization } from '../../../../../js';
 
 
 function moiTextColor(moi: number, isLight: boolean): string {
@@ -148,7 +148,7 @@ export default defineComponent({
             let date = day.timeMs as Date | number;
             if (typeof date === "number") date = new Date(date);
             let str = "";
-            if (day.moi === 0) str += "Сьогодні\n";
+            if (day.moi === 0) str += useUiKitLocalization('time.today') + "\n";
             return str + date.toLocaleDateString('uk-UA', {
                 day: "numeric",
                 month: "long",

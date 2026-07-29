@@ -4,7 +4,8 @@
     @click="$emit('click', $event)">
         <label :for="input">{{ label }}<slot name="label"/><span 
             v-if="markAsImportant" class="red-text-color">*</span>:
-            <span v-if="markAsNotImportant" class="not-important">(не обовʼязково)</span>
+            <span v-if="markAsNotImportant" class="not-important">({{ 
+            useUiKitLocalization('modal.edit-not-important') }})</span>
         </label>
         <template v-if="input">
             <input :type="inputType || 'text'" :id="input"
@@ -21,6 +22,7 @@
 
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
+import { useUiKitLocalization } from '../../../../js';
 
 export default defineComponent({
     name: "ModalInputBlock",
@@ -40,7 +42,9 @@ export default defineComponent({
     data: () => ({}),
     mounted() {},
     computed: {},
-    methods: {},
+    methods: {
+        useUiKitLocalization
+    },
     emits: {
         input: (event: InputEvent) => true,
         click: (event: MouseEvent) => true

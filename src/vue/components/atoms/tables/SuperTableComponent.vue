@@ -6,20 +6,20 @@
                 <th v-for="column of filteredColums" 
                 :key="column" :class="column">{{ name(columns[column]) }}</th>
                 <th class="actions" v-if="columns.actions">
-                    {{ name(columns.actions) || 'Дія' }}
+                    {{ name(columns.actions) || useUiKitLocalization('tables.action') }}
                 </th>
             </tr>
         </thead>
         <!-- Singles -->
         <tbody>
             <tr v-if="error" class="center-text error">
-                <td colspan="100">Помилка: {{ error }}</td>
+                <td colspan="100">{{ useUiKitLocalization('tables.error') }}: {{ error }}</td>
             </tr>
             <tr v-else-if="!data" class="center-text">
-                <td colspan="100">Завантаження...</td>
+                <td colspan="100">{{ useUiKitLocalization('tables.loading') }}...</td>
             </tr>
             <tr v-else-if="!data.length" class="center-text">
-                <td colspan="100">Немає</td>
+                <td colspan="100">{{ useUiKitLocalization('tables.nothing') }}</td>
             </tr>
             <!-- Data -->
             <tr v-else v-for="(data, index) of $props.data" :key="indexKey(data)">
@@ -50,7 +50,7 @@
             <div style="height: 30px;">
                 <LoadingAnimation/>
             </div>
-            <p>Завантаження</p>
+            <p>{{ useUiKitLocalization('tables.loading') }}</p>
         </div>
     </table>
 </template>
@@ -62,7 +62,7 @@ import { vueRequired } from '../../../utils';
 import Pagination from '../buttons/Pagination.vue';
 import LoadingAnimation from '../other/LoadingAnimation.vue';
 import type { SuperTable } from './super.table';
-import { maxPagesOf } from '../../../../js';
+import { maxPagesOf, useUiKitLocalization } from '../../../../js';
 import { useBitStorage } from '../../../hooks';
 
 
@@ -109,6 +109,7 @@ export default defineComponent({
         }
     },
     methods: {
+        useUiKitLocalization,
         maxPagesOf,
         name(name: string | { name: string } | undefined) {
             if (name === undefined) return 'undefined';
