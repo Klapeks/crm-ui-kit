@@ -105,7 +105,7 @@ const routeTitle = computed<string | undefined>(() => {
     height: var(--topbar-height);
 
     .inline { flex-wrap: nowrap; }
-    .top-bar-component {
+    .top-bar-component, &::v-deep(.top-bar-component) {
         display: flex;
         flex-direction: row;
         align-items: center;
