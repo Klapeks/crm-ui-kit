@@ -39,7 +39,7 @@ export interface BigWashUiKitOptions {
         useSidebar?: () => {
             setForceSidebar(b: boolean): void,
             getButton(path: string): {
-                icon: string,
+                icon?: string | undefined | null,
                 text: string,
             } | null | undefined,
         },
