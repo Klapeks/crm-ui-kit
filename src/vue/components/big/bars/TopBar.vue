@@ -46,7 +46,6 @@
                 <slot name="user-avatar" />
             </div>
     
-            <slot name="in-container" />
             <NotificationsBar v-if="notifications?.isOpened"
             :go-to-notifications-page="goToNotificationsPage" />
         </div>
@@ -127,22 +126,6 @@ const routeTitle = computed<string | undefined>(() => {
                 cursor: pointer;
                 &:hover {
                     color: var(--current-color);
-                }
-                .top-right-mini-text {
-                    --text-outline-color: var(--background-color);
-                    --text-outline-size: 1px;
-                    position: absolute;
-                    top: -2px;
-                    right: -2px;
-                    font-size: 14px;
-                    text-shadow: var(--text-outline-size) var(--text-outline-size) 0 var(--text-outline-color),
-                        var(--text-outline-size) calc(var(--text-outline-size) * -1) 0 var(--text-outline-color), 
-                        calc(var(--text-outline-size) * -1) var(--text-outline-size) 0 var(--text-outline-color), 
-                        calc(var(--text-outline-size) * -1) calc(var(--text-outline-size) * -1) 0 var(--text-outline-color);
-                    // text-shadow: 0 0 1px var(--background-color),
-                    //             0 0 1px var(--background-color),
-                    //             0 0 1px var(--background-color),
-                    //             0 0 1px var(--background-color);
                 }
                 .top-right-circle {
                     position: absolute;

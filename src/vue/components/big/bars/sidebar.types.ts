@@ -63,6 +63,9 @@ export function defineSidebar<
             },
         },
         actions: {
+            setForceSidebar(value: boolean) {
+                this.forceSidebar = value;
+            },
             onMounted() {
                 options.onMounted?.();
             },
