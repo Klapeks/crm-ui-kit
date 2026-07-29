@@ -114,6 +114,8 @@ const routeTitle = computed<string | undefined>(() => {
         
         padding: 5px;
         padding-left: 15px;
+        
+        .inline { flex-wrap: nowrap; }
         .buttons {
             > button {
                 position: relative;
