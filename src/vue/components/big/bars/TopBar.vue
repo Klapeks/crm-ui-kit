@@ -30,7 +30,8 @@
                         <i v-if="theme?.isDark" class="fa-regular fa-moon"></i>
                         <i v-else class="fa-regular fa-sun-bright"/>
                     </button>
-                    <button @click="notifications?.toggleOpened()">
+                    <button v-if="notifications" 
+                    @click="notifications?.toggleOpened()">
                         <i class="fa-regular fa-bell"/>
                         <div v-if="notifications?.total" 
                         class="top-right-circle red-color">
@@ -68,7 +69,8 @@ const props = defineProps({
     title: String,
     icon: String,
     goBack: String,
-    hideNotificationsOnPage: Boolean,
+    hideNotificationsOnPage: Boolean, // deprecated
+    hidesOnPageNotifications: Boolean,
 
     goToNotificationsPage: String
 });
