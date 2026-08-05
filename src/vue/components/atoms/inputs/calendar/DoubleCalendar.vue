@@ -189,6 +189,7 @@ export default defineComponent({
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding-bottom: 1px;
     // min-height: 300px;
     .upy {
         display: flex;
