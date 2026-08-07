@@ -27,3 +27,35 @@
     border-bottom: 3px solid var(--current-color);
     opacity: 1;
 }
+
+
+
+.border-before {
+    --border-before-padding: 10px;
+    --border-before-additional-top-padding: 5px;
+    position: relative;
+    &::before {
+        content: '';
+        position: absolute;
+        top: calc(0px - var(--border-before-additional-top-padding) - var(--border-before-padding));
+        left: calc(-1 * var(--border-before-padding));
+        width: calc(100% + var(--border-before-padding) * 2);
+        height: calc(100% + var(--border-before-additional-top-padding) + 2 * var(--border-before-padding));
+        z-index: -1;
+
+        border: var(--text-color) 1.5px solid;
+        border-radius: var(--border-radius);
+        opacity: 0.1;
+    }
+    .border-title {
+        position: absolute;
+        top: calc(-10px - var(--border-before-additional-top-padding) - var(--border-before-padding));
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: var(--component-color);
+        padding-left: 5px;
+        padding-right: 5px;
+        white-space: nowrap;
+    }
+    margin-bottom: var(--border-before-padding);
+}
