@@ -1,15 +1,17 @@
 <template>
     <div class="search-bar">
         <i class="fa-solid fa-magnifying-glass"/>
-        <input type="text" 
-        :placeholder="useUiKitLocalization('inputs.search')" 
-        @input="onInput($event)">
+        <input type="text" @input="onInput($event)"
+        :placeholder="placeholder || useUiKitLocalization('inputs.search')" >
     </div>
 </template>
 
 <script setup lang="ts">
 import { useUiKitLocalization } from '../../../../js';
 
+const props = defineProps({
+    placeholder: String
+});
 
 const emits = defineEmits({
     lazyInput: (text: string) => true
