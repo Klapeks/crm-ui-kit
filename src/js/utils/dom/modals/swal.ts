@@ -27,7 +27,7 @@ export const swalUtils = {
     },
     swalAsk(options: {
         title: string,
-        text: string,
+        text?: string | null,
         buttonType?: 'deny' | 'confirm',
         width?: 'auto' | `${number}px` | null,
         buttonText: string,
@@ -38,7 +38,7 @@ export const swalUtils = {
         Swal.fire({
             icon: "question",
             title: options.title,
-            html: options.text,
+            html: options.text || undefined,
             showCancelButton: true,
             width: options.width || undefined,
             cancelButtonText: useUiKitLocalization('modal.cancel'),
