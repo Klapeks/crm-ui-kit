@@ -28,7 +28,8 @@ export const swalUtils = {
     swalAsk(options: {
         title: string,
         text: string,
-        buttonType?: 'deny' | 'confirm'
+        buttonType?: 'deny' | 'confirm',
+        width?: 'auto' | `${number}px` | null,
         buttonText: string,
         confirm: () => any
         // focusCancel?:
@@ -39,6 +40,7 @@ export const swalUtils = {
             title: options.title,
             html: options.text,
             showCancelButton: true,
+            width: options.width || undefined,
             cancelButtonText: useUiKitLocalization('modal.cancel'),
             showDenyButton: options.buttonType === 'deny',
             showConfirmButton: options.buttonType === 'confirm',
