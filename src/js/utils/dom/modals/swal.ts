@@ -31,6 +31,7 @@ export const swalUtils = {
         buttonType?: 'deny' | 'confirm',
         width?: 'auto' | `${number}px` | null,
         buttonText: string,
+        warnMessage?: string,
         confirm: () => any
         // focusCancel?:
     }) {
@@ -46,7 +47,12 @@ export const swalUtils = {
             showConfirmButton: options.buttonType === 'confirm',
             confirmButtonText: options.buttonType === 'confirm' ? options.buttonText : undefined,
             denyButtonText: options.buttonType === 'deny' ? options.buttonText : undefined,
-            focusCancel: options.buttonType == 'deny'
+            focusCancel: options.buttonType == 'deny',
+            didOpen() {
+                if (options.warnMessage) {
+                    Swal.showValidationMessage(options.warnMessage);
+                }
+            },
         }).then(async (result) => {
             if (result.isConfirmed) {
                 await options.confirm();
