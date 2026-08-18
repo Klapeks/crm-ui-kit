@@ -2,7 +2,7 @@
     <div class="top-bar-container flex" v-gap="15">
         <div class="top-bar inline">
             <TopBar_GoBackButton v-if="props.goBack" :to="props.goBack + ''" 
-            :without-text="adaptation?.isMobile" />
+            :text="goBackText || ''" :without-text="adaptation?.isMobile" />
             <TopBar_GoBackButton v-else-if="route.meta.goBack" :to="route.meta.goBack + ''" 
             :text="route.meta.goBackText ? String(route.meta.goBackText) : ''" 
             :without-text="adaptation?.isMobile" />
@@ -69,6 +69,7 @@ const props = defineProps({
     title: String,
     icon: String,
     goBack: String,
+    goBackText: String,
     hideNotificationsOnPage: Boolean, // deprecated
     hidesOnPageNotifications: Boolean,
 
