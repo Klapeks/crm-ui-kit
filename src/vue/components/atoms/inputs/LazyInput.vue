@@ -10,6 +10,7 @@ import { PropType, useTemplateRef } from 'vue';
 const props = defineProps({
     type: String as PropType<"text" | "number" | "email" | "password">,
     placeholder: String,
+    lazyTimeout: Number
 });
 
 const htmlInput = useTemplateRef('input');
@@ -19,7 +20,7 @@ const onInput = (event: any) => {
     clearTimeout(_timeout);
     _timeout = setTimeout(() => {
         emits('lazyInput', (event?.target as HTMLInputElement)?.value || '');
-    }, 500);
+    }, props.lazyTimeout || 500);
 }
 
 defineExpose({ 
