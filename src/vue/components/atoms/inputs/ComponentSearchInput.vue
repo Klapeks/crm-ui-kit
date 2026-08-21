@@ -1,13 +1,15 @@
 <template>
     <div class="search-bar">
         <i class="fa-solid fa-magnifying-glass"/>
-        <input type="text" @input="onInput($event)"
-        :placeholder="placeholder || useUiKitLocalization('inputs.search')" >
+        <LazyInput class="search-input" type="text" 
+        :placeholder="placeholder || useUiKitLocalization('inputs.search')" 
+        @lazy-input="emits('lazyInput', $event)" />
     </div>
 </template>
 
 <script setup lang="ts">
 import { useUiKitLocalization } from '../../../../js';
+import LazyInput from './LazyInput.vue';
 
 const props = defineProps({
     placeholder: String
@@ -16,14 +18,6 @@ const props = defineProps({
 const emits = defineEmits({
     lazyInput: (text: string) => true
 });
-
-let _timeout = undefined as any;
-const onInput = (event: any) => {
-    clearTimeout(_timeout);
-    _timeout = setTimeout(() => {
-        emits('lazyInput', (event?.target as HTMLInputElement)?.value || '');
-    }, 500);
-}
 
 </script>
 
@@ -44,7 +38,7 @@ const onInput = (event: any) => {
         opacity: 0.5;
     }
     
-    input {
+    .search-input {
         outline: none;
         border: none;
         background-color: transparent;

@@ -21,6 +21,7 @@ import DoubleCalendar from "./inputs/calendar/DoubleCalendar.vue";
 import ColorPicker from "./inputs/ColorPicker.vue";
 import ComponentSearchInput from "./inputs/ComponentSearchInput.vue";
 import FileUploader from "./inputs/FileUploader.vue";
+import LazyInput from "./inputs/LazyInput.vue";
 
 // other
 import LoadingAnimation from "./other/LoadingAnimation.vue";
@@ -54,6 +55,7 @@ export {
     ColorPicker,
     ComponentSearchInput,
     FileUploader,
+    LazyInput,
 
     // other
     LoadingAnimation,
