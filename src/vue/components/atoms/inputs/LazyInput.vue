@@ -1,11 +1,10 @@
 <template>
-    <input :type="type || 'text'"
-    :placeholder="placeholder"
-    @input="onInput($event)">
+    <input :type="type || 'text'" ref="input"
+    :placeholder="placeholder" @input="onInput($event)">
 </template>
 
 <script setup lang="ts">
-import { PropType } from 'vue';
+import { PropType, useTemplateRef } from 'vue';
 
 
 const props = defineProps({
@@ -13,6 +12,7 @@ const props = defineProps({
     placeholder: String,
 });
 
+const htmlInput = useTemplateRef('input');
 
 let _timeout = undefined as any;
 const onInput = (event: any) => {
@@ -21,6 +21,12 @@ const onInput = (event: any) => {
         emits('lazyInput', (event?.target as HTMLInputElement)?.value || '');
     }, 500);
 }
+
+defineExpose({ 
+    getValue(): string | undefined {
+        return htmlInput.value?.value;
+    }
+});
 
 const emits = defineEmits({
     lazyInput: (text: string) => true
