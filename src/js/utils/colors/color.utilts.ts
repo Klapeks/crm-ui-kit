@@ -47,14 +47,15 @@ function toHSL(color: HexColor | RGBColor) {
 export const colorUtils = {
     toRGBColor, toRGBInt, toHex, toHSL,
 
-    isTextMustBeBlackOrWhite(color: HexColor | RGBColor | number): 'black' | 'white' {
-        if (typeof color != 'number') {
-            color = toRGBInt(color);
-        }
-        const r = (color >> 16) & 0xff;
-        const g = (color >> 8) & 0xff;
-        const b = color & 0xff;
-        const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
-        return luminance > 186 ? 'black' : 'white';
-    }
+    // dont work
+    // isTextMustBeBlackOrWhite(color: HexColor | RGBColor | number): 'black' | 'white' {
+    //     if (typeof color != 'number') {
+    //         color = toRGBInt(color);
+    //     }
+    //     const r = (color >> 16) & 0xff;
+    //     const g = (color >> 8) & 0xff;
+    //     const b = color & 0xff;
+    //     const luminance = 0.299 * r + 0.587 * g + 0.114 * b;
+    //     return luminance > 186 ? 'black' : 'white';
+    // }
 };
