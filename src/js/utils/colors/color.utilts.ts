@@ -47,7 +47,7 @@ function toHSL(color: HexColor | RGBColor) {
 export const colorUtils = {
     toRGBColor, toRGBInt, toHex, toHSL,
 
-    getTextColor(color: HexColor | RGBColor | number): 'black' | 'white' {
+    isTextMustBeBlackOrWhite(color: HexColor | RGBColor | number): 'black' | 'white' {
         if (typeof color != 'number') {
             color = toRGBInt(color);
         }
