@@ -22,7 +22,7 @@
         </div>
         <button @click="toast.destroy()"
         class="sonner-close button solid flex-center">
-            <i class="fa-light fa-xmark"></i>
+            <p style="font-size: 14px">✕</p>
         </button>
     </div>
 </template>
