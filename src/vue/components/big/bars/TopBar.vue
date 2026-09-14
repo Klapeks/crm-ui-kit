@@ -26,7 +26,7 @@
     
                 <div class="buttons inline center-align" v-gap="16">
                     <slot name="before-buttons" />
-                    <button @click="theme?.toggleTheme()" v-if="adaptation?.isPC">
+                    <button @click="theme?.toggleTheme?.()" v-if="adaptation?.isPC">
                         <i v-if="theme?.isDark" class="fa-regular fa-moon"></i>
                         <i v-else class="fa-regular fa-sun-bright"/>
                     </button>
@@ -79,7 +79,7 @@ const props = defineProps({
 const route = useRoute();
 const uiKit = getBigWashUiKitOptions();
 const theme = uiKit?.stores.useTheme();
-const adaptation = uiKit?.stores.useAdaptation();
+const adaptation = uiKit?.stores?.useAdaptation?.();
 const sidebar = uiKit?.stores.useSidebar?.();
 const notifications = uiKit?.stores.useNotifications?.();
 

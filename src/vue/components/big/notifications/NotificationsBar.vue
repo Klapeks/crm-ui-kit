@@ -39,7 +39,7 @@ const props = defineProps({
     goToNotificationsPage: String
 });
 
-const adaptation = getBigWashUiKitOptions()?.stores.useAdaptation();
+const adaptation = getBigWashUiKitOptions()?.stores?.useAdaptation?.();
 const notifications = getBigWashUiKitOptions()?.stores.useNotifications?.();
 const timeNow = ref(Date.now());
 const _interval = ref(undefined as any);

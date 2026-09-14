@@ -22,9 +22,9 @@ export interface BigWashUiKitOptions {
         useTheme: () => {
             isLight: boolean,
             isDark: boolean,
-            toggleTheme(): void,
+            toggleTheme?: () => any,
         },
-        useAdaptation: () => {
+        useAdaptation?: () => {
             isMobileSmall: boolean,
             isMobileMedium: boolean,
             isMobileLarge: boolean,
