@@ -54,6 +54,13 @@ export function fireDeleteModal(options: DeleteModalOptions) {
         if (options.confirmText == 'yes') {
             orConfirmText = 'так';
         }
+        let placeholder = '';
+        if (!placeholder) placeholder = 'i-understa...';
+        if (options.confirmText === 'yes') placeholder = '';
+        if (typeof options.confirmInputPlaceholder === 'string') {
+            placeholder = options.confirmInputPlaceholder || '';
+        }
+
         container.innerHTML = `
             <div class="flex-center">
                 <h2 class="red-text-color">${options.titleAction}</h2>
@@ -64,9 +71,8 @@ export function fireDeleteModal(options: DeleteModalOptions) {
                     ) : ''}
                     <span class="badge-pill opacity red-color">${options.confirmText}</span>
                 </div>
-                <input id="delete-input-confirm" autocomplete="off" type="text" 
-                placeholder="${options.confirmInputPlaceholder || 'i-understa...'}"
-                style="
+                <input id="delete-input-confirm" autocomplete="off" 
+                type="text" placeholder="${placeholder}" style="
                     width: 80%;
                     padding: 5px 10px; 
                     font-size: 16px;
