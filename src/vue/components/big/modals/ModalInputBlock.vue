@@ -10,6 +10,7 @@
         <template v-if="input">
             <input :type="inputType || 'text'" :id="input"
             :name="input" :placeholder="placeholder"
+            :autocomplete="autocomplete"
             @input="$emit('input', $event as any)">
         </template>
         <template v-else>
@@ -38,6 +39,7 @@ export default defineComponent({
         placeholder: String,
         markAsImportant: Boolean,
         markAsNotImportant: Boolean,
+        autocomplete: String,
     },
     data: () => ({}),
     mounted() {},
