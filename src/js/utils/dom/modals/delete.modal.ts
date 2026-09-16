@@ -1,7 +1,11 @@
 import Swal from "sweetalert2"
 import { swalUtils, useUiKitLocalization } from "../../../../js"
 
-
+const YES_LIST = [ 
+    "так", "да", "yes",
+    "tak", "da", "йес",
+    "nfr", "lf", "нус",
+ ];
 
 export interface DeleteModalOptions {
     titleAsk: string,
@@ -129,7 +133,6 @@ export function fireDeleteModal(options: DeleteModalOptions) {
 
             let isCorrect = input.value.trim() == options.confirmText;
             if (!isCorrect && options.confirmText === 'yes') {
-                const YES_LIST = [ "так", "да", "yes", "ага", "угу" ];
                 if (YES_LIST.includes(input.value.trim().toLowerCase())) isCorrect = true
             }
             if (!isCorrect && options.confirmTextIgnoreCase) {
