@@ -88,7 +88,8 @@ export function fireDeleteModal(options: DeleteModalOptions) {
                 ${error ? `<p class="error red-text-color"
                 style="margin-top: -5px; font-size: 14px">${error}</p>` : ''}
             </div>
-        `; 
+        `;
+        (container.querySelector("#delete-input-confirm") as HTMLInputElement)?.focus?.();
     }
     Swal.fire({
         icon: "question",
