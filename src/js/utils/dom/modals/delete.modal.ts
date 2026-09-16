@@ -9,7 +9,7 @@ export interface DeleteModalOptions {
     buttonText?: string,
     buttonColor?: string,
     warnMessage?: string
-    confirmText: `i-understand-that-i-${string}` | 'no',
+    confirmText: `i-understand-that-i-${string}` | 'no' | 'yes',
     confirmTextIgnoreCase?: boolean,
     confirmInputPlaceholder?: string
     delete(): Promise<any>,
@@ -50,11 +50,18 @@ export function fireDeleteModal(options: DeleteModalOptions) {
             `;
             return;
         }
+        let orConfirmText = '';
+        if (options.confirmText == 'yes') {
+            orConfirmText = 'так';
+        }
         container.innerHTML = `
             <div class="flex-center">
                 <h2 class="red-text-color">${options.titleAction}</h2>
                 <div class="inline center-align" style="flex-wrap: nowrap;" v-gap="5">
                     <p>${useUiKitLocalization('modal.delete-enter')}:</p>
+                    ${ orConfirmText ? (
+                        `<span class="badge-pill opacity red-color">${orConfirmText}</span> або `
+                    ) : ''}
                     <span class="badge-pill opacity red-color">${options.confirmText}</span>
                 </div>
                 <input id="delete-input-confirm" autocomplete="off" type="text" 
@@ -108,10 +115,16 @@ export function fireDeleteModal(options: DeleteModalOptions) {
             }
             const container = Swal.getHtmlContainer() as HTMLDivElement;
             const input = container.querySelector("#delete-input-confirm") as HTMLInputElement;
+
             let isCorrect = input.value.trim() == options.confirmText;
+            if (!isCorrect && options.confirmText === 'yes') {
+                const YES_LIST = [ "так", "да", "yes", "ага", "угу" ];
+                if (YES_LIST.includes(input.value.trim().toLowerCase())) isCorrect = true
+            }
             if (!isCorrect && options.confirmTextIgnoreCase) {
                 isCorrect = input.value.trim().toLowerCase() == options.confirmText.toLowerCase();
             }
+
             if (!isCorrect) {
                 error = useUiKitLocalization('modal.delete-incorrect');
                 renderHtmlContainer();
