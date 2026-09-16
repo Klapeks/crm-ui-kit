@@ -61,11 +61,15 @@ export function fireDeleteModal(options: DeleteModalOptions) {
             placeholder = options.confirmInputPlaceholder || '';
         }
 
+        const enterPrefix = options.confirmText === 'yes'
+            ? useUiKitLocalization('modal.delete-enter.full')
+            : useUiKitLocalization('modal.delete-enter.short');
+
         container.innerHTML = `
             <div class="flex-center">
                 <h2 class="red-text-color">${options.titleAction}</h2>
                 <div class="inline center-align" style="flex-wrap: nowrap;" v-gap="5">
-                    <p>${useUiKitLocalization('modal.delete-enter')}:</p>
+                    <p>${enterPrefix}:</p>
                     ${ orConfirmText ? (
                         `<span class="badge-pill opacity red-color">${orConfirmText}</span> або `
                     ) : ''}
