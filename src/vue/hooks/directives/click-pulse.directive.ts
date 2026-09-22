@@ -1,11 +1,7 @@
+import { easyAnimations } from "../../../js";
 
 function pulse(this: HTMLElement, event: MouseEvent) {
-    if (this.classList.contains('click-pulse-effect')) return;
-    const time = Number(this.getAttribute('click-pulse-time')) || 150;
-    this.classList.add('click-pulse-effect')
-    setTimeout(() => {
-        this.classList.remove('click-pulse-effect')
-    }, time);
+    easyAnimations.pulse(this);
 }
 
 export const clickPulseDirective = {
