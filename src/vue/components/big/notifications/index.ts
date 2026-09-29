@@ -1,7 +1,7 @@
-import UIKitNotificationsBar from "./NotificationsOnPage.vue";
+import UIKitNotificationsOnPage from "./NotificationsOnPage.vue";
 
 export { 
-    UIKitNotificationsBar
+    UIKitNotificationsOnPage
 }
 
 export * from './notifications.store';
