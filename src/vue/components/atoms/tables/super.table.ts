@@ -26,7 +26,7 @@ export namespace SuperTable {
     export type TableColumns<T = any> = {
         [key in keyof T]?: TableColumnSetting<T> | string
     } & {
-        _rowStyle?: (data: T) => string,
+        _rowStyle?: (data: T) => string | null | undefined,
         _index?: Omit<TableColumnSetting<T>, 'parseData'> | string,
         actions?: ActionsTableColumnSetting<T> | string
     }
