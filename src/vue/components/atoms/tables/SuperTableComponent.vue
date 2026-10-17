@@ -22,7 +22,8 @@
                 <td colspan="100">{{ useUiKitLocalization('tables.nothing') }}</td>
             </tr>
             <!-- Data -->
-            <tr v-else v-for="(data, index) of $props.data" :key="indexKey(data)">
+            <tr v-else v-for="(data, index) of $props.data" 
+            :key="indexKey(data)" :style="columns['_rowStyle']?.(data)">
                 <template v-for="column of filteredColums" :key="column">
                     <td v-if="typeof columns[column] == 'string'" :class="column">{{ strData(column, data, index) }}</td>
                     <td v-else-if="columns[column]?.html" :class="column" v-html="columns[column].html(data)"></td>
@@ -85,6 +86,7 @@ export default defineComponent({
             let columns = [] as string[];
             let options: SuperTable.TableColumnSetting | string | undefined = undefined;
             for (let column of Object.keys(this.columns)) {
+                if (column == '_rowStyle') continue;
                 if (column == 'actions') continue;
                 options = this.columns[column];
                 if (!options) continue;
