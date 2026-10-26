@@ -16,6 +16,16 @@
     box-shadow: 0 0 6px 0 rgba(0, 0, 0, 0.05),
                 0 3px 3px 0 rgba(0, 0, 0, 0.05);
 }
+.shadow-inside {
+    box-shadow: inset 0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+.shadow-inside-component {
+    @extend .component;
+    padding: 10px;
+    background-color: var(--background-color);
+    box-shadow: inset 0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
 .pad-10-15 {
     padding: 10px 15px;
 }

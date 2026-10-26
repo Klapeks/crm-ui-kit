@@ -17,3 +17,12 @@ a {
 .text-center {
     text-align: center;
 }
+.italic {
+    font-style: italic;
+}
+
+.old-price {
+    color: var(--gray-color);
+    font-style: italic;
+    text-decoration: line-through;
+}
