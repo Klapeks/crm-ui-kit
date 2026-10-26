@@ -29,4 +29,5 @@ export class EventEmitter {
     }
 }
 
-export const globalEmmitter = new EventEmitter();
+export const globalEmitter = new EventEmitter();
+export const globalEmmitter = globalEmitter;
