@@ -114,7 +114,7 @@ export default defineComponent({
                 this.showWeeks, 
                 useUiKitLocalization_boolean(
                     'calendar.weekdays.start-week-with-sunday'
-                ) ? 1 : 0
+                ) ? 0 : 1
             );
         }
     },
