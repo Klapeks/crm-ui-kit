@@ -19,6 +19,7 @@
         background-color: var(--current-color, var(--main-color));
         color: white;
         padding: 10px;
+        z-index: 1;
         > * { z-index: 1; }
 
         opacity: 0;
