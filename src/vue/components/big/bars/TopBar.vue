@@ -24,7 +24,7 @@
                 </div>
                 <div class="full-width"></div>
     
-                <div class="buttons inline center-align" v-gap="16">
+                <div class="buttons inline-center" v-gap="16">
                     <slot name="before-buttons" />
                     <button @click="theme?.toggleTheme?.()" v-if="adaptation?.isPC">
                         <i v-if="theme?.isDark" class="fa-regular fa-moon"></i>
@@ -114,7 +114,7 @@ const routeTitle = computed<string | undefined>(() => {
     --topbar-height: 60px;
     height: var(--topbar-height);
 
-    .inline { flex-wrap: nowrap; }
+    .inline, .inline-center { flex-wrap: nowrap; }
     .top-bar-component, &::v-deep(.top-bar-component) {
         display: flex;
         flex-direction: row;
