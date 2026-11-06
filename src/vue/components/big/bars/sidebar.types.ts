@@ -45,6 +45,10 @@ export function defineSidebar<
         state: () => ({
             pathPrefix: options.pathPrefix,
             forceSidebar: false,
+            rewriteGoBackButton: null as {
+                path: string,
+                text?: string | null
+            } | null | undefined,
         }),
         getters: {
             buttons(): (string | TSidebarButton)[] {

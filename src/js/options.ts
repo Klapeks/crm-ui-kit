@@ -42,6 +42,10 @@ export interface BigWashUiKitOptions {
                 icon?: string | undefined | null,
                 text: string,
             } | null | undefined,
+            rewriteGoBackButton?: {
+                path: string,
+                text?: string | null
+            } | null | undefined,
         },
         useNotifications?: () => {
             isOpened: boolean,

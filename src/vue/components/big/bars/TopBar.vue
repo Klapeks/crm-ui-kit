@@ -1,14 +1,14 @@
 <template>
     <div class="top-bar-container flex" v-gap="15">
         <div class="top-bar inline">
-            <TopBar_GoBackButton v-if="props.goBack" :to="props.goBack + ''" 
-            :text="goBackText || ''" :without-text="adaptation?.isMobile" />
-            <TopBar_GoBackButton v-else-if="route.meta.goBack" :to="route.meta.goBack + ''" 
-            :text="route.meta.goBackText ? String(route.meta.goBackText) : ''" 
-            :without-text="adaptation?.isMobile" />
+            <TopBar_GoBackButton v-if="hasGoBackButton" 
+            :to="(sidebar?.rewriteGoBackButton?.path || props.goBack || route.meta.goBack) + ''" 
+            :text="sidebar?.rewriteGoBackButton?.text || props.goBackText || (
+                route.meta.goBackText ? String(route.meta.goBackText) : ''
+            ) || ''" :without-text="adaptation?.isMobile" />
             
             <div class="top-bar-component component full-width">
-                <template v-if="!props.goBack && !route.meta.goBack">
+                <template v-if="!hasGoBackButton">
                     <div class="buttons inline" v-if="adaptation?.isNoSidebar">
                         <button class="sidebar-button"
                         @click="sidebar?.setForceSidebar(true)">
@@ -82,6 +82,11 @@ const theme = uiKit?.stores.useTheme();
 const adaptation = uiKit?.stores?.useAdaptation?.();
 const sidebar = uiKit?.stores.useSidebar?.();
 const notifications = uiKit?.stores.useNotifications?.();
+
+const hasGoBackButton = computed(() => {
+    return Boolean(sidebar?.rewriteGoBackButton?.path 
+        || props.goBack || route.meta.goBack);
+});
 
 const sidebarButton = computed(() => {
     return sidebar?.getButton(route.fullPath);
