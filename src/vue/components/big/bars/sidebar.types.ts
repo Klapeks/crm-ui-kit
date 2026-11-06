@@ -23,7 +23,7 @@ export interface SidebarOptions<
 > {
     pathPrefix: string,
     onMounted?: () => any,
-    buttons: (TSidebarButton | string)[],
+    buttons: (() => (TSidebarButton | string)[]) | (TSidebarButton | string)[],
     hasPermission: (role: TRole, permission: TPermission) => boolean,
     getUserInfo: () => {
         role?: TRole | null | undefined,
@@ -51,10 +51,16 @@ export function defineSidebar<
             } | null | undefined,
         }),
         getters: {
+            rawCachedButtons(): (string | TSidebarButton)[] {
+                if (Array.isArray(options.buttons)) return options.buttons;
+                return options.buttons();
+            },
             buttons(): (string | TSidebarButton)[] {
                 const userInfo = options.getUserInfo();
                 const isVisible = store().isSidebarVisibleButton;
-                return [...options.buttons].filter(btn => {
+                const rawCachedButtons = Array.isArray(options.buttons)
+                    ? options.buttons : options.buttons();
+                return [...rawCachedButtons].filter(btn => {
                     if (typeof btn == 'string') return true;
                     if (!userInfo.role) return false;
                     return isVisible(userInfo.role, userInfo.decor, btn);
@@ -80,9 +86,9 @@ export function defineSidebar<
                 while (id.startsWith('/')) id = id.substring(1);
                 while (id.endsWith('/')) id = id.substring(0, id.length - 1);
                 if (!id || id == 'main') {
-                    return options.buttons[0] as TSidebarButton;
+                    return this.rawCachedButtons[0] as TSidebarButton;
                 }
-                return options.buttons.find(f => {
+                return this.rawCachedButtons.find(f => {
                     return typeof f == 'object' && f.id === id;
                 }) as TSidebarButton;
             },
