@@ -29,6 +29,7 @@
 .inline-center {
     @extend .inline;
     justify-content: center;
+    align-items: center;
 }
 
 .triple-inline {
