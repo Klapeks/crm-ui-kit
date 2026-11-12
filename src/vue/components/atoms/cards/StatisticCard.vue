@@ -78,6 +78,7 @@ export default defineComponent({
 
     .info .text, .subinfo .text {
         opacity: 0.8;
+        white-space: pre;
     }
 
 }
