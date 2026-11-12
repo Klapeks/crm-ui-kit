@@ -15,7 +15,7 @@ export interface BigWashUiKitOptions {
         openRoute: (route: string) => any,
         openSettings?: () => any
     },
-    localize?: (msg: keyof UIKitLang) => string,
+    localize?: ((msg: keyof UIKitLang) => string | null | undefined) | null | undefined,
 
     stores: {
         useTheme: () => {
