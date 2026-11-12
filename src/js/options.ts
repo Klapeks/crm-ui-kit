@@ -15,8 +15,7 @@ export interface BigWashUiKitOptions {
         openRoute: (route: string) => any,
         openSettings?: () => any
     },
-
-    lang?: Partial<UIKitLang>,
+    localize?: (msg: keyof UIKitLang) => string,
 
     stores: {
         useTheme: () => {
@@ -73,13 +72,9 @@ export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
 }
 
 export function useUiKitLocalization(key: keyof UIKitLang): string {
-    const kitLang = getBigWashUiKitOptions()?.lang;
-    return (
-        kitLang?.[key] 
-        // || defaultsUIKitLocalizations['rewrite'][key]
-        || defaultsUIKitLocalizations['ua'][key] 
-        || key
-    ).toString();
+    const result = getBigWashUiKitOptions()?.localize?.(key);
+    if (!result) return (defaultsUIKitLocalizations['ua'][key] || key).toString();
+    return result.toString();
 }
 // export function setUiKitLocalization(localization: Partial<UIKitLang>) {
 //     defaultsUIKitLocalizations['rewrite'] = localization;
