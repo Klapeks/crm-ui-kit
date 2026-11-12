@@ -74,20 +74,21 @@ export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
 
 export function useUiKitLocalization(key: keyof UIKitLang): string {
     const kitLang = getBigWashUiKitOptions()?.lang;
-    return (kitLang?.[key] 
-        || defaultsUIKitLocalizations['rewrite'][key]
+    return (
+        kitLang?.[key] 
+        // || defaultsUIKitLocalizations['rewrite'][key]
         || defaultsUIKitLocalizations['ua'][key] 
         || key
     ).toString();
 }
-export function setUiKitLocalization(localization: Partial<UIKitLang>) {
-    defaultsUIKitLocalizations['rewrite'] = localization;
-}
-export function addUiKitLocalization(localization: Partial<UIKitLang>) {
-    Object.entries(localization).forEach(([k, v]) => {
-        (defaultsUIKitLocalizations as any)['rewrite'][k] = v as any;
-    });
-}
+// export function setUiKitLocalization(localization: Partial<UIKitLang>) {
+//     defaultsUIKitLocalizations['rewrite'] = localization;
+// }
+// export function addUiKitLocalization(localization: Partial<UIKitLang>) {
+//     Object.entries(localization).forEach(([k, v]) => {
+//         (defaultsUIKitLocalizations as any)['rewrite'][k] = v as any;
+//     });
+// }
 export function useUiKitLocalization_boolean(key: keyof UIKitLang): boolean {
     let result = useUiKitLocalization(key) as any;
     if (typeof result === 'string') result = result.toLowerCase();

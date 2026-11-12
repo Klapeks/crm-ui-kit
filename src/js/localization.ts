@@ -46,7 +46,7 @@ export interface UIKitLang {
 }
 
 export const defaultsUIKitLocalizations = {
-    rewrite: {} as Partial<UIKitLang>,
+    // rewrite: {} as Partial<UIKitLang>,
     ua: {
         'time.minutes-short': "хв.",
         'time.hours-short': "год.",
