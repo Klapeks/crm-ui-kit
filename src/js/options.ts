@@ -74,7 +74,14 @@ export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
 
 export function useUiKitLocalization(key: keyof UIKitLang): string {
     const kitLang = getBigWashUiKitOptions()?.lang;
-    return (kitLang?.[key] || defaultsUIKitLocalizations['ua'][key] || key).toString();
+    return (kitLang?.[key] 
+        || defaultsUIKitLocalizations['rewrite'][key]
+        || defaultsUIKitLocalizations['ua'][key] 
+        || key
+    ).toString();
+}
+export function setUiKitLocalization(localization: Partial<UIKitLang>) {
+    defaultsUIKitLocalizations['rewrite'] = localization;
 }
 export function useUiKitLocalization_boolean(key: keyof UIKitLang): boolean {
     let result = useUiKitLocalization(key) as any;
