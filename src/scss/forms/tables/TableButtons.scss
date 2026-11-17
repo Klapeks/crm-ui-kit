@@ -14,4 +14,13 @@
     &.eye {
         font-size: 22px;
     }
+
+    &.other-link {
+        font-size: 10px; 
+        width: 20px; 
+        height: 20px;
+        padding-left: 5px;
+        margin-left: -5px;
+        z-index: 1;
+    }
 }
