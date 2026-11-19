@@ -30,12 +30,13 @@ const pagination = reactive<SuperTable.Paginable>({
     },
 });
 
-const setPage = (num: number, load = true) => {
-    pagination.page = num;
-    if (load) loadData();
-}
+// const setPage = (num: number, load = true) => {
+//     pagination.page = num;
+//     if (load) loadData();
+// }
 
-const loadData = async () => {
+const loadData = async (args?: { page?: number }) => {
+    if (args?.page) pagination.page = args.page;
     // if (isLoading.value) { // doesn't work
     //     needBeLoadedAgain.value = true;
     //     return;
@@ -72,7 +73,7 @@ onMounted(() => {
 
 defineExpose({
     loadData,
-    setPage
+    // setPage
 });
 
 const emits = defineEmits({
