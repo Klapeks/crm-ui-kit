@@ -18,7 +18,6 @@ const props = defineProps({
 
 const pageData = ref<T[]>();
 const isLoading = ref(true);
-const needBeLoadedAgain = ref(false);
 const error = ref<any>(undefined);
 
 const pagination = reactive<SuperTable.Paginable>({
@@ -31,20 +30,20 @@ const pagination = reactive<SuperTable.Paginable>({
     },
 });
 
-const setPage = (num: number) => {
+const setPage = (num: number, load = true) => {
     pagination.page = num;
-    loadData();
+    if (load) loadData();
 }
 
 const loadData = async () => {
-    if (isLoading.value) {
-        needBeLoadedAgain.value = true;
-        return;
-    }
+    // if (isLoading.value) { // doesn't work
+    //     needBeLoadedAgain.value = true;
+    //     return;
+    // }
     try {
         error.value = undefined;
         isLoading.value = true;
-        needBeLoadedAgain.value = false;
+        // needBeLoadedAgain.value = false;
 
         const result = await props.options.fetchData({
             limit: pagination.elements, 
@@ -61,10 +60,10 @@ const loadData = async () => {
     } finally {
         isLoading.value = false;
     }
-    if (needBeLoadedAgain.value) {
-        needBeLoadedAgain.value = false;
-        await loadData();
-    }
+    // if (needBeLoadedAgain.value) {
+    //     needBeLoadedAgain.value = false;
+    //     await loadData();
+    // }
 }
 
 onMounted(() => {
