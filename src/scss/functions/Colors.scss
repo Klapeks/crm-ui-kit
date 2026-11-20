@@ -35,6 +35,9 @@
             text-shadow: unset;
         }
     }
+    &.text-shadow {
+        text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
 }
 
 @mixin hovered-colored-element() {
