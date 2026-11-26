@@ -2,7 +2,10 @@
     <div class="question-hover">
         <i class="question-icon fa-regular fa-circle-question"
         :style="{ fontSize: size ? sizeIt(size) : undefined }"></i>
-        <div class="hoverable-element component">
+        <div class="hoverable-element component"
+        :style="[contentStyle, contentWidth ? {
+            '--content-width': sizeIt(contentWidth)
+        } : undefined]">
             <p v-if="text">{{ text }}</p>
             <slot />
         </div>
@@ -13,7 +16,9 @@
 
 const props = defineProps({
     text: String,
-    size: [String, Number]
+    size: [String, Number],
+    contentStyle: String,
+    contentWidth: [String, Number]
 });
 
 const sizeIt = (size: number | string) => {
