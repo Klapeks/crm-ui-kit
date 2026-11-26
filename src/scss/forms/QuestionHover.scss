@@ -8,7 +8,7 @@
     }
     .hoverable-element {
         position: absolute;
-        width: calc(--content-width, 220px);
+        width: var(--content-width, 220px);
         top: 0;
         left: 0;
         pointer-events: none;
