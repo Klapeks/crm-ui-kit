@@ -38,7 +38,7 @@
             transform: translateX(-50%) rotateZ(45deg);
         }
 
-        &::v-deep(ul) {
+        ul {
             padding-left: 15px; 
             margin-top: -8px;
         }
