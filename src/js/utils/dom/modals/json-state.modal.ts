@@ -4,6 +4,9 @@ import { useUiKitLocalization } from "../../../options"
 
 
 export const showJSONStateModal = (jsonState: any) => {
+    if (typeof jsonState == 'object') {
+        jsonState = JSON.stringify(jsonState, undefined, 4);
+    }
     Swal.fire({
         title: "Dev State Viewer",
         html: `
@@ -14,7 +17,7 @@ export const showJSONStateModal = (jsonState: any) => {
                 text-align: left; 
                 font-size: 12px;
             ">
-                <pre>${JSON.stringify(jsonState, undefined, 4)}</pre>
+                <pre>${jsonState}</pre>
             </div>
         `,
         customClass: {
@@ -25,5 +28,5 @@ export const showJSONStateModal = (jsonState: any) => {
         showCancelButton: true,
         showConfirmButton: false,
         cancelButtonText: useUiKitLocalization('modal.cancel'),
-    })
+    });
 }
