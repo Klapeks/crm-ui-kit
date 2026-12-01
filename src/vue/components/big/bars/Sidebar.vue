@@ -112,6 +112,7 @@ const emits = defineEmits({
     .top .logo {
         margin: var(--sidebar-logo-vertical-margin, 0px) 0;
         width: var(--sidebar-logo-width, 200px);
+        border-radius: var(--sidebar-logo-border-radius, 0px);
     }
 
     // .bottom {
