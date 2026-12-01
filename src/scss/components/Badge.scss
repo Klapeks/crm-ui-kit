@@ -13,7 +13,7 @@
     padding: 5px 10px;
     border-radius: var(--badge-border-radius);
     color: var(--current-color);
-    @include colored-element(var(--colored-element-opcaity, 0.25), var(--badge-border-radius));
+    @include colored-element(var(--colored-element-opacity, 0.25), var(--badge-border-radius));
 }
 .small-badge, .small-badge-pill {
     @extend .badge;
