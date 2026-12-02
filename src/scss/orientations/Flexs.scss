@@ -51,3 +51,13 @@
 .center-self { align-self: center; }
 .space-between { justify-content: space-between; }
 .no-wrap { flex-wrap: nowrap; }
+
+
+.full-gap-15 {
+    gap: 15px;
+    --gap: 15px;
+}
+.full-gap-20 {
+    gap: 20px;
+    --gap: 20px;
+}
