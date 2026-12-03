@@ -1,5 +1,8 @@
-
+@import '../Functions.scss';
 
 .cursor-pointer {
     cursor: pointer;
+}
+.unselectable {
+    @include unselectable();
 }
