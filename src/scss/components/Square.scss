@@ -1,0 +1,20 @@
+@import '../Functions.scss';
+
+.square {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap, 5px);
+
+    position: relative;
+    border-radius: var(--border-radius);
+    color: var(--current-color);
+
+    min-width: var(--size, 20px);
+    max-width: var(--size, 20px);
+    min-height: var(--size, 20px);
+    max-height: var(--size, 20px);
+
+    @include colored-element();
+}
