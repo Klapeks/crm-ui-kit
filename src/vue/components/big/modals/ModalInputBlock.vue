@@ -18,7 +18,7 @@
             <slot/>
         </template>
     </div>
-    <p class="error-label">{{ error }}</p>
+    <p class="modal-input-error-label">{{ error }}</p>
 </template>
 
 <script lang="ts">
@@ -55,5 +55,4 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
-@import './ModalInputBlock.scss';
 </style>
