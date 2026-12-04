@@ -4,6 +4,9 @@
     font-size: 24px;
     border-radius: 0;
 
+    border: none;
+    outline: none;
+
     color: var(--text-color);
     transition: color 150ms;
     @include unhoverable();
