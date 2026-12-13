@@ -72,6 +72,10 @@ export const swalUtils = {
         timeMs?: number, description?: string
     }) {
         // redefined in vue
+        if ((globalThis as any).swalToast) {
+            (globalThis as any).swalToast(title, type, args);
+            return;
+        }
         console.warn("Toast message is not redefined :(");
     }
 }

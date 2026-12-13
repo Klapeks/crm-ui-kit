@@ -13,5 +13,6 @@ export const vueCrmUiKit = {
                 duration: args?.timeMs || notificationsUtils.timeMs({ type }) || 4000,
             });
         }
+        (globalThis as any).swalToast = swalUtils.toast;
     }
 }
