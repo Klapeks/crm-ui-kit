@@ -72,5 +72,6 @@ export const swalUtils = {
         timeMs?: number, description?: string
     }) {
         // redefined in vue
+        console.warn("Toast message is not redefined :(");
     }
 }
