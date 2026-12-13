@@ -33,14 +33,14 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import { RouterLink } from 'vue-router';
-import { getBigWashUiKitOptions, INotification, notificationsUtils, onFirstRandomClick, useUiKitLocalization } from '../../../../js';
+import { getCrmUiKitOptions, INotification, notificationsUtils, onFirstRandomClick, useUiKitLocalization } from '../../../../js';
 
 const props = defineProps({
     goToNotificationsPage: String
 });
 
-const adaptation = getBigWashUiKitOptions()?.stores?.useAdaptation?.();
-const notifications = getBigWashUiKitOptions()?.stores.useNotifications?.();
+const adaptation = getCrmUiKitOptions()?.stores?.useAdaptation?.();
+const notifications = getCrmUiKitOptions()?.stores.useNotifications?.();
 const timeNow = ref(Date.now());
 const _interval = ref(undefined as any);
 

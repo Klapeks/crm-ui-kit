@@ -59,7 +59,7 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
 import { computed } from 'vue';
-import { getBigWashUiKitOptions } from '../../../../js';
+import { getCrmUiKitOptions } from '../../../../js';
 import { IconImage } from '../../atoms';
 import TopBar_GoBackButton from './TopBar_GoBackButton.vue';
 import NotificationsBar from '../notifications/NotificationsBar.vue';
@@ -77,7 +77,7 @@ const props = defineProps({
 });
 
 const route = useRoute();
-const uiKit = getBigWashUiKitOptions();
+const uiKit = getCrmUiKitOptions();
 const theme = uiKit?.stores.useTheme();
 const adaptation = uiKit?.stores?.useAdaptation?.();
 const sidebar = uiKit?.stores.useSidebar?.();

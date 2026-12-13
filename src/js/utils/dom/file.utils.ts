@@ -1,4 +1,4 @@
-import { getBigWashUiKitOptions } from "../../options";
+import { getCrmUiKitOptions } from "../../options";
 
 function toFixed(number: number, afterComma: number) {
     if (!afterComma) return Math.round(number);
@@ -34,8 +34,8 @@ export const domFileUtils = {
     async getRawFileWithProgress(
         url: string, cb?: (percents: number) => void
     ) {
-        const uiKit = getBigWashUiKitOptions();
-        if (!uiKit?.axios?.axiosLib) throw "No axiosLib setted in useBigWashUiKitOptions";
+        const uiKit = getCrmUiKitOptions();
+        if (!uiKit?.axios?.axiosLib) throw "No axiosLib setted in useCrmUiKitOptions";
 
         const headers = {} as any;
         if (uiKit.axios.getAuthorizationToken) {

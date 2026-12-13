@@ -28,7 +28,7 @@ import { vueRequired } from '../../../utils';
 import { SegmentPickerPage } from './types';
 import { useRoute } from 'vue-router';
 import SegmentPicker from './SegmentPicker.vue';
-import { getBigWashUiKitOptions } from '../../../../js';
+import { getCrmUiKitOptions } from '../../../../js';
 
 const props = defineProps({
     pages: vueRequired(Array as PropType<SegmentPickerPage<any>[]>),
@@ -46,9 +46,9 @@ function setViewPage(page: SegmentPickerPage<any>) {
     viewPage.value = page;
     if (!props.dontReplaceRouter && props.pathPrefix) {
         if (page.page === 'index') {
-            getBigWashUiKitOptions()?.routes?.openRoute(props.pathPrefix);
+            getCrmUiKitOptions()?.routes?.openRoute(props.pathPrefix);
         } else {
-            getBigWashUiKitOptions()?.routes?.openRoute(props.pathPrefix + '/' + page.page);
+            getCrmUiKitOptions()?.routes?.openRoute(props.pathPrefix + '/' + page.page);
         }
     }
 }

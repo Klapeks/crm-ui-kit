@@ -6,10 +6,10 @@
 </template>
 
 <script setup lang="ts">
-import { getBigWashUiKitOptions } from '../../../../js';
+import { getCrmUiKitOptions } from '../../../../js';
 import NotificationsOnPage_Component from './NotificationsOnPage_Component.vue';
 
-const notifications = getBigWashUiKitOptions()?.stores.useNotifications?.();
+const notifications = getCrmUiKitOptions()?.stores.useNotifications?.();
 
 </script>
 

@@ -2,7 +2,7 @@ import type { INotification } from "./elements/notifications";
 import { defaultsUIKitLocalizations, UIKitLang } from "./localization";
 
 
-export interface BigWashUiKitOptions {
+export interface CrmUiKitOptions {
     axios?: {
         axiosLib: any,
         /** default: 'authorization */
@@ -64,15 +64,15 @@ export interface BigWashUiKitOptions {
 }
 
 
-export function getBigWashUiKitOptions(): BigWashUiKitOptions | null {
-    return (globalThis as any).bigWashUiKitOptions;
+export function getCrmUiKitOptions(): CrmUiKitOptions | null {
+    return (globalThis as any).crmUiKitOptions;
 }
-export function setBigWashUiKitOptions(options: BigWashUiKitOptions) {
-    (globalThis as any).bigWashUiKitOptions = options;
+export function setCrmUiKitOptions(options: CrmUiKitOptions) {
+    (globalThis as any).crmUiKitOptions = options;
 }
 
 export function useUiKitLocalization(key: keyof UIKitLang): string {
-    const result = getBigWashUiKitOptions()?.localize?.(key);
+    const result = getCrmUiKitOptions()?.localize?.(key);
     if (!result) return (defaultsUIKitLocalizations['ua'][key] || key).toString();
     return result.toString();
 }

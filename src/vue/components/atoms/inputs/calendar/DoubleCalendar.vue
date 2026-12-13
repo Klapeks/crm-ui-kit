@@ -32,7 +32,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from 'vue';
 import { CalendarData, calendarUtils, Day, DayType } from './calendar.utils';
-import { getBigWashUiKitOptions, useUiKitLocalization, useUiKitLocalization_boolean } from '../../../../../js';
+import { getCrmUiKitOptions, useUiKitLocalization, useUiKitLocalization_boolean } from '../../../../../js';
 
 
 function moiTextColor(moi: number, isLight: boolean): string {
@@ -79,7 +79,7 @@ export default defineComponent({
     name: "DoubleCalendar",
     setup: () => ({
         // adaptation: useAdaptation(),
-        theme: getBigWashUiKitOptions()?.stores.useTheme()
+        theme: getCrmUiKitOptions()?.stores.useTheme()
     }),
     props: {
         start: Object as PropType<Date>,

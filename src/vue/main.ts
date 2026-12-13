@@ -2,7 +2,7 @@ import { notificationsUtils, swalUtils } from "../js";
 import { useSonner } from "./components/big/sonner";
 import { directives } from "./hooks/directives/directives";
 
-export const vueBigWashKit = {
+export const vueCrmUiKit = {
     init(vueApp: any) {
         directives.enableAll(vueApp);
 

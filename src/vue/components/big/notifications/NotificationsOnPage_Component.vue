@@ -21,14 +21,14 @@
 </template>
 
 <script setup lang="ts">
-import { getBigWashUiKitOptions, INotification, notificationsUtils } from '../../../../js';
+import { getCrmUiKitOptions, INotification, notificationsUtils } from '../../../../js';
 import { vueRequiredObject } from '../../../utils';
 
 const props = defineProps({
     notification: vueRequiredObject<INotification>()
 });
 
-const notificationsStore = getBigWashUiKitOptions()?.stores.useNotifications?.();
+const notificationsStore = getCrmUiKitOptions()?.stores.useNotifications?.();
 
 const dateTimeStr = (date: Date | number | string) => {
     if (!date) return '';

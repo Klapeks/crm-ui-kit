@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import { getBigWashUiKitOptions, useUiKitLocalization } from '../../../../js';
+import { getCrmUiKitOptions, useUiKitLocalization } from '../../../../js';
 import { vueRequired } from '../../../utils';
 import { IconImage } from '../../atoms';
 
@@ -19,7 +19,7 @@ const props = defineProps({
 });
 
 function goBack() {
-    getBigWashUiKitOptions()?.routes.openRoute(props.to);
+    getCrmUiKitOptions()?.routes.openRoute(props.to);
 }
 
 

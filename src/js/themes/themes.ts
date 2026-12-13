@@ -13,10 +13,10 @@ const themes = {
 
         cssVariables.loadVariables(themes.getCurrentThemeOptions());
 
-        const event = new Event("bigwash:theme-changed", {
+        const event = new Event("ui-kit:theme-changed", {
             bubbles: true, cancelable: false
         });
-        (event as any).bigwash = { 
+        (event as any).crmUiKit = { 
             theme: themes.getVisualTheme(theme)
         };
         document.dispatchEvent(event);
