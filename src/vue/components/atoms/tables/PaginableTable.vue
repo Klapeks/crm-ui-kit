@@ -1,6 +1,7 @@
 <template>
     <SuperTable.Table :columns="options.columns" 
-    :data="pageData" :error="error" :pagination="pagination"
+    :data="pageData" :error="error" 
+    :pagination="options.hidePagination ? undefined : pagination"
     :is-in-load="Boolean(isLoading && pageData)"
     @edit="emits('edit', $event)"/>
 </template>

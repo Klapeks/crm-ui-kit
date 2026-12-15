@@ -52,6 +52,7 @@ export interface PaginableTableOptions<
 > {
     columns: SuperTable.TableColumns<T & TableAddons>,
     elementsPerPage?: number,
+    hidePagination?: boolean,
     fetchData: (options: { 
         limit: number, 
         offset: number 
