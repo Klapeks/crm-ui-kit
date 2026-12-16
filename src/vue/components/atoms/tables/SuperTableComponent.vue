@@ -118,7 +118,8 @@ export default defineComponent({
             return typeof name == 'string' ? name : name.name;
         },
         strData(column: string, data: any, indexed: number) {
-            if (this.pagination && column == '_index') {
+            if (column === '_index') {
+                if (!this.pagination) return 1 + indexed;
                 return 1 + ((this.pagination.page - 1)
                     * this.pagination.elements) + indexed;
             }
