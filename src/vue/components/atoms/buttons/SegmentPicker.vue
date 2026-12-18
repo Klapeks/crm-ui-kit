@@ -2,6 +2,7 @@
     <div :style="styles()" 
     :class="{ 
         'segment-picker': !justInlineButtons,
+        'segment-picker-just-buttons': !justInlineButtons,
         'comp': type == 'component', 
         'input-like': type == 'input', 
         'column-icon': buttonColumnDirection,
@@ -69,6 +70,12 @@ export default defineComponent({
 
 <style scoped lang="scss">
 @import '../../../../../functions.scss';
+
+.segment-picker-just-buttons {
+    .button {
+        min-height: 35px;
+    }
+}
 
 .segment-picker {
     position: relative;
