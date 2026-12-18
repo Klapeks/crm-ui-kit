@@ -40,16 +40,6 @@ input[type="week"] {
     //     border-color: var(--current-color);
     // }
 }
-textarea {
-    &::placeholder {
-        opacity: 0.5;
-        padding-left: 0px;
-        transition: all 150ms ease-in-out;
-    }
-    &:focus::placeholder {
-        padding-left: 3px;
-    }
-}
 
 input[type="number"].hide-controls {
     -moz-appearance: textfield;
