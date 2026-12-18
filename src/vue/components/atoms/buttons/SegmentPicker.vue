@@ -12,7 +12,8 @@
         @click="$emit('select', index)"
         :class="{
             'segment-value': !justInlineButtons,
-            'button solid': justInlineButtons
+            'button solid': justInlineButtons && index != selected,
+            'button opacity': justInlineButtons  && index == selected,
         }">
             <IconImage v-if="icons?.[index]" 
             :icon="icons[index]" :size="iconSizes?.[index]"/>
