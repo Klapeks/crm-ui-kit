@@ -2,7 +2,7 @@
     <div class="segment-picker-pages flex" style="gap: 15px">
         <SegmentPicker type="component"
         v-if="pages.length > 1 && !hideSegmentPicker"
-        :style="[{
+        :style="[ justInlineButtons ? '' : {
             'height': buttonColumnDirection ? '75px' : '50px',
             '--pimpa-width': '2px',
             '--pimpa-height': buttonColumnDirection ? '60px' : '35px',
