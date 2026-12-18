@@ -2,7 +2,7 @@
     <div :style="styles()" 
     :class="{ 
         'segment-picker': !justInlineButtons,
-        'segment-picker-just-buttons': !justInlineButtons,
+        'segment-picker-just-buttons': justInlineButtons,
         'comp': type == 'component', 
         'input-like': type == 'input', 
         'column-icon': buttonColumnDirection,
