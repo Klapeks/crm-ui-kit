@@ -14,6 +14,7 @@
         :icon-sizes="pages.map(p => p.iconSize)"
         :selected="pages.findIndex(p => p.page === viewPage?.page)" 
         :button-column-direction="buttonColumnDirection"
+        :just-inline-buttons="justInlineButtons"
         @select="setViewPage(pages[$event])"/> 
 
         <component v-if="viewPage?.component"
@@ -36,7 +37,8 @@ const props = defineProps({
     hideSegmentPicker: Boolean,
     segmentStyle: [String, Object],
     dontReplaceRouter: Boolean,
-    buttonColumnDirection: Boolean
+    buttonColumnDirection: Boolean,
+    justInlineButtons: Boolean,
 });
 
 

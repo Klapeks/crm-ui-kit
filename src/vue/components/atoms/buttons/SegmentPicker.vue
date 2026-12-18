@@ -1,19 +1,25 @@
 <template>
-    <div class="segment-picker" :style="styles()" 
+    <div :style="styles()" 
     :class="{ 
+        'segment-picker': !justInlineButtons,
         'comp': type == 'component', 
         'input-like': type == 'input', 
-        'column-icon': buttonColumnDirection
+        'column-icon': buttonColumnDirection,
+        'inline gap-10': justInlineButtons
     }">
         <div v-for="(value, index) of values" 
-        :key="'segment-' + index" class="segment-value" 
-        @click="$emit('select', index)">
+        :key="'segment-' + index" 
+        @click="$emit('select', index)"
+        :class="{
+            'segment-value': !justInlineButtons,
+            'button solid': justInlineButtons
+        }">
             <IconImage v-if="icons?.[index]" 
             :icon="icons[index]" :size="iconSizes?.[index]"/>
             <i v-if="value.startsWith('fa')" :class="value"/>
             <p v-else>{{ value }}</p>
         </div>
-        <div class="active"><div/></div>
+        <div v-if="!justInlineButtons" class="active"><div/></div>
     </div>
 </template>
 
@@ -38,7 +44,8 @@ export default defineComponent({
             default: 15
         },
         type: String as PropType<"default" | "component" | "input">,
-        buttonColumnDirection: Boolean
+        buttonColumnDirection: Boolean,
+        justInlineButtons: Boolean
     },
     data: () => ({}),
     mounted() {
